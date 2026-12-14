@@ -11,7 +11,7 @@ Select evidence by candidate risk and the claim being made. Metadata/resource ch
 
 From the repository root, run `uv sync --project tests/skills --frozen`, then `uv run --project tests/skills python tests/skills/evaluate.py check`. This validates native task schemas offline; it neither runs an agent nor proves container readiness or internal package/tool closure.
 
-Follow `tests/skills/README.md` for Harbor 0.24.0 and harbor-rewardkit 0.2.3 setup, Docker image preparation, runtime credentials and separate execution authority. Select repeatable `--task ID`, `--attempts N` and `--agent codex|oracle|nop` with `evaluate.py run`. Codex requires `--allow-live`. Configure candidate skills through native job `agents[].skills`; internal candidates use [internal targets](internal-targets.md).
+Follow `tests/skills/README.md` for locked Harbor and harbor-rewardkit setup, Docker image preparation, runtime credentials and separate execution authority. Select repeatable `--task ID`, `--attempts N` and `--agent codex|oracle|nop` with `evaluate.py run`. Codex requires `--allow-live`. Configure candidate skills through native job `agents[].skills`; internal candidates use [internal targets](internal-targets.md).
 
 Use `RSP_EVAL_OFFLINE=1` only for oracle/nop calibration. It skips semantic judging and cannot establish Skill acceptance. Missing authority, authentication, applicable tasks, provider capability or required independent judging leaves behavior unverified.
 

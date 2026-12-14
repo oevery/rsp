@@ -181,7 +181,8 @@ Spec content, paths and code stay unchanged. Boundary and reference markers and 
 statuses translate; technical details retain their original text in expandable
 sections.
 
-LikeC4 1.60.0 has no public translation option. Its native **Browse … relationships**,
+The version of LikeC4 pinned in `package.json` has no public translation option.
+Its native **Browse … relationships**,
 **Relationships of**, **Scope**, **Global**, **Current view**, relationship-URL
 controls and diagram keyboard descriptions remain English. RSP does not patch or
 remove these capabilities; the language setting covers the RSP host, not every

@@ -9,8 +9,7 @@ COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 RUN apt-get update && apt-get install -y --no-install-recommends bash git ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN git config --system --add safe.directory /app
-# npm latest resolved on 2026-10-11; pin the resolution for reproducible jobs.
-RUN npm install -g @openai/codex@0.162.1 --fetch-timeout=60000 --fetch-retries=1 --loglevel=http
+RUN npm install -g @openai/codex@0.177.4 --fetch-timeout=60000 --fetch-retries=1 --loglevel=http
 ARG PNPM_VERSION
 RUN npm install -g pnpm@${PNPM_VERSION} --fetch-timeout=60000 --fetch-retries=1
 COPY .build/requirements.txt /tmp/requirements.txt

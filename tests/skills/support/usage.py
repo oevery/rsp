@@ -42,10 +42,12 @@ def session_usage(logs, *, validate_sessions=False):
         subagent = source.get("subagent") if isinstance(source, dict) else None
         spawned = subagent.get("thread_spawn", subagent) if isinstance(subagent, dict) else {}
         parent = spawned.get("parent_thread_id") if isinstance(spawned, dict) else None
-        totals = [e["payload"]["info"].get("total_token_usage") for e in data
-                  if e.get("type") == "event_msg" and e.get("payload", {}).get("type") == "token_count"
-                  and isinstance(e["payload"].get("info"), dict)]
-        usage = totals[-1] if totals else None
+        start = meta.get("subagent_history_start_ordinal") if parent else None
+        info = next((event["payload"].get("info") for event in reversed(data)
+                     if event.get("type") == "event_msg" and event.get("payload", {}).get("type") == "token_count"
+                     and (not isinstance(start, int) or
+                          isinstance(event.get("ordinal"), int) and event["ordinal"] >= start)), None)
+        usage = info.get("total_token_usage") if isinstance(info, dict) else None
         usage = {key: usage.get(key) for key in FIELDS} if isinstance(usage, dict) else None
         record = {"id": identity, "parent": parent, "path": str(path), "usage": usage}
         if identity in records:

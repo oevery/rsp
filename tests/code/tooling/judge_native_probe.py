@@ -81,8 +81,8 @@ def run(output):
         (task / "task.toml").write_text(config_text)
         # Both native roles use this image; private tests upload only to verifier.
         evaluate.prepare_task_environment(task, runtime_image=image.split()[0])
-        config = {"job_name": name, "jobs_dir": str(output), "quiet": True,
-                  "n_attempts": 1, "n_concurrent_trials": 1,
+        config = {"schema_version": 2, "job_name": name, "jobs_dir": str(output), "quiet": True,
+                  "n_samples": 1, "n_concurrent_trials": 1,
                   "retry": {"max_retries": 0}, "agents": [{"name": "oracle"}],
                   "environment": {"type": "docker", "delete": True},
                   "tasks": [{"path": str(task)}]}

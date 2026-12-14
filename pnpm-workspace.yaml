@@ -7,10 +7,8 @@ packages:
   - .
 
 overrides:
-  # Panda CSS pins an older patch with source-map file disclosure advisories.
-  postcss@<=8.5.22: 8.5.31
   # Keep VitePress 1.x on the tested, patched Vite 6 development server.
-  vitepress@1.6.4>vite: 6.4.5
+  vitepress@1.6.4>vite: 6.4.6
 
 allowBuilds:
   # Tailwind's one-shot compiler uses prebuilt binaries, not the optional watcher build.

@@ -153,7 +153,7 @@ Escape 清除当前搜索。
 职责、关系类型、Spec 内容、路径和代码保持原文；边界、引用标记及宿主状态会翻译，
 技术诊断则在折叠的详情中保留真实原文。
 
-LikeC4 1.60.0 没有公开翻译入口。其原生 **Browse … relationships**、**Relationships of**、
+`package.json` 锁定的 LikeC4 版本没有公开翻译入口。其原生 **Browse … relationships**、**Relationships of**、
 **Scope**、**Global**、**Current view**、关系地址控件和图键盘说明仍为英文。
 RSP 不私改或移除这些能力；语言切换覆盖 RSP 宿主，不代表原生图的每个字符串都已双语化。
 

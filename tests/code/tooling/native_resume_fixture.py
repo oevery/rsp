@@ -67,8 +67,8 @@ def exercise(root, drift, evaluate):
         (task / "tests/test.sh").write_text("#!/bin/sh\nexit 0\n")
         (task / "solution/solve.sh").write_text("#!/bin/sh\nexit 0\n")
     config = JobConfig.model_validate({
-        "job_name": "job", "jobs_dir": str(root), "quiet": True,
-        "n_attempts": 1, "n_concurrent_trials": 1, "retry": {"max_retries": 0},
+        "schema_version": 2, "job_name": "job", "jobs_dir": str(root), "quiet": True,
+        "n_samples": 1, "n_concurrent_trials": 1, "retry": {"max_retries": 0},
         "agents": [{"name": "codex", "model_name": "offline-fixture", "skills": [str(skill)]}],
         "environment": {"type": "docker"},
         "tasks": [{"path": str(inputs / "tasks" / name)} for name in ("good-task", "failed-task")],

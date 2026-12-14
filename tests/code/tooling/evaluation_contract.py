@@ -17,7 +17,7 @@ from unittest.mock import AsyncMock, patch
 # verifier subprocess startup. Keep direct invocation offline as well as Vitest.
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 
-from harbor.agents.installed.codex import Codex
+from harbor.agents.factory import AgentFactory
 from harbor.environments.base import ExecResult
 from harbor.models.agent.context import AgentContext
 from harbor.utils.env import resolve_env_vars
@@ -1010,6 +1010,9 @@ class EvaluationContract(unittest.TestCase):
             instance = agent.RoutedCodex(logs_dir=logs, model_name="AI-HUB/gpt-6.1-sol")
             trajectory = instance.convert_trajectory(logs)
             self.assertEqual(trajectory.session_id, "root")
+            child, = trajectory.subagent_trajectories
+            self.assertEqual(child.trajectory_id, "child")
+            self.assertEqual([item.trajectory_id for item in child.subagent_trajectories], ["grandchild"])
             context = AgentContext()
             instance.populate_context_post_run(context)
             self.assertEqual(context.n_input_tokens, 60)
@@ -1018,6 +1021,58 @@ class EvaluationContract(unittest.TestCase):
             instance.populate_context_post_run(context)
             self.assertIsNone(context.n_input_tokens)
             self.assertIsNone(session_usage(logs)["total"])
+
+    def test_executor_usage_excludes_inherited_history_and_rejects_partial_totals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory)
+            trial = job / "trial"
+            logs = trial / "agent"
+            sessions = logs / "sessions"
+            sessions.mkdir(parents=True)
+            (logs / "codex.txt").write_text(json.dumps({"type": "thread.started", "thread_id": "root"}))
+            message = {"type": "response_item", "timestamp": "2026-10-11T00:00:00Z", "payload": {
+                "type": "message", "role": "user", "content": [{"type": "input_text", "text": "Review."}]}}
+            count = {"type": "event_msg", "payload": {"type": "token_count", "info": {
+                "total_token_usage": {"input_tokens": 10, "cached_input_tokens": 0, "output_tokens": 1},
+                "total_cost": 0.01}}}
+            child_count = {"type": "event_msg", "payload": {"type": "token_count", "info": {
+                "total_token_usage": {"input_tokens": 20, "cached_input_tokens": 4, "output_tokens": 3}}}}
+            child = {"type": "session_meta", "payload": {"id": "child", "subagent_history_start_ordinal": 3,
+                     "source": {"subagent": {"thread_spawn": {"parent_thread_id": "root"}}}}}
+
+            def rollout(name, events):
+                (sessions / f"{name}.jsonl").write_text("\n".join(
+                    json.dumps(dict(event, ordinal=index)) for index, event in enumerate(events)))
+
+            rollout("root", [{"type": "session_meta", "payload": {"id": "root"}}, message, count])
+            prefix = [child, message, count, message]
+            for case, events, expected, cost in (
+                ("no steps", [child], None, None),
+                ("only inherited usage", prefix, None, None),
+                ("missing final total", [*prefix, count, {"type": "event_msg", "payload": {"type": "token_count", "info": {}}}], None, None),
+                ("own usage", [*prefix, count], (20, 0, 2), 0.02),
+                ("own usage without steps", [child, message, count, child_count], (30, 4, 4), None),
+            ):
+                with self.subTest(case=case):
+                    rollout("child", events)
+                    instance = agent.RoutedCodex(logs_dir=logs, model_name="auto/gpt-6.1-sol", skip_model_parsing=True)
+                    context = AgentContext()
+                    instance.populate_context_post_run(context)
+                    usage = json.loads((logs / "executor-usage.json").read_text())
+                    metrics = json.loads((logs / "trajectory.json").read_text())["final_metrics"]
+                    totals = expected or (None, None, None)
+                    self.assertEqual((context.n_input_tokens, context.n_cache_tokens, context.n_output_tokens), totals)
+                    self.assertEqual(tuple(metrics.get(key) for key in
+                                           ("total_prompt_tokens", "total_cached_tokens", "total_completion_tokens")), totals)
+                    self.assertEqual(tuple((usage["total"] or {}).get(key) for key in
+                                           ("input_tokens", "cached_input_tokens", "output_tokens")), totals)
+                    self.assertEqual(context.cost_usd, cost)
+                    self.assertEqual(metrics.get("total_cost_usd"), cost)
+                    (trial / "result.json").write_text(json.dumps({"task_name": "task", "agent_info": {"name": "codex"},
+                        "agent_result": context.model_dump(), "config": {}, "verifier_result": {"rewards": {"reward": 1}}}))
+                    self.assertEqual(evaluate.report(job), {"passed": 1})
+                    tokens = "unknown | unknown | unknown" if expected is None else " | ".join(map(str, expected))
+                    self.assertIn(f"| {tokens} | current trial |", (job / "summary.md").read_text())
 
     def test_partial_score_is_not_full_score_acceptance(self):
         from rewardkit.models import Score
@@ -1368,13 +1423,23 @@ class EvaluationContract(unittest.TestCase):
                 self.assertEqual(set(row["jobEffects"]), {"summary.md"})
 
     def test_routed_model_reaches_native_executor_unchanged(self):
-        for model in ("AI-HUB/gpt-6.1-sol", "auto/gpt-6.1-sol"):
-            with self.subTest(model=model):
-                instance = object.__new__(agent.RoutedCodex)
-                instance.model_name = model
-                with patch.object(Codex, "exec_as_agent", new_callable=AsyncMock) as execute:
-                    asyncio.run(instance.exec_as_agent(None, "codex exec --model gpt-6.1-sol --json -- task"))
-                    self.assertIn(f"--model {model} ", execute.call_args.args[1])
+        job = evaluate.JobConfig.model_validate(evaluate.yaml.safe_load((HERE.parent / "jobs/default.yaml").read_text()))
+        config, = job.agents
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"OPENAI_API_KEY": "offline"}, clear=True):
+            catalog = Path(directory) / "models.json"
+            config.kwargs["config"]["model_catalog_json"] = str(catalog)
+            for model in (config.model_name, "AI-HUB/gpt-6.1-sol"):
+                with self.subTest(model=model):
+                    config.model_name = model
+                    catalog.write_text(json.dumps({"models": [{"slug": model}]}))
+                    instance = AgentFactory.create_agent_from_config(config, Path(directory))
+                    environment = AsyncMock(default_user=None)
+                    environment.exec.return_value = ExecResult(stdout="CODEX_RUNTIME_ID 0 0\n", return_code=0)
+                    asyncio.run(instance.run("offline probe", environment, AgentContext()))
+                    launch, = [call.kwargs for call in environment.exec.await_args_list if "codex exec " in call.kwargs["command"]]
+                    self.assertIn(f"--model {model} ", launch["command"])
+                    self.assertIn("-c model_reasoning_effort=medium ", launch["command"])
+                    self.assertEqual(launch["env"]["OPENAI_API_KEY"], "offline")
 
     @unittest.skipUnless(os.environ.get("RSP_EVAL_CONTAINER_TESTS") == "1", "explicit offline Docker probe")
     def test_native_codex_home_supports_helpers_retention_and_cleanup(self):
@@ -1435,9 +1500,10 @@ echo retained > "$CODEX_HOME/sessions/probe.jsonl"
                     catalog.write_text(json.dumps({"models": [{"slug": "AI-HUB/gpt-6.1-sol"}]}))
                     for resumed in (False, True):
                         instance = agent.RoutedCodex(logs_dir=Path(directory), model_name="AI-HUB/gpt-6.1-sol",
+                                                    skip_model_parsing=True,
                                                     skills_dir="/opt/probe-skills",
-                                                    config={"model_reasoning_effort": "medium",
-                                                            "model_catalog_json": str(catalog)})
+                                                    reasoning_effort="medium",
+                                                    config={"model_catalog_json": str(catalog)})
                         execute = instance.resume if resumed else instance.run
                         await execute("offline environment probe", environment, AgentContext())
                         result = await environment.exec(
@@ -2352,7 +2418,7 @@ source "$RSP_SCRIPT"
                     calls.append(config)
                     self.assertEqual(kwargs["env"]["RSP_EVAL_OFFLINE"], "0")
                     self.assertEqual(config["retry"], {"max_retries": 0})
-                    self.assertEqual(config["n_attempts"], 1)
+                    self.assertEqual(config["n_samples"], 1)
                     self.assertEqual(config["agents"], [{"name": "oracle"}])
                     inputs = config_path.parent
                     metadata = json.loads((inputs / "calibration.json").read_text())

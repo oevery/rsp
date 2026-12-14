@@ -1,6 +1,7 @@
+schema_version: 2
 jobs_dir: tests/skills/reports
 n_concurrent_trials: 1
-n_attempts: 1
+n_samples: 1
 retry:
   max_retries: 0
 environment:
@@ -9,6 +10,7 @@ environment:
 agents:
   - import_path: tests.skills.support.agent:RoutedCodex
     model_name: auto/gpt-6.1-sol
+    skip_model_parsing: true
     skills:
       - skills/rsp
       - skills/rsp-shape
@@ -18,7 +20,7 @@ agents:
       - skills/rsp-verify
       - skills/rsp-commit
     kwargs:
-      version: 0.162.1
+      version: 0.177.4
       reasoning_effort: medium
       web_search: disabled
       config:
@@ -33,4 +35,3 @@ agents:
         features:
           memories: false
           plugins: false
-        model_reasoning_effort: medium

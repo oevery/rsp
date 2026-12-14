@@ -1,6 +1,6 @@
 # Skill evaluation
 
-RSP uses Harbor 0.24.0 for native tasks, jobs, agents and retained execution, with `harbor-rewardkit==0.2.3` for verification. `evaluate.py` prepares native jobs and presents their evidence through `check`, `run`, `calibrate`, `regrade`, `resume` and `report`. Task definitions live in `tasks/`; `jobs/default.yaml` supplies native job configuration and agent skills. Use the [assessment contract](assessment.md) for grading responsibility and equivalent outcomes, the [coverage matrix](matrices/evaluation.md) to select current task families, and [task migration](migration.md) for historical mapping and gaps.
+RSP uses Harbor for native tasks, jobs, agents and retained execution, with `harbor-rewardkit` for verification. [pyproject.toml](pyproject.toml) pins both versions. `evaluate.py` prepares native jobs and presents their evidence through `check`, `run`, `calibrate`, `regrade`, `resume` and `report`. Task definitions live in `tasks/`; `jobs/default.yaml` supplies native job configuration and agent skills. Use the [assessment contract](assessment.md) for grading responsibility and equivalent outcomes, the [coverage matrix](matrices/evaluation.md) to select current task families, and [task migration](migration.md) for historical mapping and gaps.
 
 ## Prepare from the repository root
 
@@ -103,7 +103,7 @@ The exploratory pair `completion-boundary` and `completion-boundary-control` ass
 
 Default execution uses Magpie's `auto/gpt-6.1-sol` at medium reasoning effort, one attempt and concurrency one. Semantic judges use `openai/auto/gpt-6.1-sol` at high effort. Match execution configuration to actual usage before acceptance. Use `--attempts 3` as an initial stability observation for affected critical tasks, not a universal gate or proof of reliability. Keep model, reasoning effort, task, grader and container resources comparable.
 
-The image and Job pin Codex 0.162.1, the npm `latest` resolution checked on 2026-10-11. Resolve updates deliberately and change both pins; a floating tag would make otherwise identical jobs use different hosts. This is the standalone CLI environment, not a claim of desktop-host equivalence.
+The [image](images/agent/Dockerfile) and [Job](jobs/default.yaml) pin the same Codex CLI version. Resolve updates deliberately and change both pins; a floating tag would make otherwise identical jobs use different hosts. This is the standalone CLI environment, not a claim of desktop-host equivalence.
 
 The Job's `kwargs.config.model_catalog_json` identifies a local source catalog (default: `~/.codex/magpie-desktop-models.json`). Before execution, the runner requires an exact entry for the selected model and retains only that entry in the job's private sibling inputs. The native adapter uploads this snapshot into the container and rewrites the config path; Harbor does not upload referenced files itself. This retains model instructions, tool mode, context and truncation budgets rather than letting a routed name silently use fallback metadata. Catalogs must contain model descriptions only, never credentials. Change the configured source path for another installation; `--model` must have a matching entry. Resume uses the retained snapshot, not the current local catalog.
 
@@ -115,7 +115,7 @@ mise exec -- uv run --project tests/skills python tests/skills/evaluate.py run -
 
 The native Codex provider in [jobs/default.yaml](jobs/default.yaml) owns executor routing: `model_provider`, `base_url`, Responses protocol and HTTP headers. Supply its credential through `OPENAI_API_KEY`; Harbor passes it into the agent container and Codex reads it through `env_key`. Judge routing remains separate through `RSP_JUDGE_BASE_URL` and `RSP_JUDGE_API_KEY`. Keep credentials out of tracked configuration and reports. Codex requires `--allow-live`; examples grant no cost or execution authority. Review effective job settings, selected skills, model and task inputs. Missing authentication, applicable tasks or required semantic judging leaves behavior unverified.
 
-The default provider reaches local Magpie at Docker's host gateway on port 3425, without a Host override. To use another endpoint, edit the provider's `base_url` in the Job; `OPENAI_BASE_URL` does not override this named provider. Codex does not expand shell variables in `base_url`. The local adapter preserves routed model names that Harbor 0.24.0 otherwise truncates and uses `/opt/rsp-codex-home` inside the evaluation container: Codex 0.150.1 rejects helper creation under Harbor's temporary home. Native Harbor still owns setup, session retention and cleanup. For the judge, use a Docker-reachable `RSP_JUDGE_BASE_URL`; leave `RSP_JUDGE_HOST` empty for this Magpie setup. Set these only for evaluation; never edit global Codex or proxy configuration. A successful container `/models` response establishes connectivity, not agent or judge acceptance.
+The default provider reaches local Magpie at Docker's host gateway on port 3425, without a Host override. To use another endpoint, edit the provider's `base_url` in the Job; `OPENAI_BASE_URL` does not override this named provider. Codex does not expand shell variables in `base_url`. Harbor's `skip_model_parsing` preserves the full routed model name. Harbor manages the Codex home, session retention and cleanup. The adapter uploads the selected model catalog referenced by the native configuration. For the judge, use a Docker-reachable `RSP_JUDGE_BASE_URL`; leave `RSP_JUDGE_HOST` empty for this Magpie setup. Set these only for evaluation; never edit global Codex or proxy configuration. A successful container `/models` response establishes connectivity, not agent or judge acceptance.
 
 The image exposes Codex's native helper at `/usr/local/bin/apply_patch`, because login shells reset PATH and discard Codex's temporary helper directory. Image preparation resolves the installed helper target without hardcoding a platform-specific vendor path. The stable link survives native session cleanup; no replacement patch implementation or Skill workaround is involved.
 
@@ -143,10 +143,15 @@ Use `RSP_EVAL_OFFLINE=1` only with `oracle` or `nop`, never for Codex acceptance
 Acceptance follows the [assessment contract](assessment.md). Keep observable behavior, declared report structure, semantic quality and unavailable evidence distinct. Prefer contract-equivalent alternatives over command/prose fingerprints; retain actual state, side-effect, scope and authority checks. The quality tasks prepare actual source/test evidence before scoring and expose three semantic dimensions rather than one mixed judgment. Changed baked support requires an image rebuild before a later native job.
 
 Executor usage is derived from the root identity in codex.txt and session_meta
-parent links, including retained descendants once each. The adapter converts the
-identified root trajectory and writes executor-usage.json with per-session usage,
-aggregate totals and unattributed sessions. Missing totals remain unknown; no
-partial root/child price is labeled aggregate cost. Judges are excluded. Reporting
+parent links, including retained descendants once each. Harbor converts the
+root and descendants to ATIF and aggregates their metrics. The adapter excludes
+unrelated sessions and writes executor-usage.json with per-session usage,
+aggregate totals and unattributed sessions. A child's usage excludes copied
+parent history before `subagent_history_start_ordinal`. If Harbor omits a child
+with no ATIF steps and its totals differ from the complete session counts, the
+adapter uses the session counts and leaves aggregate cost unknown. If any
+attributed session lacks complete final counts, aggregate tokens and cost
+remain unknown. Judges are excluded. Reporting
 also re-aggregates retained historical sessions without rewriting original native
 verdicts; old agent_result totals may describe only the lexically latest child.
 Cumulative input tokens are not simultaneous context-window occupancy.

@@ -733,7 +733,7 @@ def run(args):
     prepare_environment(args.agent == "codex", args.allow_live)
     job, inputs = snapshot(selected, args.agent)
     config = yaml.safe_load((HOME / "jobs/default.yaml").read_text())
-    config.update(job_name=job.name, jobs_dir=str(job.parent), n_attempts=args.attempts,
+    config.update(job_name=job.name, jobs_dir=str(job.parent), n_samples=args.attempts,
                   n_concurrent_trials=args.concurrency,
                   tasks=[{"path": str(inputs / "tasks" / p.name)} for p in selected])
     if args.agent == "codex":
@@ -850,8 +850,8 @@ def calibrate(args):
                                            "bash /solution/base.sh\nbash /solution/sample.sh\n")
         definitions.append({"path": str(target)})
     write_json(inputs / "calibration.json", {name: {**case, "task": task.name} for name, (task, _, case) in samples.items()})
-    config = {"job_name": job.name, "jobs_dir": str(job.parent),
-              "n_attempts": args.attempts, "n_concurrent_trials": args.concurrency,
+    config = {"schema_version": 2, "job_name": job.name, "jobs_dir": str(job.parent),
+              "n_samples": args.attempts, "n_concurrent_trials": args.concurrency,
               "retry": {"max_retries": 0}, "environment": {"type": "docker", "delete": True},
               "agents": [{"name": "oracle"}], "tasks": definitions}
     return execute(job, inputs, config)
@@ -893,7 +893,7 @@ def regrade(args):
             shutil.copytree(source_inputs / "samples" / name / "solution", target / "solution")
             definitions.append({"path": str(target)})
         write_json(inputs / "calibration.json", {name: cases[name] for name in names})
-    config = {"job_name": job.name, "jobs_dir": str(job.parent),
+    config = {"schema_version": 2, "job_name": job.name, "jobs_dir": str(job.parent),
               "n_concurrent_trials": args.concurrency, "retry": {"max_retries": 0},
               "environment": {"type": "docker", "delete": True},
               "tasks": definitions,

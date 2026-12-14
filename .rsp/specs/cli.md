@@ -354,7 +354,7 @@ controls, accessible names, statuses and adapter boundary/reference markers use
 that locale. Authored names, descriptions, Markdown, paths and code stay unchanged;
 raw diagnostics remain available inside expandable details.
 
-LikeC4 1.60.0 has no public locale configuration. Native relationship controls and
+The pinned LikeC4 version has no public locale configuration. Native relationship controls and
 diagram keyboard descriptions remain English; RSP does not patch private DOM or
 remove those functions to conceal this limitation.
 
