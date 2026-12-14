@@ -9,7 +9,7 @@ environment:
   delete: true
 agents:
   - import_path: tests.skills.support.agent:RoutedCodex
-    model_name: auto/gpt-6.1-sol
+    model_name: auto/gpt-6.3-astra
     skip_model_parsing: true
     skills:
       - skills/rsp
@@ -21,7 +21,7 @@ agents:
       - skills/rsp-commit
     kwargs:
       version: 0.177.4
-      reasoning_effort: medium
+      reasoning_effort: high
       web_search: disabled
       config:
         model_catalog_json: ~/.codex/magpie-desktop-models.json

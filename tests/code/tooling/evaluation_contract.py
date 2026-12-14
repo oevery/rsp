@@ -1425,6 +1425,7 @@ class EvaluationContract(unittest.TestCase):
     def test_routed_model_reaches_native_executor_unchanged(self):
         job = evaluate.JobConfig.model_validate(evaluate.yaml.safe_load((HERE.parent / "jobs/default.yaml").read_text()))
         config, = job.agents
+        effort = config.kwargs["reasoning_effort"]
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"OPENAI_API_KEY": "offline"}, clear=True):
             catalog = Path(directory) / "models.json"
             config.kwargs["config"]["model_catalog_json"] = str(catalog)
@@ -1438,7 +1439,7 @@ class EvaluationContract(unittest.TestCase):
                     asyncio.run(instance.run("offline probe", environment, AgentContext()))
                     launch, = [call.kwargs for call in environment.exec.await_args_list if "codex exec " in call.kwargs["command"]]
                     self.assertIn(f"--model {model} ", launch["command"])
-                    self.assertIn("-c model_reasoning_effort=medium ", launch["command"])
+                    self.assertIn(f"-c model_reasoning_effort={effort} ", launch["command"])
                     self.assertEqual(launch["env"]["OPENAI_API_KEY"], "offline")
 
     @unittest.skipUnless(os.environ.get("RSP_EVAL_CONTAINER_TESTS") == "1", "explicit offline Docker probe")
