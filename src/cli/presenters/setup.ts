@@ -38,11 +38,13 @@ export function presentInit(result: InitProjectResult): void {
 }
 
 export function presentUpdate(result: UpdateResult, dryRun = false): void {
-  if (dryRun && result.ok) {
+  const preview = dryRun && result.ok
+  if (preview) {
     console.log('  Update preview (no files changed):')
     for (const action of result.actions)
       console.log(`    ${action}`)
-    return
+    if (result.events.length)
+      console.log('\n  Manual migration (not performed by update):')
   }
   if (!result.ok && result.events.some(event => event.type === 'not-initialized')) {
     console.error(`  ${pc.red('Error:')} RSP is not initialized in this project`)
@@ -73,6 +75,8 @@ export function presentUpdate(result: UpdateResult, dryRun = false): void {
       console.log(`  ${pc.dim('Use Core context migration. Keep relevant legacy context until an authorized merge updates CONTEXT.md and active references; update does not migrate or delete it.')}`)
     }
   }
+  if (preview)
+    return
   if (!result.migration.inspectionComplete)
     console.log(`  ${pc.red('Managed update incomplete; migration inspection failed.')}\n`)
   else if (result.migration.residualEntries.length > 0)

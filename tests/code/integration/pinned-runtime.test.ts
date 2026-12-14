@@ -261,6 +261,21 @@ describe('ownership-based setup', () => {
     expect(run(path, 'init').stdout).toContain('nothing changed')
   })
 
+  it('previews owner migration work even when no managed files need updating', () => {
+    const path = project()
+    mkdirSync(join(path, '.rsp/rules'))
+    write(path, '.rsp/rules/custom.md', 'User Rules')
+    write(path, 'CONTEXT-MAP.md', 'Legacy context')
+
+    const preview = run(path, 'update', '--dry-run')
+    expect(preview.status, preview.stderr).toBe(0)
+    expect(preview.stdout).toContain('.rsp/rules/custom.md')
+    expect(preview.stdout).toMatch(/CONTEXT-MAP\.md.*owner review/)
+    expect(preview.stdout).not.toMatch(/up to date|update complete|✓/i)
+    expect(read(path, '.rsp/rules/custom.md')).toBe('User Rules')
+    expect(read(path, 'CONTEXT-MAP.md')).toBe('Legacy context')
+  })
+
   it('previews and updates only owned assets while preserving user content', () => {
     const path = project()
     write(path, '.rsp/version', '1.0.0\n')
@@ -279,9 +294,14 @@ describe('ownership-based setup', () => {
     write(path, '.rsp/changes/.gitkeep', 'User placeholder')
     const preserved = ['.rsp/config.yaml', '.rsp/specs/design.md', '.rsp/archives/INDEX.md', '.rsp/changes/.gitkeep', '.rsp/focus.d/.gitkeep', '.rsp/rules/custom.md', '.agents/skills/custom/SKILL.md']
     const before = preserved.map(file => read(path, file))
-    expect(run(path, 'update', '--dry-run').status).toBe(0)
+    const preview = run(path, 'update', '--dry-run')
+    expect(preview.status, preview.stderr).toBe(0)
+    expect(preview.stdout).toMatch(/replace.*\.agents\/skills\/rsp\/.*local-only files/i)
+    expect(preview.stdout).toContain('.rsp/rules/custom.md')
+    expect(preview.stdout).not.toMatch(/✓|\.agents\/skills\/custom/)
     expect(read(path, '.rsp/version')).toBe('1.0.0\n')
     expect(read(path, '.agents/skills/rsp/SKILL.md')).toBe('Old Skill')
+    expect(read(path, '.agents/skills/rsp/.obsolete')).toBe('Stale hidden content')
     expect(run(path, 'update').status).toBe(0)
     expect(preserved.map(file => read(path, file))).toEqual(before)
     expect(read(path, 'AGENTS.md')).toContain('Outside the managed block.')

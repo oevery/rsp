@@ -65,12 +65,17 @@ export async function updateProject(options: UpdateOptions = {}): Promise<Update
       events.push({ type: 'residual-rules', entries: migration.residualEntries })
     const record = (message: string) => {
       actions.push(message)
-      events.push({ type: 'updated', message })
+      if (!options.dryRun)
+        events.push({ type: 'updated', message })
     }
     try {
       const skills = await updatePackagedSkills({ dryRun: options.dryRun })
       for (const name of skills.installed) record(`Skill installed: ${name}`)
-      for (const name of skills.replaced) record(`Skill updated: ${name}`)
+      for (const name of skills.replaced) {
+        record(options.dryRun
+          ? `Replace the entire .agents/skills/${name}/ directory (discards local edits and local-only files)`
+          : `Skill updated: ${name}`)
+      }
       for (const name of skills.removed) record(`retired Skill removed: ${name}`)
       if (options.dryRun) {
         actions.push(...retired.map(path => `retired Rules file removed: ${path}`), ...plan.removable.map(path => `generated Specs index removed: ${path}`))
@@ -80,7 +85,7 @@ export async function updateProject(options: UpdateOptions = {}): Promise<Update
           actions.push('AGENTS.md managed block refreshed')
         if (runtime.mode === 'package' && await readProjectVersion() !== version)
           actions.push(`project CLI pinned to ${version}`)
-        return { ok: true, actions, updated: false, skills, events: [], migration }
+        return { ok: true, actions, updated: false, skills, events, migration }
       }
       for (const path of retired) {
         if (requireManagedFile(path, 'retired Rules', { allowMissing: true })) {
