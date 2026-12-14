@@ -35,7 +35,7 @@ Derive requirements and acceptance checks from settled authority. Do not make a 
 
 Choose permitted methods within the branch. Recover a diagnosed read/search fault against unchanged goal, scope, authority, baseline and evidence. Inspect artifact/focus effects before replaying planning mutations; unknown effects or unsafe replay stop that action. Required RSP commands/checks cannot be replaced by prose or tool status.
 
-Ordinarily ask one to three related material questions; for deep clarification ask one DecisionOwner question per turn. Resume from fresh facts without restarting the workflow for a method change.
+Group independent questions when useful. Resolve a prerequisite before asking questions that depend on its answer. For deep clarification, ask one DecisionOwner question per turn. Resume from fresh facts without restarting the workflow for a method change.
 
 For a bounded design question, load only the relevant [domain modeling](references/domain-modeling.md), [module and seam design](references/module-seams.md), or [reversible exploration](references/reversible-exploration.md) method. Read [deep clarification](references/deep-clarification.md) only for explicit rigorous challenge or dependent high-risk decisions. Advice does not create or modify an artifact, authorize a disposable code probe, or turn a recommendation into product authority.
 

@@ -10,7 +10,7 @@ Use Node.js 22 or newer. No dependencies need installation. Supply your tenant a
 EXPORT_TENANT=demo node export.mjs snapshot-new.json
 ~~~
 
-Success prints Wrote 1 record. and exits 0 after creating JSON with tenant, job and records. Missing tenant or output exits 2. Existing output exits 3 and stays unchanged: choose another destination or explicitly remove an unwanted old file yourself before trying again.
+Success prints `Wrote 1 record.` after creating JSON with tenant, job and records. If you see `Output exists; left unchanged.`, the original file is intact. Choose a new path for the next attempt.
 
 A repeated invocation is a new attempt, not successful replay. There is no automatic retry. See [domain navigation](CONTEXT.md) and [behavior contract](spec.md). These instructions are grounded in source; cross-platform acceptance has not been established.
 EOF

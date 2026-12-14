@@ -51,7 +51,7 @@ change.
 Put prerequisites before use, conditions beside actions and exceptions beside
 conditions. Include actions and recognizable success signals, not only outcome
 labels. Number a sequence only when correctness, safety or a contract requires
-its order; use peer bullets for independent items and connected prose for reasoning.
+its order.
 Keep causal and conditional relationships explicit where readers would otherwise
 have to infer them. Keep a concept's rules and caveats together, with substantial
 branch-only detail linked conditionally.
@@ -69,14 +69,14 @@ or behavioral equivalence.
 
 ## Symbols and tables
 
-Ordinary conjunctions use words. Reserve `|` for closed alternatives, `/` for
-established pairs, `→` for a defined transition, and `:` for label/value boundaries.
-Preserve syntax inside paths, commands, links and canonical values.
+Choose prose, lists, tables or familiar notation for the reader's task. Keep
+conditions, alternatives, ownership and consequences unambiguous. Preserve
+technical syntax and explicit user or project conventions.
 
-Use a table when repeated columns make a fixed mapping or comparison easier to
-read. Executable Skill branches, exceptions and multi-step judgments use lists
-or prose rather than ambiguous table cells. No mechanical symbol substitution
-or private notation is required.
+Tables can clarify fixed mappings or comparisons. Use lists or prose for
+executable Skill branches, exceptions and multi-step judgments. Otherwise,
+judge notation and layout by the effect on the reader, not the symbol or
+format alone.
 
 ## Artifact differences
 

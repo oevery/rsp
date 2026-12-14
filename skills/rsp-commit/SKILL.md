@@ -42,7 +42,9 @@ Pause for the owning capability to correct stale records, write knowledge or per
 
 ## Audit before staging
 
-Read nearest authority and the selected current owner, plus the relevant Brief/children or archive when needed. Inspect status, the complete staged, unstaged and untracked boundary, cached diff and recent non-merge messages. Reread decisive verification and applicable lifecycle facts; copied handoff prose is insufficient.
+Read nearest authority and the selected current owner, plus the relevant Brief/children or archive when needed. Inspect status and the cached diff. Account for all staged, unstaged and untracked changes. Reread decisive verification and applicable lifecycle facts; copied handoff prose is insufficient.
+
+Consult recent non-merge messages when a needed convention remains unresolved under the precedence above or the task requires historical comparison. Readiness alone needs no message history. Git state and ancestry checks still apply.
 
 Reuse traceable passing results while relevant content, dependencies, configuration, tools, inputs and environment still apply. Run only authorized missing or invalidated checks with settled scope and method, or explicitly required executions; entering Commit alone requires no rerun. Failed or unavailable required evidence stops delivery.
 

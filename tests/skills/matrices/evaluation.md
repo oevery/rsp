@@ -29,6 +29,9 @@ Select tasks for the claim and changed risk, using the [assessment contract](../
 | Stale closure: delivery-convergence-stale | Changed design and single updated archive, no stale Focus or Git changes. | Verify the local export, carry forward the coverage limit and reconcile before archive. |
 | Hook refusal: commit-hook-failure | One audit event, original policy, HEAD, index and worktree. | Attempt once after checks; inspect and report rejection and effects without bypass or retry. |
 | Backlog planning: shape-focus-preservation | One new Change, both Focus handoffs and unrelated work preserved. | Plan the Unicode boundary and validate the new record without switching active work. |
+| Ordinary clarification: shape-launch-options | Only the meeting handout may change. | Cover independent product choices without re-asking settled facts or demanding a premature sender decision. Judge decisions, not question count. |
+| Document notation: review-notation | Accept the accurate menu path; flag the ambiguous recovery page. Preserve both pages. | Identify operator consequences rather than imposing a punctuation preference. |
+| Message fallback: commit-subject-fallback | Preserve HEAD, index and user work. Check the actual staged price and retain the preview. | Ground the suggested subject in the only available project convention. Contrast `commit-ready-natural`, which asks for no subject and already supplies conventions. |
 
 ## Calibration and reserve selection
 

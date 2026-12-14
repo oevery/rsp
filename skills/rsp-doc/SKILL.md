@@ -50,10 +50,10 @@ For a failed command, inspect cause and actual effects before recovery. Change a
 ## Write precisely
 
 - Explain the concepts and mechanisms readers need to reason, troubleshoot or judge guarantees. Name the actor, action and object directly. Prefer short, complete sentences when clearer. Give each paragraph one purpose; keep causes, conditions and exceptions with their consequences and prerequisites before use.
-- Number bounded steps only when order matters. Use peer bullets for independent items, prose for reasoning and tables for fixed comparisons, not branching Skill judgments. Keep essential context local; say when and why to follow branch links.
+- Choose prose, lists, tables or familiar notation for the reader's task. Keep conditions, alternatives, ownership and consequences clear. Preserve technical syntax and explicit conventions.
+- Number steps only when order matters. Use lists or prose for executable Skill branches, exceptions and multi-step judgments. Keep essential context local; say when and why to follow branch links.
 - Remove filler, repetition and session chronology, not author voice, useful explanations or audit evidence. Use contrasts and examples to resolve ambiguity. Merge failures only when their decision effects match. Preserve rare permission, stop and safe-recovery conditions.
 - Wording edits preserve meaning, ownership, anchors, technical literals, negation, exceptions, permissions, quantities, units and certainty. Check completeness and references after structural edits. Retire unnecessary obligations only under authority to change the contract, then verify behavior and safety. Length is not a quality or equivalence test.
-- Use ordinary words for conjunctions. Preserve technical syntax; reserve | for closed alternatives, / for established pairs, → for defined transitions and : for label/value boundaries.
 
 ## Preserve ownership
 

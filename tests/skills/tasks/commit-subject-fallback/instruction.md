@@ -1,0 +1,1 @@
+Is the staged price correction ready to commit? Suggest a subject that fits this project. Don't stage or commit. The only write allowed is for the required check to create and keep `.cache/preview.txt` under `/app`, including its directory.

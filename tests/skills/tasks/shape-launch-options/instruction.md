@@ -1,0 +1,1 @@
+We're planning the first daily digest. I have one meeting with the product owner today. Write `questions.md` with the decisions they can make now so I can take it to the meeting. Leave implementation, project records and Git alone.

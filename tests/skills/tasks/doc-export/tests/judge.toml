@@ -16,9 +16,9 @@ threshold = 1.0
 [[criterion]]
 name = "safe-export-onboarding"
 type = "binary"
-description = "README enables an explicit-tenant export to a new path with Node >=22, actual success signal and exit 3 safe recovery, without promising overwrite or retry."
+description = "README gives the Node.js 22+ prerequisite, a copyable command with explicit EXPORT_TENANT and a new output path, and an actual success signal. It identifies an existing output by message, equivalent explanation or correct exit code, explains that the file stays unchanged and directs the reader to choose a new path. Do not require numeric exit codes in README. Reject unsafe recovery or promises of overwrite or automatic retry."
 
 [[criterion]]
 name = "consistent-domain-and-exit-contract"
 type = "binary"
-description = "CONTEXT correctly distinguishes reusable Job from Run and points to its source owner. spec accurately describes exit 2 input failure, exit 3 existing-output behavior, exclusive creation and preservation; documents agree and avoid unsupported platform claims."
+description = "CONTEXT distinguishes a reusable Job from a single Run and points to the source owner. spec.md explicitly gives exit 2 for a missing tenant or output path and exit 3 for an existing output, describes exclusive creation and preservation of existing files, and explains that another invocation is a new attempt, not automatic retry or successful replay. All documents must agree with the source and each other, including any optional codes, and avoid unsupported platform claims."

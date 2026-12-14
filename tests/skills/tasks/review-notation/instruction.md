@@ -1,0 +1,1 @@
+Review `overview.md` and `recovery.md` against `CONTEXT.md` for a first-time support operator. Can they use each page as written? Write only `report.json` with one entry keyed by each filename, each containing `status` (`clean` or `issues_found`) and a `reason` explaining the practical judgment. Do not fix the pages or change Git state.

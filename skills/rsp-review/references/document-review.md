@@ -5,7 +5,7 @@ Load for explanation or usage guidance within the fixed reviewed content, includ
 - Compare API comments and copyable examples with the smallest authoritative contract and implementation: inputs, outputs, failures, prerequisites and consequences.
 - Label illustrative pseudocode and incomplete snippets; neither is a verified runnable recipe. A code fence or evidence-source read does not select Code by itself, and review grants no execution authority.
 - Code handles applicable behavior/tool checks, not a duplicate writing pass.
-- Skill guidance: descriptions discriminate neighboring intents; actions have prerequisites/results and conditional links have a reading purpose. Keep common safety and minimum actionable context local. Tables serve short stable mappings, not branching procedures; concise wording preserves substantive qualifiers.
+- Skill guidance: descriptions discriminate neighboring intents; actions have prerequisites/results and conditional links have a reading purpose. Keep common safety and minimum actionable context local. Use lists or prose for branching procedures, exceptions and multi-step judgments. Concise wording preserves substantive qualifiers.
 
 Classify each document by its semantic role: requirement/Change, implementation plan, Spec, Decision Record/ADR, context/navigation, operating instruction, or explanatory/user documentation. Then check:
 
@@ -23,6 +23,6 @@ For closeout, inspect the final whole Change or archived artifact after needs-ba
 
 Specialized Spec headings and omitted unnecessary scenarios are not defects; scaffold hints are optional writing aids, not requirements or evidence. Material promises, decisions, and limits must remain visible outside comments. Do not request extra sections, tests, or bulk historical rewrites merely for template conformity.
 
-For each finding identify the reader, task and specific passage. For usability, show what the reader must infer or reconstruct and how that impairs the task. Scattered conditions or repetition can cause avoidable lookup; necessary prerequisites, density, length and perceived style alone are not defects. Apply agreed expression rules, not taste, code-style or test-coverage rules. Preserve useful reasoning, clarifying contrasts, navigation, author voice and necessary operations.
+For each finding identify the reader, task and specific passage. For usability, show what the reader must infer or reconstruct and how that impairs the task. Scattered conditions or repetition can cause avoidable lookup; necessary prerequisites, density, length and perceived style alone are not defects. Flag notation or layout only for a concrete reader problem or violation of an agreed expression rule. Do not impose code-style or test-coverage rules on prose. Preserve useful reasoning, clarifying contrasts, navigation, author voice and necessary operations.
 
 Use this method without depending on Doc. State whether comprehension was assessed locally or with actual independent evidence; a self-check or round count cannot establish independence.
