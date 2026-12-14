@@ -38,7 +38,7 @@ sources:
       - scripts/**
   matt-skills:
     repository: https://github.com/mattpocock/skills.git
-    ref: v1.3.1 # Published Skill collection; release baseline.
+    ref: v1.3.2 # Published Skill collection; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -56,7 +56,7 @@ sources:
       - skills/productivity/**
   openspec:
     repository: https://github.com/Fission-AI/OpenSpec.git
-    ref: v1.14.2 # Workflow CLI and templates; release baseline.
+    ref: v2.4.1 # Workflow CLI and templates; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -67,7 +67,7 @@ sources:
       - openspec/**
   ponytail:
     repository: https://github.com/DietrichGebert/ponytail.git
-    ref: v5.2.0 # Published host integration and Skills; release baseline.
+    ref: v5.4.0 # Published host integration and Skills; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -76,7 +76,7 @@ sources:
       - hooks/**
   spec-kit:
     repository: https://github.com/github/spec-kit.git
-    ref: v1.2.0 # Workflow CLI and templates; release baseline.
+    ref: v1.5.0 # Workflow CLI and templates; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -89,7 +89,7 @@ sources:
       - workflows/**
   compound-engineering:
     repository: https://github.com/EveryInc/compound-engineering-plugin.git
-    ref: compound-engineering-v3.30.5 # Published workflow plugin; release baseline.
+    ref: compound-engineering-v3.40.0 # Published workflow plugin; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -99,7 +99,7 @@ sources:
       - tests/**
   gsd-core:
     repository: https://github.com/open-gsd/gsd-core.git
-    ref: v1.17.0 # Workflow runtime and commands; release baseline.
+    ref: v1.25.0 # Workflow runtime and commands; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -118,7 +118,7 @@ sources:
       - plugins/**/*.yaml
   openai-agents-python:
     repository: https://github.com/openai/openai-agents-python.git
-    ref: v0.24.0 # Agent SDK; release baseline.
+    ref: v0.27.0 # Agent SDK; release baseline.
     paths:
       - README.md
       - LICENSE
@@ -129,7 +129,7 @@ sources:
       - src/agents/extensions/experimental/hosted_multi_agent/model.py
   langgraph:
     repository: https://github.com/langchain-ai/langgraph.git
-    ref: 1.2.15 # Core graph runtime; release baseline.
+    ref: 1.3.3 # Core graph runtime; release baseline.
     paths:
       - README.md
       - LICENSE
@@ -148,7 +148,7 @@ sources:
       - skills/claude-api/*/managed-agents/**
   temporal-workflow-observability:
     repository: https://github.com/temporalio/sdk-typescript.git
-    ref: v1.24.0 # Workflow SDK; release baseline.
+    ref: v1.28.0 # Workflow SDK; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -161,7 +161,7 @@ sources:
       - packages/test/src/workflows/handle-external-workflow-cancellation-while-activity-running.ts
   planning-with-files:
     repository: https://github.com/OthmanAdi/planning-with-files.git
-    ref: v3.24.0 # Published workflow Skill; release baseline.
+    ref: v3.32.1 # Published workflow Skill; release baseline.
     paths:
       - README.md
       - LICENSE
@@ -185,14 +185,14 @@ sources:
       - .cursor/rules/**
   skills-cli:
     repository: https://github.com/vercel-labs/skills.git
-    ref: v1.7.2 # Skill distribution CLI; release baseline.
+    ref: v1.10.1 # Skill distribution CLI; release baseline.
     paths:
       - README.md
       - package.json
       - src/**
   superpowers:
     repository: https://github.com/obra/superpowers.git
-    ref: v7.0.0 # Published workflow Skills; release baseline.
+    ref: v7.1.0 # Published workflow Skills; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -200,7 +200,7 @@ sources:
       - tests/**
   addy-agent-skills:
     repository: https://github.com/addyosmani/agent-skills.git
-    ref: 0.6.13 # Published Skill collection; release baseline.
+    ref: 0.6.19 # Published Skill collection; release baseline.
     paths:
       - README.md
       - LICENSE*
@@ -250,7 +250,9 @@ sources:
       - .agents/notes/*/*/**
       - .agents/skills/dsh-*/**
       - .agents/skills/record-browser-gif/**
-      - packages/preset/agent-preset/skills/agent-experience/**
+      - .agents/skills/agent-experience/**
+      - packages/preset/agent-preset/skills/dsh-doc/SKILL.md
+      - packages/preset/agent-preset/skills/dsh-doc/references/tool-design.md
       - docs/architecture.md
       - docs/defensive-patterns.md
       - docs/testing.md
@@ -286,7 +288,7 @@ sources:
       - tests/**
   skillspector:
     repository: https://github.com/NVIDIA/SkillSpector.git
-    ref: v2.12.0 # Skill analysis tooling; release baseline.
+    ref: v2.13.9 # Skill analysis tooling; release baseline.
     paths:
       - README.md
       - LICENSE

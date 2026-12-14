@@ -11,6 +11,17 @@
       ],
       "repository": "https://github.com/addyosmani/agent-skills.git"
     },
+    "addy-agent-skills@57d90c8b288b6d87787e6451f24af6e095ef4488": {
+      "paths": [
+        "AGENTS.md",
+        "LICENSE*",
+        "README.md",
+        "evals/**",
+        "scripts/**",
+        "skills/**"
+      ],
+      "repository": "https://github.com/addyosmani/agent-skills.git"
+    },
     "addy-agent-skills@a06bc63b3f8b829c14b0bbf53d99fefc39d58092": {
       "paths": [
         "AGENTS.md",
@@ -43,6 +54,16 @@
       ],
       "repository": "https://github.com/agentskills/agentskills.git"
     },
+    "agent-skills-spec@83021e2be457a9b6679148719c1f6074f0ad975e": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "docs/**/*.md",
+        "docs/**/*.mdx",
+        "skills-ref/**"
+      ],
+      "repository": "https://github.com/agentskills/agentskills.git"
+    },
     "andrej-karpathy-skills@2c606141936f1eeef17fa3043a72095b4765b9c2": {
       "paths": [
         ".claude-plugin/**",
@@ -53,6 +74,17 @@
         "skills/karpathy-guidelines/SKILL.md"
       ],
       "repository": "https://github.com/multica-ai/andrej-karpathy-skills.git"
+    },
+    "antfu-skills@816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "instructions/**",
+        "meta.ts",
+        "scripts/**",
+        "skills/**/*.md"
+      ],
+      "repository": "https://github.com/antfu/skills.git"
     },
     "antfu-skills@e53a142a2420e8cd812cfe9ed0484ab01bc856aa": {
       "paths": [
@@ -84,6 +116,14 @@
       ],
       "repository": "https://github.com/anthropics/skills.git"
     },
+    "anthropic-doc-coauthoring@c82f95bc9d46711013adb11f692bcd915f559ce0": {
+      "paths": [
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "skills/doc-coauthoring/**"
+      ],
+      "repository": "https://github.com/anthropics/skills.git"
+    },
     "anthropic-doc-coauthoring@dbd4588f9e1033efb41dad4bef2f7947c8993d44": {
       "paths": [
         "README.md",
@@ -93,6 +133,15 @@
       "repository": "https://github.com/anthropics/skills.git"
     },
     "anthropic-managed-agents@683bc88e56f3e09ba94f7055977f3d3aa499f202": {
+      "paths": [
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "skills/claude-api/*/managed-agents/**",
+        "skills/claude-api/shared/managed-agents-*.md"
+      ],
+      "repository": "https://github.com/anthropics/skills.git"
+    },
+    "anthropic-managed-agents@c82f95bc9d46711013adb11f692bcd915f559ce0": {
       "paths": [
         "README.md",
         "THIRD_PARTY_NOTICES.md",
@@ -111,6 +160,14 @@
       "repository": "https://github.com/anthropics/skills.git"
     },
     "anthropic-skill-creator@683bc88e56f3e09ba94f7055977f3d3aa499f202": {
+      "paths": [
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "skills/skill-creator/**"
+      ],
+      "repository": "https://github.com/anthropics/skills.git"
+    },
+    "anthropic-skill-creator@c82f95bc9d46711013adb11f692bcd915f559ce0": {
       "paths": [
         "README.md",
         "THIRD_PARTY_NOTICES.md",
@@ -149,6 +206,17 @@
       "repository": "https://github.com/EveryInc/compound-engineering-plugin.git"
     },
     "compound-engineering@efcb657d9a5733ccc154c36cc7d3d78b4136eb23": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "docs/guides/**",
+        "docs/solutions/skill-design/**",
+        "skills/**",
+        "tests/**"
+      ],
+      "repository": "https://github.com/EveryInc/compound-engineering-plugin.git"
+    },
+    "compound-engineering@fee989473c030702c76a8e3e9df69f06cf49fb85": {
       "paths": [
         "LICENSE*",
         "README.md",
@@ -201,6 +269,29 @@
       ],
       "repository": "https://github.com/deepseek-ai/deepseek-harness.git"
     },
+    "deepseek-harness@bb6cdc38265d7e445b9ae6e18ff025cc918a9b87": {
+      "paths": [
+        ".agents/notes/*.md",
+        ".agents/notes/*/*/**",
+        ".agents/notes/*/AGENTS.md",
+        ".agents/notes/*/README*.md",
+        ".agents/skills/agent-experience/**",
+        ".agents/skills/dsh-*/**",
+        ".agents/skills/record-browser-gif/**",
+        "AGENTS.md",
+        "LICENSE",
+        "README.md",
+        "README.zh.md",
+        "docs/architecture.md",
+        "docs/defensive-patterns.md",
+        "docs/testing.md",
+        "packages/preset/agent-preset/skills/agent-experience/**",
+        "packages/preset/agent-preset/skills/dsh-doc/SKILL.md",
+        "packages/preset/agent-preset/skills/dsh-doc/references/tool-design.md",
+        "scripts/**"
+      ],
+      "repository": "https://github.com/deepseek-ai/deepseek-harness.git"
+    },
     "everything-claude-code@c05b2d6614f62f6db0047669aa4eefb223d478f9": {
       "paths": [
         "LICENSE*",
@@ -224,6 +315,13 @@
       ],
       "repository": "https://github.com/google-gemini/gemini-cli.git"
     },
+    "gemini-docs@1ae374fd57f77d95d0860c506b7e0c235cc0e085": {
+      "paths": [
+        ".gemini/skills/docs-writer/**",
+        "LICENSE"
+      ],
+      "repository": "https://github.com/google-gemini/gemini-cli.git"
+    },
     "gemini-docs@ef59c532f07fbb3a58dd68bac024ae217e9c73ce": {
       "paths": [
         ".gemini/skills/docs-writer/**",
@@ -232,6 +330,17 @@
       "repository": "https://github.com/google-gemini/gemini-cli.git"
     },
     "gsd-core@1b362a1f688ce35d88594b535c50db36536d9e68": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "agents/**",
+        "commands/**",
+        "docs/**/*.md",
+        "src/**"
+      ],
+      "repository": "https://github.com/open-gsd/gsd-core.git"
+    },
+    "gsd-core@5365a9354b15c454167748b730aa17e7079d4d76": {
       "paths": [
         "LICENSE*",
         "README.md",
@@ -282,6 +391,24 @@
       ],
       "repository": "https://github.com/ayghri/i-have-adhd.git"
     },
+    "i-have-adhd@658a9d0ff51e087300d864d8fa3569426337f997": {
+      "paths": [
+        ".github/workflows/**",
+        ".opencode/**",
+        "AGENTS.md",
+        "INSTALL.md",
+        "LICENSE",
+        "README.md",
+        "evals/**",
+        "extensions/**",
+        "hooks/**",
+        "package.json",
+        "scripts/**",
+        "skills/**",
+        "tests/**"
+      ],
+      "repository": "https://github.com/ayghri/i-have-adhd.git"
+    },
     "i-have-adhd@723af7d9afaf43eb871dbcce6129e2bf80de90d5": {
       "paths": [
         ".github/workflows/**",
@@ -301,6 +428,18 @@
       "repository": "https://github.com/ayghri/i-have-adhd.git"
     },
     "langgraph@08a345637fb2bd499f69c90056a22c478a468817": {
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "libs/langgraph/langgraph/_internal/_replay.py",
+        "libs/langgraph/langgraph/types.py",
+        "libs/langgraph/tests/test_interruption.py",
+        "libs/langgraph/tests/test_pregel.py",
+        "libs/langgraph/tests/test_subgraph_persistence.py"
+      ],
+      "repository": "https://github.com/langchain-ai/langgraph.git"
+    },
+    "langgraph@288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db": {
       "paths": [
         "LICENSE",
         "README.md",
@@ -355,6 +494,25 @@
       ],
       "repository": "https://github.com/mattpocock/skills.git"
     },
+    "matt-skills@d1478fcb140db0b93c0c8df17bcfd311844749d0": {
+      "paths": [
+        ".agents/**",
+        ".changeset/**",
+        ".claude-plugin/**",
+        ".out-of-scope/**",
+        "CLAUDE.md",
+        "CONTEXT.md",
+        "LICENSE*",
+        "README.md",
+        "docs/engineering/**",
+        "docs/productivity/**",
+        "package.json",
+        "scripts/**",
+        "skills/engineering/**",
+        "skills/productivity/**"
+      ],
+      "repository": "https://github.com/mattpocock/skills.git"
+    },
     "matt-skills@f3fc5632f401156837ee3872f14fe33ccf1024ea": {
       "paths": [
         ".agents/**",
@@ -375,6 +533,18 @@
       "repository": "https://github.com/mattpocock/skills.git"
     },
     "moyu@f276e3cc8a7fba8a71a6aa2180ffb991c138bbc3": {
+      "paths": [
+        "CHANGELOG.md",
+        "LICENSE*",
+        "README.md",
+        "benchmark/**",
+        "linter/**",
+        "package.json",
+        "skills/**"
+      ],
+      "repository": "https://github.com/uucz/moyu.git"
+    },
+    "moyu@f9ef7d0a01fe10c177a15f0f311c35acb0dad6b5": {
       "paths": [
         "CHANGELOG.md",
         "LICENSE*",
@@ -410,6 +580,18 @@
       ],
       "repository": "https://github.com/openai/openai-agents-python.git"
     },
+    "openai-agents-python@3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f": {
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/handoffs.md",
+        "docs/results.md",
+        "docs/tools.md",
+        "src/agents/extensions/experimental/hosted_multi_agent/model.py",
+        "src/agents/run_state.py"
+      ],
+      "repository": "https://github.com/openai/openai-agents-python.git"
+    },
     "openai-agents-python@71c2da4de47159ccc37905b8fe781be805dbfa66": {
       "paths": [
         "LICENSE",
@@ -434,7 +616,21 @@
       ],
       "repository": "https://github.com/openai/openai-agents-python.git"
     },
+    "openai-gpt-6-3-astra@20261214T025051632Z": {
+      "limitations": "Primary-source research only; reuse terms not established. No product asset adoption.",
+      "origin": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md retrieved 2026-12-14T02:50:51Z"
+    },
     "openai-plugins@0722921d5542fc593105c27bd52630babd8b8c2a": {
+      "paths": [
+        ".agents/plugins/**",
+        "README.md",
+        "plugins/**/*.json",
+        "plugins/**/*.md",
+        "plugins/**/*.yaml"
+      ],
+      "repository": "https://github.com/openai/plugins.git"
+    },
+    "openai-plugins@31d70cc1dabdeb08f4e12e9b2209de4d262e7f96": {
       "paths": [
         ".agents/plugins/**",
         "README.md",
@@ -453,6 +649,18 @@
         "plugins/**/*.yaml"
       ],
       "repository": "https://github.com/openai/plugins.git"
+    },
+    "openspec@288182470c89874d098609396b98ce129ff4d4ab": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "docs-lab/**/*.md",
+        "docs/**/*.md",
+        "openspec/**",
+        "schemas/**",
+        "src/**"
+      ],
+      "repository": "https://github.com/Fission-AI/OpenSpec.git"
     },
     "openspec@87c3595ace6a2e22957f39ebe5b74c2f2316e0cb": {
       "paths": [
@@ -489,6 +697,21 @@
         "src/**"
       ],
       "repository": "https://github.com/Fission-AI/OpenSpec.git"
+    },
+    "planning-with-files@0873f1d4c7d64894ecf8cccf1e62b37af69a689d": {
+      "paths": [
+        ".agents/skills/planning-with-files/**",
+        "LICENSE",
+        "README.md",
+        "docs/attestation-locking.md",
+        "docs/codex.md",
+        "docs/evals.md",
+        "docs/workflow.md",
+        "scripts/**",
+        "templates/**",
+        "tests/**"
+      ],
+      "repository": "https://github.com/OthmanAdi/planning-with-files.git"
     },
     "planning-with-files@41f60aeca8bae0b145ec0e9421a7abd747ae2b69": {
       "paths": [
@@ -540,6 +763,16 @@
       ],
       "repository": "https://github.com/DietrichGebert/ponytail.git"
     },
+    "ponytail@4b36f09c2754e7663f93afe1ee8b79b684e59356": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "benchmarks/**",
+        "hooks/**",
+        "skills/**"
+      ],
+      "repository": "https://github.com/DietrichGebert/ponytail.git"
+    },
     "ponytail@552acd5efd0aeae2583a12efe39373d2f076f25e": {
       "paths": [
         "LICENSE*",
@@ -551,6 +784,15 @@
       "repository": "https://github.com/DietrichGebert/ponytail.git"
     },
     "prisma-docs@2b2619ee73141cd107d4ce0c2e10c58bf50334b6": {
+      "paths": [
+        ".claude/skills/docs-agent-ready/**",
+        ".claude/skills/docs-reader-review/**",
+        ".claude/skills/docs-writer/**",
+        "README.md"
+      ],
+      "repository": "https://github.com/prisma/web.git"
+    },
+    "prisma-docs@38755077555d89d776e2c6e2ba49ad54d5b1e0b1": {
       "paths": [
         ".claude/skills/docs-agent-ready/**",
         ".claude/skills/docs-reader-review/**",
@@ -669,6 +911,14 @@
       ],
       "repository": "https://github.com/vercel-labs/skills.git"
     },
+    "skills-cli@71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862": {
+      "paths": [
+        "README.md",
+        "package.json",
+        "src/**"
+      ],
+      "repository": "https://github.com/vercel-labs/skills.git"
+    },
     "skills-cli@958f4b7389ba698b0a6a26a1e505ae2af82364d2": {
       "paths": [
         "README.md",
@@ -678,6 +928,18 @@
       "repository": "https://github.com/vercel-labs/skills.git"
     },
     "skillspector@3c8e4b958fda9602e0044885f766be0e49f03585": {
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "docs/**",
+        "skills/**",
+        "src/**",
+        "tests/**"
+      ],
+      "repository": "https://github.com/NVIDIA/SkillSpector.git"
+    },
+    "skillspector@9af01233e8f77a83c230829787e243e56d5c24e7": {
       "paths": [
         "LICENSE",
         "README.md",
@@ -702,6 +964,20 @@
       "repository": "https://github.com/NVIDIA/SkillSpector.git"
     },
     "spec-kit@4ca46a0706a662b1edc07086ef16f021820c2db0": {
+      "paths": [
+        ".specify/**",
+        "LICENSE*",
+        "README.md",
+        "docs/**/*.md",
+        "extensions/**",
+        "presets/**",
+        "src/**",
+        "templates/**",
+        "workflows/**"
+      ],
+      "repository": "https://github.com/github/spec-kit.git"
+    },
+    "spec-kit@5e688358d1b016b4ea9ff0c06d463e0a526bdecf": {
       "paths": [
         ".specify/**",
         "LICENSE*",
@@ -743,6 +1019,15 @@
       ],
       "repository": "https://github.com/github/spec-kit.git"
     },
+    "superpowers@522986dabe61efd8bee711a6ffe30df679cf6195": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "skills/**",
+        "tests/**"
+      ],
+      "repository": "https://github.com/obra/superpowers.git"
+    },
     "superpowers@8ca22dba9a94f28898bbce59f2537ff4d87c747d": {
       "paths": [
         "LICENSE*",
@@ -776,6 +1061,20 @@
       "repository": "https://github.com/temporalio/sdk-typescript.git"
     },
     "temporal-workflow-observability@5a02cb820d1f77aa991fe8ad746077ac56884797": {
+      "paths": [
+        "LICENSE*",
+        "README.md",
+        "packages/test/src/workflows/handle-external-workflow-cancellation-while-activity-running.ts",
+        "packages/test/src/workflows/signal-update-ordering.ts",
+        "packages/test/src/workflows/signals-are-always-processed.ts",
+        "packages/test/src/workflows/unblock-or-cancel.ts",
+        "packages/workflow/src/cancellation-scope.ts",
+        "packages/workflow/src/interfaces.ts",
+        "packages/workflow/src/workflow.ts"
+      ],
+      "repository": "https://github.com/temporalio/sdk-typescript.git"
+    },
+    "temporal-workflow-observability@6f38a51a0b3cea6eb412bf392644522c1607e49a": {
       "paths": [
         "LICENSE*",
         "README.md",
