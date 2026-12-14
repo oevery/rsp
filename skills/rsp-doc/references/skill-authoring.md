@@ -19,10 +19,9 @@ Use for creating or revising a Skill. Apply Doc's language, expression and autho
 
 ## Make execution concise
 
-- Organize the ordinary task around its goal, necessary inputs, authorized action, completion evidence and real stops. Choose headings for the task, not a universal template. Continue ordinary authorized checks. Prescribe order only for correctness, safety or contract dependencies.
-- Revise the existing owner before adding a rule for the same decision. Merge repeated conditions and remove instructions no longer needed within the authorized contract delta. An incident warrants a new constraint only for a reusable gap, not noncompliance or tool/fixture failure alone.
-- Keep shared guidance and necessary local safety context visible. Link substantial branch-only knowledge with its reading condition and purpose; ordinary tasks need no unrelated recovery or delivery detail. A short Skill needs no router or extra files. Split or merge resources only when it improves the reading path, not when it merely moves mandatory text. Honor the declared distribution boundary. RSP ships as a suite: shared concepts may reference Core resources directly; independent Skills keep their own resource closure. Never depend on a maintainer repository Spec.
-- Retain generic teaching or old model-compensation instructions only for a current task-specific need. A newer model label alone proves neither redundancy nor safe removal of a constraint.
+- Make ordinary work executable from the goal, inputs, authority, actions, checks and stops. Require order only for correctness, safety or contract dependencies.
+- Revise the existing decision owner before adding constraints. Generic teaching and model-specific guidance need a current task reason. Neither a newer model nor an isolated tool, fixture or compliance failure establishes a contract gap.
+- Keep common safety and minimum actionable context local. Split or merge resources only to improve actual reading paths; avoid mandatory detours through unrelated recovery or delivery detail. Honor package closure: RSP may link directly to Core references, independent Skills keep their own resources. Never depend on a maintainer Spec.
 - Reuse tools for deterministic work; the Skill owns method selection and interpretation within its authority. Preserve named mandatory commands, provenance, independence and protected operations when replacing a tool-only method. Add a script only when repetition or fragility warrants it, and run changed helpers safely. Check incoming links before moving resources.
 
 ## Check the changed risk

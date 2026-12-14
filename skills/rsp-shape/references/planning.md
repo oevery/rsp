@@ -2,6 +2,8 @@
 
 Load only for authorized planning-artifact work, before choosing or naming an owner, creating/refining a Change or Group, or updating the selected Change Design. Advice alone grants no artifact mutation.
 
+Preserve the prior Focus set before creation. If creation focuses the new Change, restore that exact set immediately unless selection was requested.
+
 ## Choose and name the owner
 
 For a new WorkRef, canonically normalize a valid user-supplied identity. Otherwise follow the nearest explicit project/domain naming convention; absent both, infer ASCII lowercase kebab-case from stable domain or technical terms. Artifact, commit, response, host locale and TUI language settings do not select or translate WorkRefs. Explicit input or project/domain conventions may use safe Unicode. Language or naming changes never rename existing open or archived identities.
@@ -17,7 +19,7 @@ Keep one observable outcome per Change:
 - `Design`: approach, responsibility boundaries, and necessary tradeoffs, not repeated requirements or tasks;
 - `Tasks`: current checkable work, with prescribed order only where correctness, safety, or migration requires it;
 - `Verify`: settled acceptance evidence under the current work record rules below; do not introduce new public requirements;
-- `Blockers`: dependencies and decisions, or `none`.
+- `Blockers`: unresolved dependencies and decisions, or standalone `None`.
 
 Keep the six sections; small changes need only proportionate content. Plain-prose HTML scaffold hints may remain or be removed; they guide writing, never supply requirements, evidence, or completed content. Resolve body placeholders and keep all material decisions visible outside comments.
 

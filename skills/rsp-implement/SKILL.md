@@ -1,6 +1,6 @@
 ---
 name: rsp-implement
-description: Diagnose unexplained symptoms read-only or implement authorized bounded tasks or ready RSP Changes with ordinary own checks, risk-selected test-first work and fixed-finding correction. Not fixed-scope review or whole-document writing.
+description: Diagnose symptoms or investigate fixed findings read-only. Implement authorized tasks and corrections, including requests to verify the fix. Not formal review, whole-document writing or separate WorkOwner verification.
 license: MIT
 metadata:
   author: oevery
@@ -9,9 +9,9 @@ metadata:
 
 # RSP Implement
 
-For tracked work, read the [shared work model](../rsp/references/work-model.md) when its identity and ownership definitions are missing from the current context. Use logical WorkRefs in commands and reports; cite file locations separately. Direct invocation needs no prior Core execution.
+Direct use needs no Core preflight. For tracked work, load missing [identity and ownership definitions](../rsp/references/work-model.md). Use logical WorkRefs in commands and reports; cite paths separately.
 
-Implement one bounded authorized task, run minimum sufficient own checks and retain necessary tracked Change evidence. Select the mode before loading its method. Changing methods within the same authority needs no handoff. No mode grants Git, review, lifecycle, external-action or approval authority.
+Own the bounded fix and its minimum sufficient checks. Changing methods within the same authority needs no handoff. No mode grants Git, review, lifecycle, external-action or approval authority.
 
 Responses follow explicit instruction, personal instructions, then conversation language. Preserve existing artifact language and canonical identifiers, commands and values. New artifacts follow explicit instruction, effective configuration, scoped project instructions, then conversation language.
 
@@ -24,30 +24,24 @@ Mutation requires one of:
 - A bounded direct task with explicit scope and acceptance; no WorkRef or RSP writeback.
 - A ready Change selected by explicit WorkRef or resolved from the FocusSet, with settled acceptance and exact product authority. Multiple markers are candidates; a Group Brief is context, not executable work.
 
-Diagnosis-only investigates a bounded symptom read-only without a ready mutation owner or WorkRef. A suspected cause grants no mutation. For an authorized fix, diagnose an unexplained cause first; after confirmation continue the same request only with settled owner, scope and mutation authority.
+Inspect applicable instructions, relevant Specs and decisions, owning code and tests. For tracked work read the Brief when grouped, then the selected Change. Use known paths, discover missing context and inspect sources yourself. Missing optional context need not block independent reads; handle execution errors and missing required inputs.
 
-Inspect applicable instructions, the selected Change/Brief when tracked, relevant Specs and decisions, and the owning code and tests. Use supplied paths and discover missing context as needed; a dispatch summary does not replace source inspection. Operate only in the execution location supplied by the host.
-
-For optional context discovery, distinguish no matches from execution errors: no matches should not block independent subsequent reads, while missing required inputs and actual execution errors still need handling.
-
-Within the confirmed checkout/worktree, prefer paths relative to the command or tool's explicit working directory for repository reads, searches and edits. Reuse the known execution root; do not switch worktrees to make a path resolve. Use absolute paths when the tool requires them, accessing files outside that root, or explicitly locating another authorized root; a path alone does not establish checkout identity or revision.
+Work in the host-confirmed checkout, preferring paths relative to the tool's working directory. Use absolute paths when required or accessing authorized locations outside that root. Paths alone prove neither checkout nor revision; never switch worktrees to resolve a path.
 
 When work affects modeled structure, responsibilities, dependencies or bindings, use [architecture knowledge](../rsp/references/architecture.md) for reading, synchronization and own checks.
 
 Select the method from the request and evidence:
 
-- **Diagnosis:** for an unexplained symptom or diagnosis-only request, load [diagnosis](references/diagnosis.md) before any fix. Diagnosis-only remains read-only and ends with cause evidence or an unresolved discriminating check.
+- **Diagnosis:** investigate an unexplained symptom or diagnosis request [read-only](references/diagnosis.md), even without a WorkRef. Continue to a fix only after confirming the cause and establishing owner, scope and mutation authority.
 - **Ordinary implementation:** for a clear authorized correction, implement directly; no branch reference is needed.
 - **Test-first:** after the cause and authorized behavior are clear, load [test-first](references/test-first.md) only when explicitly required or a concrete changed risk makes pre-mutation RED safer. Testability or being a fix is insufficient.
 - **Fixed findings:** for a known review report and bounded investigation authority, load [finding-resolution](references/finding-resolution.md). Supply dispositions and one authorized correction with checks; Core owns any required cross-capability re-review loop. A report or accepted finding alone grants no mutation.
 
-These are conditional methods, not separate controllers.
-
 ## Preserve authority
 
-Identify outcome, owner, verification, and pre-existing work. For tracked work, update only authorized Change sections; a direct task creates no Change, WorkRef, or RSP lifecycle state. Preserve unrelated modified, staged, and untracked work. Stop when overlap would discard, guess, or rewrite pre-existing intent.
+Identify outcome, owner, verification and pre-existing work. Update only authorized Change sections. Preserve unrelated modified, staged and untracked work. Stop when overlap would discard, guess or rewrite pre-existing intent.
 
-Git delivery, publication, deployment, approval, and out-of-scope deletion require separate explicit authority. For conflicts, inspect base/ours/theirs, preserve unrelated work, resolve only evidenced scope, rerun affected checks, and stop before staging, continuing, aborting, or committing. Verify named findings first.
+Git delivery, publication, deployment, approval and out-of-scope deletion require separate explicit authority. For an intersecting conflict, use [conflict handling](../rsp/references/conflict-handling.md). Resolve only authorized content; stop before staging, continuing, aborting or committing. Verify named findings first.
 
 ## Admit boundaries and permanent tests
 
@@ -65,7 +59,7 @@ Derive expectations from the contract or independent examples. Assert outcomes a
 
 ## Continue within the evidence boundary
 
-Investigate new failures and correct in scope. For a tool-only obstacle, inspect cause/effects before a permitted repair or replacement. Continue only with safe replay and unchanged goal, owner, scope, baseline, authority and required evidence. Named checks and command-owned RSP operations retain their methods.
+Investigate new failures and correct in scope. Before changing a tool-only method inspect cause and effects. Require safe replay and unchanged goal, owner, scope, baseline, authority and evidence requirements. Preserve named checks and command-owned RSP operations.
 
 Stop for a repeated failure without new discriminating evidence, non-convergence, changed owner/scope/acceptance/authority, unknown mutation effects, unsafe or one-shot replay, or unavailable mandatory evidence or environment. An independent reviewer or verifier required by acceptance remains a separate read-only owner and cannot be replaced by the implementer's checks.
 
@@ -78,7 +72,7 @@ Use `rsp-doc` for document/Skill writing and whole-Change convergence within exi
 After final mutation, establish minimum sufficient evidence for tracked Required checks or direct-task acceptance:
 
 - Reuse traceable passing results when the tested boundary and relevant code, dependencies, configuration, tools, inputs and environment still apply. Phase changes and unrelated edits do not invalidate evidence.
-- Run missing, failed or invalidated checks and risk-justified additions, including checks affected by integration. Named checks retain their method and coverage; explicit reruns and independent execution remain binding.
+- Run missing, failed or invalidated checks and risk-justified additions, including checks affected by integration. Explicit reruns and independent execution remain binding.
 - If no verification method is prescribed, choose the lowest-cost existing test, static check, build or other evidence that decisively establishes acceptance. A new test is not required.
 - Match the actual target, inputs, coverage and completion to the declared check. Invocation errors or incomplete observations do not by themselves prove a product defect. Record command, tested scope, result, source and omissions, distinguishing reused evidence from new execution. Failed, unavailable or untraceable evidence cannot establish completion.
 

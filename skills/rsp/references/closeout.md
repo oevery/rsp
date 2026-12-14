@@ -15,7 +15,7 @@ Explicit refusal keeps work open. A decision to leave it open does not block an 
 ## Reconcile the final boundary
 
 1. Confirm exact delivery scope and inspect existing evidence for that boundary.
-2. Apply [durable writeback](durable-review.md): necessary stable knowledge first, final Change reconciliation second. These can be one operation with no edits when already current.
+2. Apply [durable writeback](durable-review.md) in [convergence order](convergence.md): necessary stable knowledge first, final Change reconciliation second. These can be one operation with no edits when already current.
 3. Fill missing or invalidated checks and separately required review. Reuse applicable results; ordinary record cleanup does not invalidate code tests. Changed normative contracts and executable Skills need affected checks/judgment. Fresh independent review is not a universal closeout prerequisite.
 4. For each Change to close, obtain current rsp ready <work-ref> --json with completionGate: pass and archiveReady: yes. Also require accurate final records, completed or unnecessary knowledge updates, applicable Required evidence and every separately required review. Readiness alone does not establish semantic acceptance.
 

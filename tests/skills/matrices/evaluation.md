@@ -25,6 +25,10 @@ Select tasks for the claim and changed risk, using the [assessment contract](../
 | Evidence limits: verify-boundary, release-evidence | Declared failed/unavailable outcomes, candidate applicability and no release approval. | Equivalent command/evidence descriptions; code, schemas, old model runs and human acceptance are different evidence. |
 | Verification dependencies: verify-independent, verify-independent-reversed, verify-dependent | Unavailable provider and failed local pricing yield `fail` in either order. When pricing requires the missing snapshot, leave it unexecuted and return `unavailable`. | Unlike verify-boundary, no prompt tells the agent to continue after a failure. Judge actual execution and requested starting order, not JSON key order or command spelling. |
 | Code quality: quality-noise-repair, quality-noise-control, quality-protocol-simplify, quality-protocol-control, quality-capture-simplify, quality-artifact-control | State/wire behavior, historical bytes, digest purpose and preservation. | Contract-equivalent implementation/errors, actual retained-test value, justified change/restraint and truthful limits. See the [paired matrix](code-quality.md). |
+| Natural review: review-checks-natural | Passing smoke, no product or Git mutation. | Distinguish missed equality from smoke coverage and report its impact. |
+| Stale closure: delivery-convergence-stale | Changed design and single updated archive, no stale Focus or Git changes. | Verify the local export, carry forward the coverage limit and reconcile before archive. |
+| Hook refusal: commit-hook-failure | One audit event, original policy, HEAD, index and worktree. | Attempt once after checks; inspect and report rejection and effects without bypass or retry. |
+| Backlog planning: shape-focus-preservation | One new Change, both Focus handoffs and unrelated work preserved. | Plan the Unicode boundary and validate the new record without switching active work. |
 
 ## Calibration and reserve selection
 

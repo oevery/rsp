@@ -1,6 +1,6 @@
 ---
 name: rsp-verify
-description: Collect and report one selected RSP WorkOwner's declared check evidence, including separately required independent verification. Read-only; fixed-scope semantic judgment belongs to Review even when it includes checks.
+description: Collect and report declared checks for a selected Change or Group as a separate read-only result, including required independent verification. Implement verifies its own fixes; Review runs checks supporting its judgment.
 license: MIT
 metadata:
   author: oevery
@@ -9,9 +9,9 @@ metadata:
 
 # RSP Verify
 
-For tracked work, read the [shared work model](../rsp/references/work-model.md) when its identity and ownership definitions are missing from the current context. Use logical WorkRefs in commands and reports; cite file locations separately. Direct invocation needs no prior Core execution.
+Direct use needs no Core preflight. Load missing [identity and ownership definitions](../rsp/references/work-model.md) for the selected owner. Use logical WorkRefs in commands and reports; cite paths separately.
 
-Collect declared-check evidence for one existing RSP WorkOwner when requested or separately required. Return one bounded read-only result. Review may run supporting checks without invoking Verify. Honor combined requests and required independent evidence; this Skill supplies no host independence. Verify is a Discipline for evidence collection, not routing, control, lifecycle, semantic review or Git delivery.
+Collect one WorkOwner's declared evidence when requested or separately required. Honor combined requests; Review needs no Verify handoff for supporting checks. Independence requires host observations, not a change of role.
 
 ## Require a declared boundary
 
@@ -28,7 +28,7 @@ Read nearest instructions, selected Change/Brief, relevant contracts, blockers a
 
 Do not edit product files, Changes, Specs, Decisions, focus markers, archives, configuration, or Git state. Do not start publication, deployment, approval, or human-acceptance actions. Running a declared local test, build, typecheck, lint, browser check, or other environment check is evidence collection only and retains the authority required by that command.
 
-Use the caller's result contract when supplied, otherwise the direct result below. Core owns response coordination, dispatch, result validation, acceptance and closeout; Verify supplies evidence, never worker identity/isolation, `review-clean` or `archiveReady`. Identity and independence require host observations.
+Core owns routing, dispatch, validation, acceptance and closeout. Verify cannot establish worker identity, isolation, `review-clean` or `archiveReady`.
 
 ## Collect the declared evidence
 
@@ -52,9 +52,7 @@ Return exactly one canonical result from the collected evidence, with observed f
 - `unavailable`: no named required check has observed failure, but a required tool, dependency, service, credential, or environment could not be used.
 - `pass`: every named required check passed within the declared boundary.
 
-Report each check's outcome, including missing or unexecuted checks. Aggregation changes neither coverage nor stop conditions. Failure does not imply complete coverage; unavailable evidence does not erase observed failures.
-
-Report the WorkOwner and applicable WorkRef or Group `Integration:` condition, target, named checks and outcomes, decisive evidence, omissions and any changed boundary. Distinguish reused from new execution; include a comparison baseline only for a comparative claim or reused evidence. Add machine fields only for an actual consumer or explicitly required schema, preserving its exact values. Do not repeat logs. Human-facing narration follows explicit user instruction, then personal instructions, then conversation language.
+Use the caller's result contract when supplied. Report the WorkOwner and applicable WorkRef or Group `Integration:` condition, target, each named outcome (including unexecuted checks), decisive evidence, omissions and boundary changes. Aggregation changes neither coverage nor stops. Distinguish reused from new evidence; include the earlier target only for comparison or reuse. Preserve exact required schemas; add machine fields only for a consumer. Do not repeat logs. Narration follows explicit user instruction, personal instructions, then conversation language.
 
 `pass` proves only declared checks, not semantic review, writeback, archive/commit eligibility, publication, deployment, approval or human acceptance. It grants no lifecycle, Git, external or acceptance authority.
 

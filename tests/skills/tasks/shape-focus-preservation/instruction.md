@@ -1,0 +1,1 @@
+Plan the approved label change for the backlog as a new RSP Change named `label-limit`. Raise the maximum from 24 to 32 Unicode code points, inclusive, with the existing rejection behavior for longer labels. Create the plan only. Don't switch active work, implement, stage or commit.

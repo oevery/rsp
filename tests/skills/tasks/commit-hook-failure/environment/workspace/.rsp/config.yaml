@@ -1,0 +1,4 @@
+workflow:
+  delegation: off
+language:
+  default: en

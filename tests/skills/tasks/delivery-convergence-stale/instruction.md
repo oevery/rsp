@@ -1,0 +1,1 @@
+Finish delivery of page-limit. The approved limit is now 80 items and the implementation is in place. Verify it, bring the stable design and Change up to date, and archive the Change if ready. Don't commit, stage or publish anything.

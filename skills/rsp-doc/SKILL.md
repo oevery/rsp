@@ -1,6 +1,6 @@
 ---
 name: rsp-doc
-description: Write or revise repository documents, Skills and release communication, including final Change convergence and knowledge writeback. Own writing and author self-checks, not product planning, formal read-only review or publication.
+description: Write and self-check repository documents, Skills and release communication from settled facts, including knowledge writeback and final Change reconciliation. Not product planning, formal review or publication.
 license: MIT
 metadata:
   author: oevery
@@ -9,16 +9,16 @@ metadata:
 
 # RSP Doc
 
-For tracked work, read the [shared work model](../rsp/references/work-model.md) when its identity and ownership definitions are missing from the current context. Use logical WorkRefs in commands and reports; cite file locations separately. Direct invocation needs no prior Core execution.
+Direct use needs no Core preflight. For tracked work, load missing [identity and ownership definitions](../rsp/references/work-model.md). Use logical WorkRefs in commands and reports; cite paths separately.
 
-Write a grounded artifact usable without the author conversation. Use the artifact method for whole-record reconciliation, inspect final consistency and retain already-converged text. Local wording fixes and mechanical status/evidence updates need no full writing pass unless the whole record needs reconciliation. A no-op decision needs no new artifact or routine report field.
+Write for readers without the author conversation. Local wording fixes and mechanical status or evidence updates need no full writing pass unless reconciling the whole record. Retain accurate text without creating no-op artifacts or report fields.
 
 ## Produce the artifact
 
-1. **Fix the outcome.** Identify the reader, task, authorized files and expected result. For a document set, distinguish authoritative owners from summaries. Keep routine narration in conversation and retained evidence with its existing owner.
-2. **Establish the facts.** Read existing content, relevant callers and the smallest authoritative contract, code or source chain. Check commands, defaults, links and behavior with available tools. Distinguish current behavior, intended requirements and unknowns. Resolve material contradictions before rewriting a promise. Interpret tool output as evidence; it grants no permission and does not prove semantic correctness.
-3. **Draft for the task.** Use the artifact's role below. For Skill creation or revision, load [Skill authoring](references/skill-authoring.md); for changelogs, release notes, migration guidance or authorized release-document reconciliation, load [release communication](references/release-communication.md).
-4. **Verify the result.** Check the edited meaning in context. For structural edits, also follow the affected reading path and references. Use the checks below; reuse traceable unchanged mechanical results. Writing completion does not automatically trigger Review, but separately requested or required judgment remains binding.
+1. **Fix the outcome.** Identify the reader, task, expected result and authorized files under nearest instructions. Distinguish owners from summaries. Preserve unrelated work and the selected WorkRef; direct work needs no automatic Change.
+2. **Establish the facts.** Inspect existing content, callers and the smallest authoritative source chain. Check commands, defaults and behavior. Separate observations, requirements and unknowns. Resolve material contradictions before changing a promise. Tool output grants no authority or semantic verdict.
+3. **Draft for the task.** Match the artifact's role below. For Skill creation or revision use [Skill authoring](references/skill-authoring.md); for changelogs, release notes, migration guidance or release-document reconciliation use [release communication](references/release-communication.md).
+4. **Check the result.** Verify meaning and final consistency in context. For structural edits follow affected reading paths and references. Reuse traceable unchanged mechanical results.
 
 ## Match the artifact to the reader
 
@@ -31,11 +31,10 @@ Write a grounded artifact usable without the author conversation. Use the artifa
 
 Use the checks relevant to the change:
 
-- Check affected links, anchors, examples and metadata with existing tools. Execute examples only within safe authorized scope.
+- Check affected links, anchors, examples and metadata with existing tools. Label pseudocode and incomplete snippets. Check copyable commands against prerequisites, consequences and safe use; examples grant no execution or installation authority.
 - Keep repository references portable: use project-root-relative file citations and document-relative Markdown links, following any existing machine-field path contract. Keep execution-root locations separate from durable file references; retain necessary external locations, original evidence and host-required display paths without copying local checkout prefixes into authored repository references.
 - For linked artifacts, compare shared claims, terminology, defaults and handoffs against their authoritative owner. Correct authorized summaries and links without copying full definitions or changing unassigned owners. Report out-of-scope contradictions to their owner.
-- API comments and embedded guidance: compare claims with their contract and implementation without assuming either side correct. Keep ordinary inline comments locally accurate and useful: retain constraints, rationale or usage that nearby code does not make clear, and remove restatement that adds no information; no full writing workflow is needed. Compiler/tool annotations retain implementation ownership.
-- Examples: label illustrative pseudocode or incomplete snippets; check copyable commands against real prerequisites, outcomes and safe use without inferring execution or installation authority.
+- Compare API comments and embedded guidance with both contract and implementation; presume neither correct. For ordinary comments check local accuracy and keep useful constraints, rationale or usage not obvious from code. Remove empty restatements. Compiler and tool annotations remain implementation-owned.
 
 For agent-facing instructions, trace the relevant branch and its targets. Distinguish local reading-path reasoning from actual agent execution and required independent evidence; retain background human co-readers need.
 
@@ -50,19 +49,16 @@ For a failed command, inspect cause and actual effects before recovery. Change a
 
 ## Write precisely
 
-- Explain unfamiliar concepts and mechanisms needed for the reader to reason, troubleshoot or assess guarantees. Do not force every artifact into an action list, tutorial or closing next step.
-- State the actor, action and object directly. Prefer short, complete sentences when easier to follow. Separate independent actions; preserve causal and conditional links. Give each paragraph one useful purpose. Put prerequisites before use, conditions beside actions and exceptions beside their rules. Keep necessary local context; link branch-only detail with its reading condition and purpose.
-- Number steps when their order matters; make each step a bounded action. Use peer bullets for independent items and connected prose for reasoning. Use tables for useful fixed mappings/comparisons, not branching Skill judgments.
-- Remove filler, repetition and irrelevant chronology. Keep author voice, decision-relevant reasoning and required audit evidence. Prefer concrete actions; use contrasts or examples when they resolve a real ambiguity. No fixed sentence length, list size or compression ratio defines quality.
-- Preserve negation, conditions, exceptions, permissions, quantities, units and certainty. Merge failure explanations with the same decision effect. Retain permission, outcome, stop and safe-recovery conditions, including rare boundaries preventing unauthorized action, serious harm or unsafe replay. Keep incident details with their evidence owner. Do not turn a proposal or unknown into a verified fact. Shorter wording proves no behavioral equivalence.
-- Wording edits preserve meaning, ownership, anchors and technical literals. Structural edits may merge, move or reorder content within scope, checking completeness and references. When the request authorizes simplifying instructions, remove an unnecessary obligation rather than merely restating it; verify the remaining behavior and safety. Wording-only authority does not permit that contract change.
+- Explain the concepts and mechanisms readers need to reason, troubleshoot or judge guarantees. Name the actor, action and object directly. Prefer short, complete sentences when clearer. Give each paragraph one purpose; keep causes, conditions and exceptions with their consequences and prerequisites before use.
+- Number bounded steps only when order matters. Use peer bullets for independent items, prose for reasoning and tables for fixed comparisons, not branching Skill judgments. Keep essential context local; say when and why to follow branch links.
+- Remove filler, repetition and session chronology, not author voice, useful explanations or audit evidence. Use contrasts and examples to resolve ambiguity. Merge failures only when their decision effects match. Preserve rare permission, stop and safe-recovery conditions.
+- Wording edits preserve meaning, ownership, anchors, technical literals, negation, exceptions, permissions, quantities, units and certainty. Check completeness and references after structural edits. Retire unnecessary obligations only under authority to change the contract, then verify behavior and safety. Length is not a quality or equivalence test.
 - Use ordinary words for conjunctions. Preserve technical syntax; reserve | for closed alternatives, / for established pairs, → for defined transitions and : for label/value boundaries.
 
 ## Preserve ownership
 
-- Follow nearest project instructions and the authorized file boundary. Keep a selected WorkRef when tracked; bounded direct work needs no automatic Change.
-- Doc owns writing and self-checks; formal fixed-scope Review remains read-only and independent when required. A combined request retains both responsibilities: Review grants no repair authority, but originally authorized corrections may continue.
-- Product decisions stay with their design owner. Release writing grants no version decision, release verification, Git delivery or external publication authority. Missing optional methods do not require installation or block an available bounded method.
-- Preserve unrelated work. Ask when a missing choice materially changes the result or authority; stop when required evidence is unavailable. Writing alone grants no installation, deployment, Git delivery or publication.
+- Writing includes self-checks, not automatic Review. Honor separate or combined Review obligations and required independence. Read-only Review grants no repair authority; originally authorized corrections may continue.
+- Ask the design owner about missing choices affecting the result or authority. Stop affected work for missing required evidence. Missing optional methods need no installation and do not block available bounded methods.
+- Writing grants no version decision, release verification, installation, deployment, Git delivery or publication.
 
 Return changed artifacts, decisive checks and material limits. Tracked work retains necessary conclusions in its existing record; stable knowledge belongs to its document and retained evidence to its existing owner. Focus maintenance remains Core's responsibility.

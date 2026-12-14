@@ -10,11 +10,9 @@ Derive type from the accepted change and scope from a stable domain or module, n
 
 ## Body by information need
 
-When project rules permit, omit the body if the subject suffices and no material rationale, compatibility, migration or risk needs explanation. File count and change type alone do not determine that need. Otherwise explain only what a reader without the session needs: the problem and motivation, important old/new behavior differences, consequential tradeoffs or limitations.
+Write for a reader without the session. Body need follows project rules and information value, not file count or change type. Explain consequential differences, compatibility, tradeoffs or limitations without copying the Change or repeating the subject. Include rejected alternatives only when they explain the final design. A decisive measurement can matter; command success does not imply broader acceptance.
 
-For Conventional messages, separate the body from the subject with a blank line. Use prose for causes/tradeoffs, lists for independent points or both as needed. Do not require a bullet list, Why/What/Testing template or prose-plus-list sequence. Omit padding and subject repetition.
-
-Keep real removals, migration constraints and important omissions. Do not copy the Change, execution chronology, routine checks or full path lists. Omit session-only attempts; retain a consequential reason for rejecting an alternative or accepting a tradeoff only when it explains the final design. A decisive measurement or verification limitation may matter, but command success must not imply broader acceptance.
+Separate a Conventional body from its subject with a blank line. Use prose for reasoning and lists for independent points as needed; no extra template is required.
 
 Follow project length and wrapping checks without inventing universal 50/72-character limits. Otherwise wrap for readability without breaking URLs, identifiers, commands or natural Chinese text. If an exact required reference conflicts with a hard check, report the conflict rather than truncating it or bypassing the check.
 

@@ -1,6 +1,6 @@
 ---
 name: rsp
-description: Coordinate authorized direct, Change or Group work; select capabilities and accept results while executors load their methods. Retain recovery and evidence and prepare delivery without treating completion as closure.
+description: Resolve unclear RSP routing or ownership, coordinate across capabilities, or manage tracking, recovery and lifecycle operations. A settled single-capability task needs no Core preflight, tracked or direct.
 license: MIT
 metadata:
   author: oevery
@@ -9,28 +9,28 @@ metadata:
 
 # RSP Core
 
-Carry the authorized request through execution, applicable evidence and needed knowledge updates. Core owns the goal, boundary, capability selection, cross-capability decisions and result acceptance. Capabilities own their methods and may be invoked directly. Skills are the only workflow. A missing or unusable required Skill stops dependent work; report the incomplete installation without reading retired Rules or installing implicitly.
+Core owns the authorized goal, scope, routing, cross-capability decisions and acceptance. Carry the request through execution, evidence and necessary knowledge updates. A missing or unusable required Skill stops dependent work: report the incomplete installation, never substitute retired Rules or install implicitly.
 
 ## Select the work and responsibility
 
-Before mutation, read nearest instructions and relevant CONTEXT; establish intent, authority and the existing owner from evidence. Use known paths and discover missing context as needed. An explicit WorkRef wins; multiple focus markers alone do not block work. Preserve dirty work and its owner. Before switching owners, check overlapping product and knowledge paths; overlap transfers no authority.
+Before mutation, read nearest instructions and relevant CONTEXT. Establish intent, authority and existing ownership. Use known paths and discover missing context. An explicit WorkRef wins; otherwise match the outcome or remaining obligations, not shared paths. Multiple focus markers alone do not block work. Check overlapping product and knowledge paths before switching owners; preserve dirty work and its ownership.
 
-- **Direct:** a local, explicit modification with a clear result and verification boundary. Interface changes, multiple files, strict checks or repeated execution alone require no Change or tracking preflight.
-- **Change:** one delivery/acceptance boundary whose implementation needs a shared record of related behavior, responsibility, compatibility or acceptance decisions. Actual staged delivery, handoff or deferred obligations can also require this record. It need not span sessions or split into independently deliverable parts. Read its six sections and relevant Specs; Focus is only a sparse recovery pointer.
-- **Group:** independently acceptable/deliverable child Changes with dependencies or integration obligations. Read the Brief then select a child; the Brief is not executable work. File count, complexity and agent count alone do not create a Group.
+- **Direct:** a local, explicit modification with a clear result and verification boundary. No tracking preflight.
+- **Change:** one outcome needing a shared implementation record for related behavior, responsibility, compatibility or acceptance decisions, or for actual staged delivery, handoff or deferred obligations. Read its six sections and relevant Specs.
+- **Group:** independently acceptable and deliverable Changes with dependencies or integration obligations. Read the Brief before the selected child; the Brief is not executable.
 
-Read-only advice, diagnosis and review create no implementation Change. Establish actual impact before selecting new work; reconsider when authorized scope materially expands, not for routine corrections or failed checks. Continue a matching existing owner only for the same outcome or remaining obligations; shared files or modules alone establish no ownership. A short plan or design discussion alone requires no Change. Preserve explicit user and project tracking requirements.
+Honor explicit tracking requirements. Classify by actual impact, not interface edits, file count, complexity, strict checks, session length, repeated execution, independent slices or worker count. Advice, diagnosis, review or a short plan alone creates no implementation Change. Reassess on material authorized expansion, not routine corrections or failed checks.
 
 Load the [work model](references/work-model.md) when tracked identities are missing from context; required tracking cannot be bypassed by relabelling work Direct. Use rsp status for needed owner, dependency or recovery facts, and JSON for exact dependency data. Required dependency checks and fresh archive readiness still apply.
 
 Use the CLI invocation selected by the project AGENTS entry; `rsp` in these Skills denotes that selection. Resolve needed settings through the selected CLI's successful `rsp config --json` summary. Reuse it until relevant drift or recovery; raw YAML is diagnostic only. Projection failure blocks choices depending on unknown settings, while independent authorized work continues.
 
-Select capabilities from their descriptions and the task contract. Executors reuse applicable entrypoint and method text already in context, load missing or changed instructions, and inspect sources; Core consults method details when needed for its own work or a concrete coordination question. Select the responsibility needed now:
+Select by the requested result. Executors inspect sources and load only missing or changed instructions for the active method. Core needs method details only for its own work or a concrete coordination question.
 
 - rsp-shape: bounded read-only design or authorized planning; reopen planning only for material unresolved choices.
-- rsp-implement: diagnosis, authorized implementation or accepted-finding correction, including ordinary own checks.
+- rsp-implement: diagnosis, authorized implementation or accepted-finding correction, including verification of the fix.
 - rsp-doc: substantive document/Skill writing, needed knowledge writeback and final Change reconciliation.
-- rsp-verify: a requested declared-evidence result or a separately required verification obligation; ordinary implementation checks stay with Implement.
+- rsp-verify: a selected WorkOwner's declared evidence as a requested result or separate verification obligation.
 - rsp-review: fixed-scope read-only judgment or explicitly bounded structural discovery. Supporting checks remain within that review.
 - rsp-commit: read-only commit readiness checks or separately authorized exact local delivery. Core cannot stage or commit in its place.
 
@@ -38,23 +38,21 @@ Continue authorized same-scope work without another continuation request. A phas
 
 ## Execute and reconcile evidence
 
-Implement owns ordinary self-checks. Main-agent inspection can assess results, but an implementation participant cannot certify required independent review. Select extra Verify/Review only when requested, required or supported by concrete risk, not per task or per worker automatically.
+Honor combined requests. Add Verify or Review only for an explicit request, requirement or concrete risk. An implementation participant cannot supply required independent review.
 
-Reuse traceable observations, checks and reviews while their target, acceptance boundary and relevant inputs still apply. Changed code, dependencies, configuration, tools or environment invalidate affected evidence; role changes and delivery-scope confirmation alone do not. Include excluded worktree inputs when assessing a staged slice, and recognize behavior changes in normative Specs or executable Skills even when stored as Markdown.
+Inspect paths, diff, outcomes and omissions. Reuse traceable observations, checks and reviews while the target, acceptance boundary and relevant inputs still apply. Reassess affected evidence after changes to code, normative Specs, executable Skills, dependencies, configuration, tools or environment, including excluded worktree inputs for a staged slice. A role change or delivery-scope confirmation alone invalidates nothing. Independent review may use implementer test evidence; required independent execution must run. Keep original evidence and verdicts with their owner, not a new ledger.
 
-Check paths, diff, outcomes, omissions and evidence applicability. Reuse executor checks when applicable. Independent semantic review may use implementer test evidence; required independent execution must run. Preserve original evidence and verdicts with their existing owner; apply the current work record rules to Change summaries. Add no evidence ledger.
-
-For required correction/re-review, load [review convergence](references/coordination-review.md). Batch compatible findings into one correction, run covering checks, then review finding resolution and new risks in the correction. Stop for changed scope/authority, unsafe replay, missing required capability, non-convergence or no new discriminating evidence. Required failures remain incomplete.
+For required correction and re-review or an evidenced failure in delegated work, use [review convergence](references/coordination-review.md) for bounded passes, checks, fresh judgment and stops. Required failures remain incomplete.
 
 Dependent writes require successful prerequisites; observe each required result rather than relying on a batch's final exit status. Recover tool failures within unchanged authority, inspecting uncertain effects before safe replay. Named checks and Commit's one-attempt rule remain binding.
 
 ## Coordinate only when needed and allowed
 
-Work shape does not choose agent topology. Automatic delegation defaults off. An explicit worker request or binding independent-worker requirement permits that bounded dispatch; otherwise resolve workflow.delegation before automatic delegation. When auto is enabled, the user or main agent chooses zero, one or multiple execution workers. RSP has no worker-count tiers or maximum; host constraints still apply.
+Work shape does not choose agent topology. An explicit worker request or binding worker requirement permits that bounded dispatch. Otherwise resolve workflow.delegation first: off by default; auto lets the user or main agent choose any number of workers, including none, within host limits.
 
 Load [worker coordination](references/coordination.md) for actual dispatch, dependencies/shared-resource arbitration or required independent workers. Keep tightly coupled work local; never simulate missing worker identity or independence. Workers do not delegate further by default. Main retains integration and result acceptance; child passes do not establish integration coverage.
 
-Load [interruption recovery](references/coordination-recovery.md) for pause/resume or unsettled host effects, and [focus continuation](references/focus-continuation.md) for a recovery snapshot. Cross-session continuation refreshes current authority, owner, applicable status, Git index, dirty paths, evidence applicability and replay safety. Cancelling a wait does not stop workers or release resources.
+Answer status inquiries with current evidence and continuing intent, then proceed while authorized and unblocked. Use [interruption recovery](references/coordination-recovery.md) for pause, resume, environment or verification stops or unsettled effects and [focus continuation](references/focus-continuation.md) for a recovery snapshot or portable handoff. Revalidate authority, state and replay safety across sessions. Cancelling a wait does not stop workers or release resources.
 
 ## Maintain records and prepare delivery
 
@@ -62,7 +60,7 @@ For tracked work, apply the [current work record rules](references/work-model.md
 
 Ordinary completion and checkpoint commits leave Change open. Before a tracked commit, inspect actual remaining Tasks: incomplete work selects a checkpoint; all Tasks complete selects [delivery closeout](references/closeout.md), even with missing or failed verification. Reuse an explicit applicable checkpoint or closure choice without asking again. Also load closeout for established final delivery or an explicit close request. workflow.closeout is ask (default), auto or manual; no setting grants Git, push, publication, deployment, approval or human acceptance authority.
 
-For necessary stable-knowledge updates, load [durable writeback](references/durable-review.md) to establish facts, update their owners and reconcile affected records. Final delivery or closure additionally requires whole-Change convergence and consistency checks. Reuse applicable evidence and fill missing or invalidated coverage and separately required review. Already-accurate records need no edit; current readiness is a lifecycle observation, not semantic acceptance.
+For necessary stable-knowledge updates, use [durable writeback](references/durable-review.md). Final delivery or closure also requires whole-Change convergence and consistency checks. Already-accurate records need no edit; readiness is not semantic acceptance.
 
 Operate command-owned state through RSP commands. Persist only open and archived; derive readiness and routing. A complete Task list never closes work. Reopen is exceptional recovery requiring explicit authority: load [reopen recovery](references/reopen-recovery.md) only when actually needed.
 

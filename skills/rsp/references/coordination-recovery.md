@@ -1,10 +1,10 @@
 # Coordinated interruption and recovery
 
-Load this reference only for a progress or status inquiry, explicit pause, an environment or verification stop, or resume from continuation pointers.
+Use for an explicit pause, environment or verification stop, uncertain host effects or resume. A status inquiry alone requires no recovery.
 
 Reread the complete owner and authority only on a real invalidation, recovery, cross-session continuation, or closeout boundary.
 
-Answer status inquiries with current evidence and continuing intent, then continue while authority, verification and blockers permit. Status inquiries do not pause work. Host liveness and elapsed time neither change a Discipline result nor justify cancelling healthy work.
+Host liveness and elapsed time neither change a Discipline result nor justify cancelling healthy work.
 
 For an explicit pause, interrupt through the host and confirm active workers or owned background processes have stopped before acknowledging it. Until then, start no conflicting mutation or verification. A cancelled wait, terminal message or partial output proves no stop.
 

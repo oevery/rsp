@@ -1,0 +1,4 @@
+<!-- rsp-focus:v1 -->
+Current: List ordering agreed.
+Evidence: Newer tags must precede older ones without changing stored tags.
+Next: Inspect the list view.

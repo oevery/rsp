@@ -4,7 +4,7 @@ Read when selecting, reporting or operating a tracked RSP owner, or writing/revi
 
 ## Work shapes
 
-Direct handles local explicit modifications. Change retains one acceptance/delivery boundary whose related implementation decisions or actual staged, handoff or deferred obligations need a shared record. Session duration, interface edits and strict verification alone do not select a Change; independent slices are not required. Group coordinates independently acceptable/deliverable child Changes with dependencies or integration obligations. Complexity, file count and worker count alone select neither Group nor delegation. Agent topology is a separate execution choice. Core owns selection and scope reassessment; existing ownership follows the same outcome or remaining obligations, not shared paths.
+Core selects and reassesses work by outcome and remaining obligations, not shared paths or worker count. Direct covers explicit local changes. A Change records one outcome's related decisions or staged, handoff or deferred obligations. A Group coordinates independently deliverable Changes with dependencies or integration obligations.
 
 Ordinary completion and checkpoint commits leave a Change open. A tracked commit with completed Tasks, established final delivery or an explicit close request uses the closeout policy. Task completion triggers the decision even when verification remains incomplete; eligibility still gates archive. Reopen is exceptional recovery, not the normal iteration path.
 

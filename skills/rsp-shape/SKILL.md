@@ -1,6 +1,6 @@
 ---
 name: rsp-shape
-description: Resolve bounded design questions read-only or clarify material choices and plan authorized work as one executable Change or justified shallow Group. Not decision approval, implementation or final-record cleanup.
+description: Answer bounded design questions read-only, resolve material choices with their owner, or plan authorized Changes and Groups. Not approval, implementation or final-record cleanup.
 license: MIT
 metadata:
   author: oevery
@@ -9,23 +9,21 @@ metadata:
 
 # RSP Shape
 
-For tracked work, read the [shared work model](../rsp/references/work-model.md) when its identity and ownership definitions are missing from the current context. Use logical WorkRefs in commands and reports; cite file locations separately. Direct invocation needs no prior Core execution.
+Direct use needs no Core preflight. For tracked work, load missing [identity and ownership definitions](../rsp/references/work-model.md). Use logical WorkRefs in commands and reports; cite paths separately.
 
-Choose the branch before loading detail: bounded design advice is read-only and may have no Change; explicit planning-artifact work shapes or refines a Change/Group. Neither branch implements product behavior.
+Shape advises or writes authorized plans, never implements. The DecisionOwner approves material choices. Doc may word settled decisions and reconcile final records, not decide unresolved questions.
 
-Shape clarifies decisions and writes planning artifacts, including Markdown. The authorized DecisionOwner approves material choices. Doc may word settled decisions and reconcile final work records. Return unresolved material choices to Shape; prose cleanup cannot settle them.
+Responses follow explicit instruction, personal instructions, then conversation language. Preserve existing artifact language and canonical identifiers, commands and values. New artifacts follow explicit instruction, effective configuration, scoped instructions, then conversation language.
 
-Responses follow explicit instruction, personal instructions, then conversation language. Preserve existing artifact language and canonical identifiers, commands and values. For new artifacts, use explicit instruction, effective configuration, scoped project instructions, then conversation language.
-
-Resolve needed RSP settings, including defaults and inheritance, through the selected CLI's successful `rsp config --json` summary; refresh on relevant drift or recovery. Raw YAML is diagnostic only. Projection failure blocks dependent choices, not independent authorized work; return material conflicts to the owner.
+For needed RSP settings, including defaults and inheritance, use the selected CLI's successful `rsp config --json` summary, not raw YAML. Refresh on relevant drift or recovery. Projection failure blocks only dependent choices; return material conflicts to the owner.
 
 ## Establish the boundary
 
-Read the request, authority, nearest project context, Change and Brief when selected, then only decisive evidence. A direct design question without a Change does not require one. A design question inside a tracked Change retains that WorkRef, but defaults to report-only; only explicit artifact authority permits updating its Design.
+Read the request, authority, nearest project context and decisive evidence. For tracked work read the Brief when grouped, then the selected Change. Advice stays read-only with or without a WorkRef; updating Design requires explicit artifact authority.
 
 For structural or responsibility decisions, use [architecture knowledge](../rsp/references/architecture.md) to inspect any existing model and distinguish current facts from proposed design.
 
-A request to shape, create, or refine a Change grants artifact authority unless no-edit; advice does not. If creation focuses it, preserve the exact prior focus and restore it immediately unless selection was requested. Shaping grants no other authority; preserve unrelated work.
+A request to shape, create or refine a Change grants only that artifact authority unless edits are prohibited. Preserve unrelated work.
 
 Route concrete or ready work to implementation only when authorized and no design/planning question remains. An explicit read-only design request still ends with its report. Do not rewrite settled work for style or completeness.
 
@@ -37,24 +35,22 @@ Derive requirements and acceptance checks from settled authority. Do not make a 
 
 Choose permitted methods within the branch. Recover a diagnosed read/search fault against unchanged goal, scope, authority, baseline and evidence. Inspect artifact/focus effects before replaying planning mutations; unknown effects or unsafe replay stop that action. Required RSP commands/checks cannot be replaced by prose or tool status.
 
-Ask one to three related material questions ordinarily, one DecisionOwner question per turn for deep clarification. Resume unresolved decisions from fresh facts and return the ready owner to Core; a method change alone restarts no workflow.
+Ordinarily ask one to three related material questions; for deep clarification ask one DecisionOwner question per turn. Resume from fresh facts without restarting the workflow for a method change.
 
 For a bounded design question, load only the relevant [domain modeling](references/domain-modeling.md), [module and seam design](references/module-seams.md), or [reversible exploration](references/reversible-exploration.md) method. Read [deep clarification](references/deep-clarification.md) only for explicit rigorous challenge or dependent high-risk decisions. Advice does not create or modify an artifact, authorize a disposable code probe, or turn a recommendation into product authority.
 
 Read [external issue input](references/external-issue-input.md) only when a Change declares an issue relationship or the request asks to shape from an issue URL.
 
-Never invent a product decision. When a material choice or mutation authority remains unresolved, leave the work open and report the single highest-impact blocker.
-
 ## Choose the owner
 
-For authorized planning-artifact work, read [planning and readiness](references/planning.md) before choosing or naming an owner, writing a Change/Group, or updating the selected Design. Read-only design advice needs none of those artifact procedures.
+Only for authorized planning, load [planning and readiness](references/planning.md) before choosing or naming an owner, writing a Change or Group, or updating Design. It covers Focus protection and the Shape Ready gate.
 
 Read [complex shaping](references/complex-shaping.md) when authorized planning involves multiple material decisions or independently acceptable outcomes with dependencies/integration. Work shape does not enable agent delegation.
 
 ## Apply the Shape Ready gate
 
-For planning, apply the complete [Shape Ready gate](references/planning.md#apply-the-shape-ready-gate), then run the focused RSP check after authorized mutation. On pass, return the ready Change WorkRef or Group reference, artifacts and decisive evidence for Core to continue the authorized objective without another user request.
+For planning, return the ready Change WorkRef or Group reference, artifacts and decisive evidence only after the [Shape Ready gate](references/planning.md#apply-the-shape-ready-gate) and any required focused check pass. Core can continue the authorized objective without another user request.
 
 For read-only design, lead with the recommendation and decisive evidence. Include credible tradeoffs, owner decisions and a next action only when relevant to the current question; do not restate settled context or force a planning report. Create or mutate no plan automatically.
 
-When a material decision prevents readiness, stop with decisive evidence, the DecisionOwner and required answer; resume from fresh relevant evidence after that answer. For other blockers, state the actual missing input, next owner and safe resume condition. Use canonical machine fields such as `StopDisposition` only when a real consumer requires them. Do not report unresolved material decisions as ready work.
+Unresolved material choices or mutation authority keep work open. Return the highest-impact blocker with evidence, DecisionOwner and required answer. For other blockers name the missing input, next owner and safe resume condition. Use machine fields such as `StopDisposition` only for actual consumers.

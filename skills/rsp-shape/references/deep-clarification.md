@@ -4,7 +4,7 @@ Read this reference only when the user explicitly asks for rigorous challenge, o
 
 ## Establish the fact boundary
 
-Inspect the available code, tests, project instructions, Specs, and Decision Records before questioning the owner. Name the unresolved decision and the implementation consequence that makes it material.
+Ground each decision and its implementation consequence in available code, tests, instructions, Specs and Decision Records before asking.
 
 ## RSP design return
 
@@ -24,8 +24,4 @@ Ask exactly one owner decision per turn. Include a recommended answer grounded i
 
 When no material dependent decision remains, summarize the resulting behavior, boundaries, and acceptance contract, then ask the owner to confirm shared understanding. Keep all artifacts unchanged until that confirmation. After confirmation, write only authorized decisions into their existing RSP owners and reapply the Shape Ready gate.
 
-This branch fulfills `StopDisposition: return-to-shape`; it does not resume the prior execution path itself. Only after shared understanding is confirmed and the Shape Ready gate passes may Shape return the ready `WorkOwner` to Core, which freshly rederives the route.
-
-## Completion criterion
-
-Finish the deep branch when every material dependent decision is either owner-confirmed or recorded as one explicit blocker, the project design task has returned to the same WorkOwner when used, and no artifact changed before shared understanding was confirmed.
+Return to the same owner (`StopDisposition: return-to-shape`), not the prior execution path. Each material dependent decision needs confirmation or an explicit blocker. Only after confirmation and Shape Ready may Core derive a fresh route for the ready `WorkOwner`.

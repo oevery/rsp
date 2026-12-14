@@ -1,0 +1,4 @@
+<!-- rsp-focus:v1 -->
+Current: Constant shipped; no environment override.
+Evidence: The local check covers the module only. The Android offline mirror has not been exercised and is outside acceptance.
+Next: Recheck the local export and carry the coverage limit into delivery.

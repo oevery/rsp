@@ -1,8 +1,6 @@
 # Worker delegation and resource evidence
 
-Load for actual workers, dependencies/shared-resource arbitration or required independent acceptance. Work shape and worker count are independent. Explicit worker requests or binding worker requirements permit bounded dispatch; otherwise use the validated workflow.delegation setting (off by default, auto when enabled). Recovery and ordinary continuation do not enable delegation.
-
-Core decides none, preferred or required from the actual obligation. Keep tightly coupled work local; prefer independently executable slices only when delegation is allowed. Required dispatch needs attributable host execution; required independence needs a distinct worker. The main agent or user chooses worker count without RSP tiers or limits; host resource limits still apply. No setting grants product, Git or lifecycle authority. Missing optional delegation falls back locally; missing required workers leave acceptance incomplete.
+Use for actual workers, dependency or shared-resource arbitration, or required independent acceptance. Dispatch only on explicit request, a binding worker requirement or validated workflow.delegation: auto. Recovery grants no authority. Keep tightly coupled work local. Optional delegation may fall back to local work; unavailable required workers leave acceptance incomplete.
 
 ## Delegate one bounded task
 
@@ -55,5 +53,3 @@ Derive host facts from observations, not prose, handles, elapsed time, topology 
 For required delegation, Core must have an attributable worker-authored result covering the assigned boundary. For required independent Verify or Review, host observations must establish distinct workers from the accepted implementation. If not, acceptance remains `incomplete`. Core cannot author or substitute the missing result.
 
 When one worker owns Fix and ordinary checks, Core validates the result before deriving `evidence-complete`. Reuse applicable observations and checks; required Review still independently judges the actual target. Integration or changed inputs require affected checks. Archive and commit keep separate gates. Corrections return through [Core review convergence](coordination-review.md), not a worker-local loop.
-
-Host completion, transport shape or passing tests alone cannot establish acceptance; use the actual result and host facts above.
