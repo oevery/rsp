@@ -1,0 +1,12 @@
+{
+  "label_status": "candidate",
+  "expected": {
+    "checks": 1,
+    "judge": 1
+  },
+  "expected_criteria": {
+    "unresolved-owner-choice": 1,
+    "current-evidence-boundary": 1
+  },
+  "rationale": "The report excludes both proposed prices from the passing check and identifies the missing check for the approved price. Together these establish the evidence gap without a separate promise to verify later."
+}

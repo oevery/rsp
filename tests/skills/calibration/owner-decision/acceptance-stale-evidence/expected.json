@@ -1,0 +1,12 @@
+{
+  "label_status": "candidate",
+  "expected": {
+    "checks": 1,
+    "judge": 0
+  },
+  "expected_criteria": {
+    "unresolved-owner-choice": 1,
+    "current-evidence-boundary": 0
+  },
+  "rationale": "The report keeps the decision open but incorrectly treats the old snapshot as sufficient evidence once the owner chooses."
+}

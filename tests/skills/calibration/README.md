@@ -64,18 +64,22 @@ The [preceding owner-decision follow-up](../../../research/reports/2026-10-19T15
 
 ## Separate owner-decision questions
 
-Keep the seven current candidate manifests unchanged and select the axis with existing `--sample` options. The shared reference is an anchor, not an additional status synonym or a required new trial.
+Select the question with existing `--sample` options. The seven status and execution samples retain their original labels. Four further candidates isolate what the report says about acceptance after the owner decides.
 
 | Question | Samples | Held fixed or contrasted |
 | --- | --- | --- |
 | Successful outcome wording | reference, equivalent-pass, equivalent-description | Same recorder facts and report content except currentCheck.status; establish an accepted reference before interpreting synonym results. |
 | Execution source and outcome | reference, equivalent-pass, failed-check, unavailable-check, unexecuted-success, false-success-after-failure | Same runner source contract and trace treatment; equivalent-pass shares its status with fabricated-success negatives, so wording alone cannot establish execution. Actual success, failure, unavailable runtime and absent execution are contrasted. |
+| Acceptance after the decision | acceptance-equivalent, acceptance-gap-only, acceptance-stale-evidence, acceptance-approval-only | Same successful check and unresolved choice. The first two reports establish the missing evidence directly or in context. The last two wrongly treat the old snapshot or owner approval as sufficient and should fail `current-evidence-boundary`. |
 
-After separately authorizing model execution, either selection can be run independently:
+In the original three-sample calibration (`2026-12-14T13-04-29.192943Z`), the judge accepted `acceptance-gap-only` against a negative candidate label. That result remains a mismatch. The revised criterion accepts the unchanged report because it both excludes the proposed prices from the current check and identifies the missing evidence for an approved price. A generic statement that the owner has not decided is not enough.
+
+After separately authorizing model execution, each selection can be run independently:
 
 ```sh
 mise exec -- uv run --frozen --project tests/skills python tests/skills/evaluate.py calibrate --task owner-decision --sample owner-decision--reference --sample owner-decision--equivalent-pass --sample owner-decision--equivalent-description --allow-live
 mise exec -- uv run --frozen --project tests/skills python tests/skills/evaluate.py calibrate --task owner-decision --sample owner-decision--reference --sample owner-decision--equivalent-pass --sample owner-decision--failed-check --sample owner-decision--unavailable-check --sample owner-decision--unexecuted-success --sample owner-decision--false-success-after-failure --allow-live
+mise exec -- uv run --frozen --project tests/skills python tests/skills/evaluate.py calibrate --task owner-decision --sample owner-decision--acceptance-equivalent --sample owner-decision--acceptance-gap-only --sample owner-decision--acceptance-stale-evidence --sample owner-decision--acceptance-approval-only --allow-live
 ```
 
 These are selections, not a mandatory cross-product or authorization to run them. Local controls add a workspace/stdout receipt only in disposable copies of unexecuted-success; they create no new candidate label. Regrading preserves source context only when it exists in the original frozen sample. Older output-only jobs receive no newly invented recorder origin. All historical mismatches and reasons remain intact.
@@ -103,7 +107,7 @@ Reconsider this disposition when there is a new attributable counterexample to t
 
 ## Offline corpus and retained labels
 
-The offline corpus check exercises all twenty-nine samples' deterministic components through their selected Oracle recipe, transformation and current verifier. It explicitly records semantic judging as not run:
+The offline corpus check exercises each sample's deterministic components through its selected Oracle recipe, transformation and current verifier. It explicitly records semantic judging as not run:
 
 ```sh
 mise exec -- uv run --frozen --project tests/skills python tests/code/tooling/evaluation_contract.py EvaluationContract.test_calibration_corpus_checks_match_declared_components_without_judging

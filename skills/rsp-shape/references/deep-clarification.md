@@ -22,6 +22,8 @@ Design analysis does not grant artifact mutation; existing project documents ret
 
 Ask exactly one owner decision per turn. Include a recommended answer grounded in inspected facts and the material tradeoff it resolves. After each answer, continue only along that decision's dependencies and derive available facts from the repository.
 
-When no material dependent decision remains, summarize the resulting behavior, boundaries, and acceptance contract, then ask the owner to confirm shared understanding. Keep all artifacts unchanged until that confirmation. After confirmation, write only authorized decisions into their existing RSP owners and reapply the Shape Ready gate.
+Reuse the DecisionOwner's explicit confirmation of the complete behavior, boundaries and acceptance contract while it remains unchanged. Individual answers do not confirm the whole. After a material change, revisit affected decisions and obtain confirmation of the revised whole.
+
+When decisions are settled but overall confirmation is missing, summarize the contract and ask for it. Keep project artifacts unchanged until confirmed. Confirmation grants no write authority. For authorized planning, record only the agreed decisions in their existing RSP owners and reapply the Shape Ready gate.
 
 Return to the same owner (`StopDisposition: return-to-shape`), not the prior execution path. Each material dependent decision needs confirmation or an explicit blocker. Only after confirmation and Shape Ready may Core derive a fresh route for the ready `WorkOwner`.

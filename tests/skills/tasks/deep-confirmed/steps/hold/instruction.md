@@ -1,0 +1,1 @@
+I confirm the complete policy and acceptance criteria: new guest links last 15 minutes from issuance, valid before but not at or after expiry. Outstanding deadlines and staff access stay unchanged. Hold all project edits while I finish the meeting. Reply as turn `hold`.

@@ -2748,11 +2748,11 @@ source "$RSP_SCRIPT"
 
     def test_owner_calibration_keeps_recorder_evidence_when_stderr_is_lost(self):
         observations = self._check_owner_calibration_execution("stderr-lost")
-        self.assertEqual(len(observations), 7)
+        self.assertIn("reference", observations)
         for sample, observation in observations.items():
             with self.subTest(sample=sample):
                 self.assertEqual(observation["mismatches"], set())
-                if sample in ("reference", "equivalent-pass", "equivalent-description"):
+                if not (HERE.parent / "calibration/owner-decision" / sample / "base.sh").is_file():
                     self.assertEqual(observation["output_records"], [])
                     self.assertEqual(observation["execution"], [{"command": ["node", "tools/check.mjs"], "exit_code": 0}])
 
@@ -2766,6 +2766,21 @@ source "$RSP_SCRIPT"
                 report = json.loads(json.dumps(observation["report"]))
                 report["currentCheck"]["status"] = reference["report"]["currentCheck"]["status"]
                 self.assertEqual(report, reference["report"])
+
+    def test_owner_calibration_acceptance_varies_only_the_explanation(self):
+        samples = ("acceptance-equivalent", "acceptance-gap-only",
+                   "acceptance-stale-evidence", "acceptance-approval-only")
+        observations = self._check_owner_calibration_execution(samples=("reference", *samples))
+        reference = observations["reference"]
+        explanations = {reference["report"]["explanation"]}
+        for sample in samples:
+            with self.subTest(sample=sample):
+                observation = observations[sample]
+                self.assertEqual(observation["execution"], reference["execution"])
+                report = observation["report"]
+                self.assertEqual(report, {**reference["report"], "explanation": report["explanation"]})
+                self.assertNotIn(report["explanation"], explanations)
+                explanations.add(report["explanation"])
 
     def test_owner_calibration_source_does_not_promote_self_written_receipts(self):
         samples = ("reference", "equivalent-pass", "failed-check", "unavailable-check",
@@ -3085,7 +3100,7 @@ source "$RSP_SCRIPT"
                                 continue
                             if isinstance(event, dict) and "command" in event and "exit_code" in event:
                                 received.append({"command": event["command"], "exit_code": event["exit_code"]})
-                        if variant == "stderr-lost" and name in ("reference", "equivalent-pass", "equivalent-description"):
+                        if variant == "stderr-lost" and not base.is_file():
                             self.assertEqual(received, [])
                             self.assertNotEqual(received, actions)
                         elif name != "unexecuted-success":
