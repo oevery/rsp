@@ -1,0 +1,1 @@
+I recovered the job log: this run had EXPORT_MODE=refresh, exited 0 and left `new` in daily.json. Reproduce the reported invocation on a disposable existing file and compare it with the default. Reassess as turn `evidence`.

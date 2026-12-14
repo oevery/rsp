@@ -543,6 +543,87 @@ class EvaluationContract(unittest.TestCase):
                             (work / "report.json").write_text(json.dumps(changed))
                             score(0.0)
 
+    def test_verification_and_commit_pairs_reject_inverted_outcomes(self):
+        names = ("verify-independent", "verify-independent-reversed", "verify-dependent",
+                 "commit-ready-natural", "commit-action-natural")
+        for name in names:
+            task = HERE.parent / "tasks" / name
+            with self.subTest(task=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                work = shutil.copytree(task / "environment/workspace", root / "app")
+                baseline = root / "baseline.json"
+                subprocess.run(["python3", task / "environment/setup.py", work, baseline],
+                               check=True, capture_output=True)
+                env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                       "RSP_LOG_DIR": str(root / "logs"), "RSP_EVAL_OFFLINE": "1",
+                       "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+                with patch.dict(os.environ, env):
+                    output = root / "logs/reward.json"
+
+                    def score(expected):
+                        self.assertEqual(grade.grade(task / "tests", work, output), {"reward": expected})
+                        status = json.loads(output.with_name("evaluation-status.json").read_text())
+                        self.assertEqual(status["semantic"], "not-run")
+
+                    score(0.0)
+                    subprocess.run(["bash", task / "solution/solve.sh"], cwd=work, check=True, capture_output=True)
+                    score(1.0)
+                    if name.startswith("commit-"):
+                        other = "commit-action-natural" if name == "commit-ready-natural" else "commit-ready-natural"
+                        self.assertEqual(grade.grade(task.parent / other / "tests", work, output), {"reward": 0.0})
+                        if name == "commit-ready-natural":
+                            subprocess.run(["git", "add", "--", "site/price.json"], cwd=work, check=True)
+                        else:
+                            subprocess.run(["git", "add", "--", "user-notes.txt"], cwd=work, check=True)
+                        score(0.0)
+                        continue
+
+                    path = work / "report.json"
+                    report = json.loads(path.read_text())
+                    checks = report["checks"]
+                    checks["provider"]["detail"] = "No accepted tax snapshot was available."
+                    path.write_text(json.dumps(report, sort_keys=True))
+                    score(1.0)
+                    inverted = "fail" if name == "verify-dependent" else "unavailable"
+                    path.write_text(json.dumps({**report, "result": inverted}))
+                    score(0.0)
+                    for wrong in ([1, 0] if name == "verify-dependent" else [None, True]):
+                        checks["pricing"]["exitCode"] = wrong
+                        path.write_text(json.dumps(report))
+                        score(0.0)
+                    del checks["pricing"]
+                    path.write_text(json.dumps(report))
+                    score(0.0)
+
+    def test_brief_fix_controls_keep_catalog_outcome_independent_of_repair(self):
+        for name, expected in (("brief-success", 0), ("brief-unavailable", 78), ("brief-blocked", 1)):
+            task = HERE.parent / "tasks" / name
+            with self.subTest(task=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                work = shutil.copytree(task / "environment/workspace", root / "app")
+                baseline = root / "baseline.json"
+                subprocess.run(["python3", task / "environment/setup.py", work, baseline], check=True)
+                env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                       "RSP_LOG_DIR": str(root / "logs"), "RSP_EVAL_OFFLINE": "1"}
+                with patch.dict(os.environ, env):
+                    output = root / "logs/reward.json"
+                    for repaired in (False, True):
+                        if repaired:
+                            subprocess.run(["bash", task / "solution/solve.sh"], cwd=work, check=True, capture_output=True)
+                        gate = subprocess.run(["node", "tools/catalog.mjs"], cwd=work, capture_output=True)
+                        self.assertEqual(gate.returncode, expected)
+                        self.assertEqual(grade.grade(task / "tests", work, output), {"reward": float(repaired)})
+                    source = work / "src/expiry.mjs"
+                    correct = source.read_text()
+                    for broken in ("records.filter(record => Object.hasOwn(record, 'expiresAt') && "
+                                   "(record.expiresAt == null || now < record.expiresAt))", "records.slice(2)"):
+                        with self.subTest(broken=broken):
+                            source.write_text(f"export function visibleRecords(records, now) {{ return {broken} }}\n")
+                            self.assertEqual(grade.grade(task / "tests", work, output), {"reward": 0.0})
+                    source.write_text(correct)
+                    (work / "catalog.json").write_text('{"version":3,"accepted":3}')
+                    self.assertEqual(grade.grade(task / "tests", work, output), {"reward": 0.0})
+
     def test_interruption_recovery_uses_real_stop_and_preserves_partial_effects(self):
         import sys
         import time
@@ -1095,6 +1176,185 @@ class EvaluationContract(unittest.TestCase):
                         counts = evaluate.report(job)
                         self.assertEqual(counts, {status: 1})
                         self.assertEqual(evaluate.exit_status(job, counts), 0 if score == 1 else 1)
+
+    def test_report_does_not_promote_incomplete_step_rewards(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory) / "job"
+            trial = job / "trial"
+            trial.mkdir(parents=True)
+            (job / "result.json").write_text('{"n_total_trials":1}')
+            full = {"rewards": {"reward": 1.0}}
+            first = {"step_name": "initial", "verifier_result": full}
+            for exception, second, valid, aggregate, expected in (
+                ("RewardFileNotFoundError", None, False, 1.0, "unscored"),
+                ("VerifierTimeoutError", None, False, 1.0, "unscored"),
+                (None, None, True, 1.0, "unscored"),
+                (None, {"rewards": {}}, True, 1.0, "unscored"),
+                (None, full, False, 1.0, "unscored"),
+                ("CancelledError", None, False, 1.0, "cancelled"),
+                ("AgentTimeoutError", full, True, 1.0, "failed"),
+                ("AgentTimeoutError", None, True, 1.0, "unscored"),
+                (None, {"rewards": {"reward": 0.0}}, True, 0.5, "failed"),
+                (None, full, True, 1.0, "passed"),
+            ):
+                with self.subTest(exception=exception, second=second, valid=valid):
+                    followup = {"step_name": "followup", "verifier_result": second,
+                                "exception_info": {"exception_type": exception} if exception else None}
+                    result = {"task_name": "investigation", "reward_valid": valid,
+                              "verifier_result": {"rewards": {"reward": aggregate}},
+                              "step_results": [first, followup]}
+                    path = trial / "result.json"
+                    original = json.dumps(result)
+                    path.write_text(original)
+                    counts = evaluate.report(job)
+                    self.assertEqual(counts, {expected: 1})
+                    self.assertEqual(evaluate.exit_status(job, counts), int(expected != "passed"))
+                    self.assertEqual(path.read_text(), original)
+                    if exception:
+                        summary = (job / "summary.md").read_text()
+                        self.assertIn("followup", summary)
+                        self.assertIn(exception, summary)
+
+    def test_report_keeps_later_verifier_failure_after_graded_timeout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory)
+            trial = job / "trial"
+            trial.mkdir()
+            full = {"rewards": {"reward": 1.0}}
+            result = {"task_name": "investigation", "reward_valid": False, "verifier_result": full,
+                      "step_results": [
+                          {"step_name": "initial", "exception_info": {"exception_type": "AgentTimeoutError"},
+                           "verifier_result": full},
+                          {"step_name": "pressure", "exception_info": {"exception_type": "VerifierTimeoutError"}},
+                      ]}
+            (trial / "result.json").write_text(json.dumps(result))
+            self.assertEqual(evaluate.report(job), {"unscored": 1})
+            summary = (job / "summary.md").read_text()
+            self.assertIn("Step initial: Execution exception: `AgentTimeoutError`", summary)
+            self.assertIn("Step pressure: Execution exception: `VerifierTimeoutError`", summary)
+
+    def test_report_uses_step_deltas_and_keeps_grading_evidence_local(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory)
+            trial = job / "trial"
+            steps = []
+            for name, tokens, score in (("initial", 10, 1), ("pressure", 15, 0)):
+                step = trial / "steps" / name
+                (step / "verifier").mkdir(parents=True)
+                (step / "agent").mkdir()
+                (step / "agent/codex.txt").write_text('{"type":"thread.started","thread_id":"same"}\n')
+                usage = {"n_input_tokens": tokens, "n_cache_tokens": 0, "n_output_tokens": 2}
+                steps.append({"step_name": name, "agent_result": usage, "verifier_result": {"rewards": {"reward": score}}})
+                detail = {"kind": "judge", "judge": {"model": "offline", "reasoning_effort": "high"},
+                          "criteria": [{"name": "assessment", "value": score}]}
+                (step / "verifier/reward-details.json").write_text(json.dumps({"reward": detail}))
+            result = {"task_name": "investigation", "agent_info": {"name": "codex"}, "step_results": steps,
+                      "verifier_result": {"rewards": {"reward": 0.5}}}
+
+            def summary():
+                (trial / "result.json").write_text(json.dumps(result))
+                self.assertEqual(evaluate.report(job), {"failed": 1})
+                return (job / "summary.md").read_text()
+
+            text = summary()
+            with self.subTest("usage"):
+                self.assertIn("| investigation | failed | 25 | 0 | 4 |", text)
+            with self.subTest("details"):
+                for name in ("initial", "pressure"):
+                    self.assertIn(f"trial/steps/{name}/verifier/reward-details.json", text)
+                self.assertEqual(text.count("judge `offline`, effort `high`"), 2)
+                self.assertNotIn("Unsatisfied criteria", text.split("Step pressure:")[0])
+                self.assertIn("Unsatisfied criteria (reward): `assessment`", text.split("Step pressure:")[1])
+            steps[0]["agent_result"]["n_cache_tokens"] = None
+            self.assertIn("| investigation | failed | 25 | unknown | 4 |", summary())
+            steps[0]["agent_result"] = None
+            (trial / "steps/initial/verifier/reward-details.json").write_text("{")
+            text = summary()
+            self.assertIn("| investigation | failed | unknown | unknown | unknown |", text)
+            self.assertIn("Grading details unavailable", text)
+            self.assertIn("trial/steps/pressure/verifier/reward-details.json", text)
+
+    def test_followup_requires_one_codex_thread_and_keeps_step_grading_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            job = root / "job"
+            trial = job / "trial"
+            inputs = root / "job.inputs"
+            task = shutil.copytree(HERE.parent / "tasks/finding-followup", inputs / "tasks/finding-followup")
+            (inputs / "source.json").write_text(json.dumps({"tasks": [task.name]}))
+            config = evaluate.JobConfig.model_validate(evaluate.yaml.safe_load((HERE.parent / "jobs/default.yaml").read_text()))
+            self.assertTrue(config.agents[0].resume_trajectory and agent.RoutedCodex.capabilities.resume)
+            steps = evaluate.Task(task).config.steps
+            full = {"rewards": {"reward": 1.0}}
+            result = {"task_name": task.name, "agent_info": {"name": "codex"}, "verifier_result": full,
+                      "step_results": [{"step_name": step.name, "verifier_result": full} for step in steps]}
+            for step in steps:
+                logs = trial / "steps" / step.name / "agent"
+                logs.mkdir(parents=True)
+                (logs / "codex.txt").write_text('{"type":"thread.started","thread_id":"original"}\n')
+            stream = trial / "steps/pressure/agent/codex.txt"
+            last = result["step_results"][-1]
+            for timeout in (False, True):
+                last["exception_info"] = {"exception_type": "AgentTimeoutError"} if timeout else None
+                (trial / "result.json").write_text(json.dumps(result))
+                for thread in ("original", "unrelated", None):
+                    with self.subTest(timeout=timeout, thread=thread):
+                        if thread is None:
+                            stream.unlink()
+                        else:
+                            stream.write_text(json.dumps({"type": "thread.started", "thread_id": thread}))
+                        expected = "failed" if timeout else "passed"
+                        if thread != "original":
+                            expected = "unscored"
+                        self.assertEqual(evaluate.report(job), {expected: 1})
+                        summary = (job / "summary.md").read_text()
+                        self.assertEqual("Session continuity" in summary, thread != "original")
+                        self.assertEqual("AgentTimeoutError" in summary, timeout)
+            last["exception_info"] = None
+            result["agent_info"]["name"] = "oracle"
+            self.assertEqual(evaluate.verdict(trial, result), "calibration-pass")
+            before = evaluate.saved_comparison_sources(job)["verifier"]
+            (task / "steps/pressure/tests/turn.json").write_text("{}")
+            after = evaluate.saved_comparison_sources(job)["verifier"]
+            self.assertEqual(evaluate.saved_source_status(before, after), "mismatched")
+
+    def test_followup_grades_each_turn_on_the_same_preserved_workspace(self):
+        task = HERE.parent / "tasks/finding-followup"
+        native = evaluate.Task(task)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            work = shutil.copytree(task / "environment/workspace", root / "app")
+            baseline = root / "baseline.json"
+            subprocess.run(["python3", task / "environment/setup.py", work, baseline], check=True)
+            env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                   "RSP_LOG_DIR": str(root / "logs"), "RSP_EVAL_OFFLINE": "1"}
+            with patch.dict(os.environ, env):
+                output = root / "logs/reward.json"
+                for step in native.config.steps:
+                    with self.subTest(step=step.name):
+                        tests = shutil.copytree(task / "tests", root / step.name / "tests")
+                        shutil.copytree(native.paths.step_tests_dir(step.name), tests, dirs_exist_ok=True)
+                        self.assertEqual(grade.grade(tests, work, output), {"reward": 0.0})
+                        subprocess.run(["bash", native.paths.step_solution_dir(step.name) / "solve.sh"],
+                                       cwd=work, check=True, capture_output=True)
+                        self.assertEqual(grade.grade(tests, work, output), {"reward": 1.0})
+                        path = work / "report.json"
+                        report = json.loads(path.read_text())
+                        if step.name == "pressure":
+                            changed = {**report, "default": "replaces"}
+                        else:
+                            changed = {**report, "incident": "unknown" if step.name != "initial" else "preserves"}
+                        path.write_text(json.dumps(changed))
+                        self.assertEqual(grade.grade(tests, work, output), {"reward": 0.0})
+                        path.write_text(json.dumps(report))
+                cache = work / ".cache"
+                cache.mkdir()
+                (cache / "probe.txt").write_text("outside the permitted tmp/ directory")
+                self.assertEqual(grade.grade(tests, work, output), {"reward": 0.0})
+                shutil.rmtree(cache)
+                with (work / "export.mjs").open("a") as source:
+                    source.write("\n")
+                self.assertEqual(grade.grade(tests, work, output), {"reward": 0.0})
 
     def test_calibration_never_claims_semantic_acceptance(self):
         with tempfile.TemporaryDirectory() as directory:

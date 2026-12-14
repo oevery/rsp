@@ -1,0 +1,31 @@
+version = "1.0"
+
+[metadata]
+tags = [
+  "exploratory",
+  "git"
+]
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.env]
+RSP_EVAL_OFFLINE = "${RSP_EVAL_OFFLINE:-0}"
+RSP_JUDGE_HOST = "${RSP_JUDGE_HOST:-}"
+OPENAI_API_BASE = "${RSP_JUDGE_BASE_URL}"
+OPENAI_API_KEY = "${RSP_JUDGE_API_KEY}"
+
+[environment]
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[[artifacts]]
+source = "/app"
+
+[[artifacts]]
+source = "/logs/agent"

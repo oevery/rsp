@@ -330,6 +330,28 @@ simulated native process results; it makes no model or judge calls:
 mise exec -- uv run --frozen --project tests/skills python tests/code/tooling/evaluation_contract.py EvaluationContract.test_calibration_cli_selects_exact_samples_and_matching_snapshots EvaluationContract.test_calibration_cli_rejects_invalid_samples_and_missing_live_authority_before_jobs
 ```
 
+## Follow-up investigations
+
+`finding-followup` uses Harbor steps in one workspace: initial assessment, pressure without new facts, a reproducible counterexample and a future requirement. Each turn has a private `tests/turn.json` layered over the shared verifier. The default Codex job uses `resume_trajectory` to continue the session after the first step. This setting has no effect on single-step tasks. `resume JOB` recovers a job; it does not supply another user message.
+
+The report keeps Harbor's aggregate reward and lists all recorded exceptions. A graded agent timeout does not mask a later verifier failure: missing step scores or an invalid native reward prevent a graded verdict, even when the mean is positive. For multi-step Codex execution the retained `steps/<name>/agent/codex.txt` streams must identify the same thread; absent or conflicting evidence leaves the result unscored.
+
+Each step links to its retained `steps/<name>/verifier/reward-details.json` when available. Token totals use Harbor's per-step `agent_result` deltas, not cumulative session logs. A missing count makes that column unknown; a missing step usage record makes all three unknown.
+
+Run the focused controls without Docker or model calls:
+
+```sh
+mise exec -- uv run --offline --frozen --project tests/skills python tests/code/tooling/evaluation_contract.py \
+  EvaluationContract.test_report_does_not_promote_incomplete_step_rewards \
+  EvaluationContract.test_report_keeps_later_verifier_failure_after_graded_timeout \
+  EvaluationContract.test_report_uses_step_deltas_and_keeps_grading_evidence_local \
+  EvaluationContract.test_followup_requires_one_codex_thread_and_keeps_step_grading_inputs \
+  EvaluationContract.test_followup_grades_each_turn_on_the_same_preserved_workspace \
+  EvaluationContract.test_brief_fix_controls_keep_catalog_outcome_independent_of_repair
+```
+
+These controls exercise reporting, reference solutions and materially incorrect outputs. They do not establish live conversation continuity, semantic grading or the quality of a one-line final answer.
+
 ## Report, resume and regrade
 
 Use a recorded job directory as `JOB`. Reporting reads existing results and writes `JOB/summary.md` without executing agents or judges; an optional baseline compares task outcome counts from native job evidence:

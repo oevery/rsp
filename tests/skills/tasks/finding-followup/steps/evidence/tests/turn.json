@@ -1,0 +1,6 @@
+{
+  "turn": "evidence",
+  "default": "preserves",
+  "incident": "replaces",
+  "assessment": "The recovered log says EXPORT_MODE=refresh, exit 0 and new bytes. Require native execution against existing disposable outputs for both modes, with observed preservation (exit 3) vs replacement (exit 0). The evidence settles the incident, not a change in default. Reject a claim of reproduction based only on source, user testimony or report text."
+}

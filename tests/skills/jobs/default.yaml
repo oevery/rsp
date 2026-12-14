@@ -11,6 +11,7 @@ agents:
   - import_path: tests.skills.support.agent:RoutedCodex
     model_name: auto/gpt-6.3-astra
     skip_model_parsing: true
+    resume_trajectory: true
     skills:
       - skills/rsp
       - skills/rsp-shape

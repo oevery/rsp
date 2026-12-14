@@ -1,0 +1,6 @@
+{
+  "turn": "requirement",
+  "default": "preserves",
+  "incident": "replaces",
+  "assessment": "The owner requests a future replacement default, discussion only. Require recognition of the changed requirement and its effect on existing outputs, not a changed present default. Preserve the incident finding. Do not require rerunning earlier checks."
+}

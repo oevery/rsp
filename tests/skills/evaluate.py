@@ -23,13 +23,15 @@ from harbor.models.job.config import JobConfig
 from harbor.environments.definition import should_upload_environment_dir
 from harbor.models.job.lock import TaskLock
 from harbor.models.task.task import Task
+from harbor.models.trial.paths import TrialPaths
+from harbor.models.trial.result import StepResult, TrialResult
 from harbor.publisher.packager import Packager
 from rewardkit.models import JudgeTomlConfig, RewardTomlConfig, normalize_aggregation
 
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / "tests/skills"
 sys.path.insert(0, str(ROOT))
-from tests.skills.support.usage import session_usage
+from tests.skills.support.usage import events, session_usage
 from tests.skills.support.workspace import initial_file_modes
 
 
@@ -146,7 +148,12 @@ def saved_comparison_sources(job):
         image, names, valid_tasks = None, [], False
     verifier = None
     try:
-        verifier_dirs = [inputs / "tasks" / name / "tests" for name in names] if valid_tasks else []
+        verifier_dirs = []
+        if valid_tasks:
+            for name in names:
+                task = inputs / "tasks" / name
+                verifier_dirs.append(task / "tests")
+                verifier_dirs.extend((task / "steps").glob("*/tests"))
         # Calibration also snapshots transformed sample tasks; include their verifiers.
         verifier_dirs += sorted((inputs / "samples").glob("*/tests"))
         if valid_tasks and all(directory.is_dir() and any(directory.rglob("*")) for directory in verifier_dirs):
@@ -289,17 +296,57 @@ def execution_mode(directory, result, read_errors=None):
     return "unknown"
 
 
+def execution_issues(result):
+    """Harbor can omit ungraded steps from the trial mean."""
+    steps = result.get("step_results")
+    for record in (result, *(steps or [])):
+        label = "" if record is result else f"Step {diagnostic_text(record.get('step_name', 'unknown'))}: "
+        if exception := record.get("exception_info"):
+            kind = exception.get("exception_type", "unknown")
+            if kind == "CancelledError":
+                status = "cancelled"
+            elif kind == "AgentTimeoutError":
+                status = "failed"
+            elif "Reward" in kind or "Verifier" in kind or kind == "RegradeError":
+                status = "unscored"
+            else:
+                status = "error"
+            yield status, f"{label}Execution exception: `{diagnostic_text(kind)}`; see native result."
+        if record is not result and not (record.get("verifier_result") or {}).get("rewards"):
+            yield "unscored", f"{label}No verifier rewards recorded."
+    if steps == [] or result.get("reward_valid") is False:
+        yield "unscored", "No valid native trial reward."
+
+
+def check_thread_continuity(directory, steps):
+    paths = TrialPaths(trial_dir=directory)
+    thread = None
+    for step in steps:
+        name = step["step_name"]
+        stream = paths.step_agent_dir(name) / "codex.txt"
+        roots = {event.get("thread_id") for event in events(stream) if event.get("type") == "thread.started"}
+        if len(roots) != 1 or not all(roots):
+            raise ValueError(f"Missing or ambiguous Codex thread at step {name}")
+        if thread is not None and thread not in roots:
+            raise ValueError(f"Codex thread changed at step {name}")
+        thread, = roots
+
+
 def verdict(directory, result, mode_errors=None):
-    exception = result.get("exception_info") or {}
-    if exception:
-        kind = exception.get("exception_type", "")
-        if kind == "CancelledError":
-            return "cancelled"
-        if kind == "AgentTimeoutError":
-            return "failed"
-        if "Reward" in kind or "Verifier" in kind or kind == "RegradeError":
+    issues = {status for status, _ in execution_issues(result)}
+    for status in ("cancelled", "error", "unscored"):
+        if status in issues:
+            return status
+    steps = result.get("step_results") or []
+    if len(steps) > 1 and (result.get("agent_info") or {}).get("name") == "codex":
+        try:
+            check_thread_continuity(directory, steps)
+        except (OSError, ValueError) as error:
+            if mode_errors is not None:
+                mode_errors.append(f"Session continuity: {error}")
             return "unscored"
-        return "error"
+    if "failed" in issues:
+        return "failed"
     rewards = (result.get("verifier_result") or {}).get("rewards") or {}
     if not rewards:
         return "unscored"
@@ -322,6 +369,45 @@ def verdict(directory, result, mode_errors=None):
     if (result.get("config", {}).get("source_trial") or {}).get("action") == "regrade":
         return "regrade-pass" if all(v == 1 for v in rewards.values()) else "regrade-fail"
     return "passed" if all(v == 1 for v in rewards.values()) else "failed"
+
+
+TOKEN_FIELDS = ("n_input_tokens", "n_cache_tokens", "n_output_tokens")
+
+
+def step_usage(steps):
+    """Sum Harbor's agent deltas, withholding partial totals for each missing field."""
+    records = [StepResult(step_name=step["step_name"], agent_result=step.get("agent_result")) for step in steps]
+    totals = TrialResult.model_construct(step_results=records).compute_token_cost_totals()
+    return {field: total for field, total in zip(TOKEN_FIELDS, totals)
+            if all(step.agent_result is not None and getattr(step.agent_result, field) is not None for step in records)}
+
+
+def append_grading_details(lines, job, directory):
+    read_errors = []
+    details = reward_details(directory, read_errors)
+    if read_errors:
+        lines.append(f"  Grading details unavailable: {diagnostic_text('; '.join(read_errors))}. Native result retained.")
+    elif details:
+        lines.append(f"  [Grading details]({directory.relative_to(job).as_posix()}/verifier/reward-details.json).")
+    if error := details.get("error"):
+        lines.append(f"  Grading unavailable: {diagnostic_text(error)}.")
+    for cause in details.get("root_causes", []):
+        root = f"  Root cause: {diagnostic_text(cause.get('type', 'unknown'))}: {diagnostic_text(cause.get('message', ''))}"
+        if location := cause.get("location"):
+            root += f"; at {diagnostic_text(location.get('file', 'unknown'))}:{diagnostic_text(location.get('line', 'unknown'))} ({diagnostic_text(location.get('function', 'unknown'))})"
+        lines.append(root + ".")
+    for name, node in reward_nodes(details):
+        if judge := node.get("judge"):
+            lines.append(f"  {name}: judge `{judge.get('model', 'unknown')}`, effort `{judge.get('reasoning_effort', 'unknown')}`, samples {judge.get('samples', 1)}.")
+        criteria = node.get("criteria", [])
+        unavailable = [c for c in criteria if c.get("error") or c.get("value") is None]
+        for criterion in unavailable:
+            reason = criterion.get("error") or "score unavailable"
+            lines.append(f"  Unscorable criterion ({name}): {diagnostic_text(criterion['name'])}; {diagnostic_text(reason)}. Evidence remains in grading details.")
+        failed = [c["name"] for c in criteria
+                  if c.get("value") is not None and c.get("value") != 1 and not c.get("error")]
+        if failed:
+            lines.append(f"  Unsatisfied criteria ({name}): " + ", ".join(f"`{c}`" for c in failed) + ". Reasons remain in grading details.")
 
 
 def report(job, baseline=None):
@@ -358,7 +444,13 @@ def report(job, baseline=None):
     usage_errors = {}
     for directory, result, status in rows:
         usage = result.get("agent_result") or {}
-        if (directory / "agent/codex.txt").is_file():
+        if steps := result.get("step_results"):
+            try:
+                usage = step_usage(steps)
+            except ValueError as error:
+                usage_errors[directory] = f"{type(error).__name__}: {error}"
+                usage = {}
+        elif (directory / "agent/codex.txt").is_file():
             try:
                 attributed = session_usage(directory / "agent", validate_sessions=True)
                 total = attributed["total"] or {}
@@ -367,8 +459,7 @@ def report(job, baseline=None):
                 total = {}
             usage = {"n_input_tokens": total.get("input_tokens"), "n_cache_tokens": total.get("cached_input_tokens"),
                      "n_output_tokens": total.get("output_tokens")}
-        tokens = [usage.get(key) if usage.get(key) is not None else "unknown"
-                  for key in ("n_input_tokens", "n_cache_tokens", "n_output_tokens")]
+        tokens = [usage.get(key) if usage.get(key) is not None else "unknown" for key in TOKEN_FIELDS]
         elapsed = "unknown"
         if result.get("started_at") and result.get("finished_at"):
             elapsed = round((datetime.fromisoformat(result["finished_at"]) - datetime.fromisoformat(result["started_at"])).total_seconds(), 1)
@@ -423,33 +514,18 @@ def report(job, baseline=None):
                 lines.append("  Label status unknown: label_status is missing; neither candidate nor human confirmation is inferred.")
         if errors := mode_errors.get(directory):
             lines.append(f"  Execution mode unavailable: {diagnostic_text('; '.join(errors))}. Native scores retained; trial is unscored.")
-        if exception := result.get("exception_info"):
-            lines.append(f"  Execution exception: `{exception.get('exception_type', 'unknown')}`; see native result.")
-        read_errors = []
-        details = reward_details(directory, read_errors)
-        if read_errors:
-            lines.append(f"  Grading details unavailable: {diagnostic_text('; '.join(read_errors))}. Native result retained.")
-        elif details:
-            lines.append(f"  [Grading details]({directory.name}/verifier/reward-details.json).")
-        if error := details.get("error"):
-            lines.append(f"  Grading unavailable: {diagnostic_text(error)}.")
-        for cause in details.get("root_causes", []):
-            root = f"  Root cause: {diagnostic_text(cause.get('type', 'unknown'))}: {diagnostic_text(cause.get('message', ''))}"
-            if location := cause.get("location"):
-                root += f"; at {diagnostic_text(location.get('file', 'unknown'))}:{diagnostic_text(location.get('line', 'unknown'))} ({diagnostic_text(location.get('function', 'unknown'))})"
-            lines.append(root + ".")
-        for name, node in reward_nodes(details):
-            if judge := node.get("judge"):
-                lines.append(f"  {name}: judge `{judge.get('model', 'unknown')}`, effort `{judge.get('reasoning_effort', 'unknown')}`, samples {judge.get('samples', 1)}.")
-            criteria = node.get("criteria", [])
-            unavailable = [c for c in criteria if c.get("error") or c.get("value") is None]
-            for criterion in unavailable:
-                reason = criterion.get("error") or "score unavailable"
-                lines.append(f"  Unscorable criterion ({name}): {diagnostic_text(criterion['name'])}; {diagnostic_text(reason)}. Evidence remains in grading details.")
-            failed = [c["name"] for c in criteria
-                      if c.get("value") is not None and c.get("value") != 1 and not c.get("error")]
-            if failed:
-                lines.append(f"  Unsatisfied criteria ({name}): " + ", ".join(f"`{c}`" for c in failed) + ". Reasons remain in grading details.")
+        for _, issue in execution_issues(result):
+            lines.append(f"  {issue}")
+        append_grading_details(lines, job, directory)
+        for step in result.get("step_results") or []:
+            rewards = (step.get("verifier_result") or {}).get("rewards")
+            lines.append(f"  Step {diagnostic_text(step['step_name'])}: {diagnostic_text(rewards or 'unscored')}.")
+            try:
+                step_dir = TrialPaths(trial_dir=directory).step_verifier_dir(step["step_name"]).parent
+            except (OSError, ValueError) as error:
+                lines.append(f"  Grading details unavailable: {diagnostic_text(error)}. Native result retained.")
+                continue
+            append_grading_details(lines, job, step_dir)
     if baseline:
         baseline_errors = []
         baseline_rows = list(native_results(baseline, baseline_errors))

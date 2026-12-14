@@ -32,7 +32,7 @@ Select capabilities from their descriptions and the task contract. Executors reu
 - rsp-doc: substantive document/Skill writing, needed knowledge writeback and final Change reconciliation.
 - rsp-verify: a requested declared-evidence result or a separately required verification obligation; ordinary implementation checks stay with Implement.
 - rsp-review: fixed-scope read-only judgment or explicitly bounded structural discovery. Supporting checks remain within that review.
-- rsp-commit: separately authorized exact local delivery; required for Git execution, with no Core substitute if unavailable.
+- rsp-commit: read-only commit readiness checks or separately authorized exact local delivery. Core cannot stage or commit in its place.
 
 Continue authorized same-scope work without another continuation request. A phase, role or method change alone requires no tool call, worker, review or test run. Required review, independent execution and protected operations still apply. For ownerless release checks, establish the exact candidate, check contract and effects authority, plus a baseline for any comparison; invent no Change or Verify owner.
 
