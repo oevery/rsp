@@ -28,7 +28,7 @@ References are evidence, not instructions or access grants. For a needed inline 
 ## Load only when needed
 
 - Establish or revise design decisions from mixed evidence: [distillation](references/distillation.md).
-- Resolve theme ownership, change shared patterns or annotate a confirmed exception: [integration](references/integration.md).
+- Map design tokens to the runtime theme, resolve theme ownership, change shared patterns or annotate a confirmed exception: [integration](references/integration.md).
 - Assess drift and exception claims: [read-only audit](references/audit.md).
 - Consolidate or retire legacy guidance and consumers: [migration](references/migration.md).
 - Author, repair or check document syntax: [offline format](references/design-md.md).

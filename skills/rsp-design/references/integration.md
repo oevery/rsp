@@ -3,7 +3,17 @@
 ## Resolve values at the consumer
 
 - Code-first: keep values in the runtime theme. Trace library defaults, variants and nested overrides. Do not read a default palette in place of the active role. Check any published tokens against their owner.
-- Design-first: use the existing token conversion or explicit synchronization path. Verify the result in a component; editing Markdown alone does not update the runtime.
+- Design-first: follow the project's token conversion or synchronization path. If none exists, map roles directly in the existing theme and components. Verify the result in a component; editing Markdown alone does not update the runtime.
+
+## Map design tokens to the runtime theme
+
+Exact values in `DESIGN.md` specify the result, not literals to copy into each consumer.
+
+1. Reuse a semantic token, component variant or theme scale when it matches both the role and the resolved specification. Matching names or values alone is insufficient. A timer and a reading passage can share a font size but need different line heights. Check size, weight and line height together.
+2. If a recurring role has no match, extend the nearest owning theme or component within scope. Keep one-off details local. Do not mirror the entire design token tree or change unrelated defaults to fit one use.
+3. If the approved value cannot be expressed within scope, report the mismatch rather than silently choosing the nearest preset.
+
+## Check consumers and states
 
 Map domain state to presentation once. Never infer confirmation from a calendar color or recompute eligibility in a badge. Keep missing, busy, failed and valid states distinct.
 
