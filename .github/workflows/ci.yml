@@ -7,17 +7,6 @@ on:
   workflow_dispatch: null
 permissions:
   contents: read
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  code:
-    uses: xova-dev/actions/.github/workflows/check.yml@dc39d052629065714f5fabd978ed16196bdb7a89
-    with:
-      source-sha: ${{ github.sha }}
-      detect-changes: true
-  docs:
-    uses: xova-dev/actions/.github/workflows/check.yml@dc39d052629065714f5fabd978ed16196bdb7a89
-    with:
-      kind: docs
-      source-sha: ${{ github.sha }}
+  ci:
+    uses: xova-dev/actions/.github/workflows/ci.yml@a78d528b0655c0f2dddd2a10cc63b60ef42b9cb7

@@ -5,10 +5,12 @@
     "install-command": "pnpm install --frozen-lockfile",
     "cache": { "pnpm": "pnpm-lock.yaml", "npm": "pnpm-lock.yaml", "uv": "tests/skills/uv.lock" }
   },
-  "code": {
-    "check-command": "uv sync --project tests/skills --frozen && RSP_INSTALL_ALLOW_NETWORK=1 pnpm release:check",
-    "docs-only-command": "pnpm run doctor && pnpm lint && pnpm exec vitest run --no-file-parallelism tests/code/tooling/release-workflows.test.js",
-    "docs-only-paths": [
+  "checks": {
+    "full": "uv sync --project tests/skills --frozen && RSP_INSTALL_ALLOW_NETWORK=1 pnpm release:check",
+    "docs": "pnpm run doctor && pnpm lint && pnpm exec vitest run --no-file-parallelism tests/code/tooling/release-workflows.test.js"
+  },
+  "docs": {
+    "paths": [
       "docs/**",
       "README.md",
       "README.zh-CN.md",
@@ -19,17 +21,18 @@
   "npm": {
     "package-manager": "npm",
     "verify-command": "pnpm build",
-    "package-verify-command": "RSP_INSTALL_ALLOW_NETWORK=1 pnpm test:pack",
-    "environment-name": "npm-publish"
+    "tarball-verify-command": "RSP_INSTALL_ALLOW_NETWORK=1 pnpm test:pack",
+    "environment": "npm-publish"
   },
-  "docs": {
+  "artifact": {
+    "component": "docs",
+    "kind": "static",
     "cache": { "pnpm": "pnpm-lock.yaml" },
-    "provider": "cloudflare",
+    "provider": "cloudflare-workers",
     "check-command": "pnpm docs:check",
     "build-command": "pnpm docs:build",
-    "site-directory": "docs/.vitepress/dist",
-    "deploy-command": "pnpm exec wrangler deploy",
-    "environment-name": "docs-production",
+    "output-directory": "docs/.vitepress/dist",
+    "environment": "docs-production",
     "concurrency-group": "docs-production",
     "deployment-policy": "latest-stable"
   }

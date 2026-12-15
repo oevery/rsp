@@ -133,19 +133,23 @@ Publication verifies the complete final tagged candidate, including necessary
 release and migration documents. A parent CI result or release commit title cannot
 replace those checks. Package checks consume the exact tarball subsequently
 published; source and archive bytes are checked again before publication. Shared
-workflow references use one verified full toolkit revision. Ordinary CI runs
-read-only code/docs jobs in parallel at the same source SHA. Dependency caches
-never replace candidate execution or tarball verification. Documentation recovery
-is a separate path bound to confirmed published source and cannot republish npm.
+workflows and the release-it preset use one verified full toolkit revision.
+Read-only CI checks the source before building static documentation at the same
+SHA. Reduced documentation checks and dependency caches never replace full
+candidate verification.
 
-One local release-it configuration and its official Conventional Changelog plugin
-own version preparation, cumulative CHANGELOG and the current-version GitHub Release
-body. CHANGELOG is the sole version-history source; the documentation site includes
-it directly. Migration guides retain upgrade actions, compatibility and evidence limits.
-Native Git/GitHub delivery remains explicitly authorized; a dry run is only a preview.
-Local npm publication is disabled so the checked CI publisher remains the single
-automatic npm publication path. Release-it generates version and CHANGELOG changes
-in its release commit before tagging and pushing the selected target version.
+Local release-it and its Conventional Changelog plugin prepare the version and
+cumulative CHANGELOG, commit, tag and push only with explicit authorization.
+A dry run is only a preview. Local release-it publishes neither npm nor GitHub
+Releases. CHANGELOG is the sole version-history source; the site includes it
+directly. Migration guides retain upgrade actions, compatibility and evidence limits.
+
+A `v*` tag push triggers publication. The shared tag workflow reuses qualifying
+full CI for the same SHA and configuration or runs full checks, then builds the
+site before publishing npm. It creates the GitHub Release from the tagged
+CHANGELOG section after npm succeeds. Only the latest stable Release can deploy
+its verified site artifact. Recovery of the Release or deployment must not rerun
+npm. An uncertain publication requires registry and provenance checks first.
 
 ### Research, provenance and cache
 

@@ -4,17 +4,16 @@ Run repository commands through `mise exec --`. The [test guide](https://github.
 
 ## Checks and workflow entries
 
-`.github/xova.json` declares commands, installation and Cloudflare settings once. The three event workflows call Xova Actions through five references pinned to one full toolkit SHA whose remote CI has passed. RSP owns its CLI, installed-package, Skill-resource, security, documentation and offline native task checks. The toolkit owns source guards, packing/publication, documentation artifacts and recovery orchestration.
+`.github/xova.json` declares RSP checks, installation and Cloudflare settings. Pin both workflow calls and the `.release-it.json` preset to the same full Xova Actions commit SHA after its remote CI passes.
 
 | Entry | Trigger | Behavior |
 | --- | --- | --- |
-| CI | Main push, pull request or manual run | Run independent code/docs jobs at the same SHA. Ordinary docs-only code checks use lint and workflow wiring tests; docs always checks/builds the site and saves its artifact. No publication or deployment. |
-| Publish | Published GitHub Release or manual run at an existing tag | Run all product checks on the final tagged source, then build documentation and verify/publish one tarball. |
-| Recover documentation | Manual run at a confirmed stable release tag | Rebuild the confirmed published source and recover Cloudflare documentation without publishing npm. |
+| CI (`ci.yml`) | Push to `main`, pull request or manual run | Shared `ci.yml` runs source checks, then checks, builds and uploads the site. Changes confined to `docs.paths` use doctor, lint and workflow tests for the source check. CI cannot publish or deploy. |
+| Publish (`publish.yml`) | Push a `v*` tag | Shared `tag.yml` verifies the final commit and builds the site before publishing npm, creating the GitHub Release and deploying eligible stable docs. |
 
 `release:check` builds the CLI, checks types and lint, runs code/package tests, validates native task schemas, scans Skill security and checks documentation. Schema validation is offline: it starts no containers, agents or judges. CI explicitly permits network access for temporary npm installation consumers through `RSP_INSTALL_ALLOW_NETWORK=1`; local checks use the offline cache by default. This flag grants no model-execution or publication authority.
 
-setup.cache selects pnpm/npm download caches keyed by pnpm-lock.yaml and uv downloads keyed by tests/skills/uv.lock. docs.cache selects only pnpm. Locked installation and checks still run on hits and misses. Package consumers accept an explicit npm_config_cache or NPM_CONFIG_CACHE; without either they retain .cache/rsp-package-install. The supplied-tarball/cache regression uses one archive and one successful verification to warm that fallback, then rejects empty caches selected through either variable offline. Every installation attempt uses a fresh consumer; the archive digest is checked after success and after the cold-cache controls. Cached installations, virtual environments and historical release receipts cannot replace complete checks at the exact candidate SHA or verification of its actual publication tarball.
+`setup.cache` keys pnpm and npm downloads by `pnpm-lock.yaml` and uv downloads by `tests/skills/uv.lock`. `artifact.cache` selects only pnpm. Cache hits do not skip locked installation or verification.
 
 Useful local checks after installing locked dependencies:
 
@@ -38,8 +37,8 @@ the selected version and `CHANGELOG.md`. The maintainer tools require Node ^22.2
 or >=26; the published CLI's Node requirement remains unchanged.
 
 `CHANGELOG.md` is the single version-history source. The documentation site
-includes it directly on its [changelog page](./changelog.md). GitHub Release uses
-the plugin's current-version changelog, with title `v<version>` matching its tag.
+includes it directly on its [changelog page](./changelog.md). The tag workflow
+requires one nonempty section for the target version and uses it for the GitHub Release.
 Upgrade procedures, compatibility and validation limits belong in migration
 guides; review the generated breaking-change notes against those instructions.
 
@@ -52,16 +51,13 @@ Replace `<version>` with the explicitly selected target, for example `4.0.0`.
 
 ```sh
 RSP_RELEASE_VERSION='<version>'
-mise exec -- pnpm release "$RSP_RELEASE_VERSION" --dry-run
+mise exec -- pnpm release "$RSP_RELEASE_VERSION" --ci --dry-run
 ```
 
 Only after explicit commit/tag/push/release authorization, omit `--dry-run`.
-The explicit version argument selects the release target. Native release-it updates
-the package version and CHANGELOG, commits those changes, then tags, pushes and
-creates the GitHub Release. npm publication is disabled locally;
-the existing Publish workflow owns npm and stable documentation deployment.
-Automated GitHub creation needs `GITHUB_TOKEN` with appropriate repository access;
-without it, native release-it offers its browser flow.
+Local release-it updates the package version and CHANGELOG, commits, tags and
+pushes. **Pushing the tag starts Publish.** Do not create the GitHub Release
+locally. The preset needs Git push access but no local GitHub API token.
 
 Generation preserves existing historical CHANGELOG entries. Dry runs skip writes and
 ordinary hooks, so they are previews, not test evidence.
@@ -73,18 +69,23 @@ against a populated pnpm store to create its own dependency directory. Reuse dow
 caches, not a symlink to another checkout's `node_modules`. If the store is incomplete,
 report the missing cache and populate it only with network installation authorization.
 
-Publish first queries complete successful CI at the exact native SHA through the pinned `checked-ci` action. Missing or reduced docs-only CI, query failure and timeout require the original complete source checks; fatal lookup inputs block publication. The query alone grants actions:read and tolerates recoverable failures. Full fallback and publication do not tolerate failures, and fallback must return the exact native SHA. Shared workflow/action references use one full toolkit revision; CI must use that revision to emit the complete-check marker.
+### Tag workflow
 
-Publish passes the checked source SHA to the shared release workflow. Its source guards bind the native event, tag, package version, repository and checked commit. After qualified CI or successful full fallback at that exact SHA, the publisher runs `pnpm build` and packs with npm lifecycle scripts disabled. It passes the absolute archive path to `test:pack`, rechecks source and tarball bytes, then publishes those same bytes through the locked release-it 21.1.1 npm publisher. The shared publication configuration disables project hooks and Git/GitHub/GitLab delivery; `prepublishOnly` remains a separate guard for ordinary manual npm publication. Product checks are not repeated through package lifecycle hooks in the shared flow.
+Publish reuses successful full CI for the exact tag SHA and project configuration. Missing evidence, a docs-only result or a recoverable lookup failure triggers full checks. Invalid lookup inputs block publication. After verification, the workflow builds and uploads the static site for that commit.
+
+The publisher checks the tag, repository, package version and changelog. It runs `pnpm build`, packs with npm lifecycle scripts disabled and passes the absolute `TARBALL` path to `pnpm test:pack`. It rechecks the source and digest before publishing those same bytes. Only then does it create the GitHub Release.
 
 Configure npm Trusted Publishing for repository `oevery/rsp`, workflow `publish.yml` and environment `npm-publish`. Keep `package.json.repository` consistent with that identity. Configure the `npm-publish` and `docs-production` environments with suitable approval and `v*` tag restrictions. Cloudflare deployment needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, supplied by the documentation environment or the repository secrets forwarded by the thin entries. Code and documentation checks receive neither deployment credentials nor write permissions.
 
-Only stable GitHub Release events request documentation deployment after npm succeeds. Manual publication does not deploy. Publication and recovery share the `docs-production` environment, concurrency group and `latest-stable` policy, evaluated inside the deployment gate. The existing `wrangler.jsonc` selects the Worker and asset directory. The local `docs:deploy` command remains a direct maintainer deployment entry and requires separate authorization.
+The `docs-production` deployment gate checks `latest-stable` before deploying the verified artifact from that run. Prereleases and superseded releases do not replace production docs. `wrangler.jsonc` selects the Worker and asset directory. Local `docs:deploy` requires separate authorization.
 
 ## Recover after npm succeeds
 
-The shared publisher writes its summary and `publication-result.json` artifact only after npm confirms publication. They identify the source SHA, release tag, version and tarball SHA-256. If artifact recording fails after npm succeeds, inspect the npm job, registry and provenance before taking further action; a missing artifact does not justify publishing again.
+Check the npm job summary and `publication-result.json` for the version, tag, source SHA and tarball SHA-256. If the receipt is missing or publication is uncertain, verify the npm logs, registry and provenance first. **Do not rerun npm or the entire workflow to repair a later step.**
 
-If only documentation failed, confirm the npm version and source, then dispatch `docs-recover.yml` at that same stable release tag with `release-tag` and its exact `published-sha`. The source must contain these workflows and `.github/xova.json`. Recovery uses the same documentation check/build path, restores a verified artifact and applies the same latest-stable deployment policy. It has no npm publication path or npm OIDC permission. Retain the successful publication evidence and failed deployment record.
+- **Receipt upload failed after npm published:** The npm job can fail and skip both the Release and deployment. Do not select **Re-run failed jobs**: it would retry npm. Confirm the published package, version and tag SHA. With release authorization, manually create only the missing GitHub Release against the existing tag, using that version’s section from the tagged `CHANGELOG.md` and the correct prerelease flag. Stop if an existing Release conflicts. If the latest stable docs still need deployment, arrange a separately authorized docs-only deployment from the same SHA.
+- **GitHub Release failed:** If the npm job succeeded, rerun only the failed Release job in the original tag run. Resume a matching draft; stop on a conflicting Release.
+- **Only deployment failed:** Choose **Re-run failed jobs** in the original tag run while the verified artifact is available. The latest-stable gate still applies.
+- **Site artifact expired:** Confirm the stable tag and exact SHA. Arrange a separately authorized docs-only rebuild and deployment from that SHA in one run, without invoking Publish.
 
 Local checks and toolkit CI establish only their tested boundaries. Consumer-hosted CI, npm OIDC, publication and Cloudflare recovery/deployment require their own evidence and authorization.

@@ -4,17 +4,16 @@
 
 ## 检查与工作流入口
 
-`.github/xova.json` 统一声明命令、安装和 Cloudflare 设置。三个事件入口通过五处引用调用 Xova Actions，全部固定到远端 CI 已通过的同一个工具库完整 SHA。RSP 保留 CLI、安装包、Skill 资源、安全、文档和离线原生任务检查；工具库负责来源门禁、打包发布、文档产物与恢复编排。
+`.github/xova.json` 统一声明 RSP 检查、安装和 Cloudflare 设置。两个工作流入口和 `.release-it.json` 预设都要固定到同一个 Xova Actions 完整提交 SHA，选用前先确认该提交的远端 CI 已通过。
 
 | 入口 | 触发方式 | 行为 |
 | --- | --- | --- |
-| CI | main 推送、拉取请求或手动运行 | 在同一 SHA 上并行运行 code、docs。普通纯文档改动的代码路径执行 lint 与接线测试；docs 始终检查、构建网站并保存产物，不发布或部署。 |
-| Publish | GitHub Release 发布事件，或在已有标签手动运行 | 对最终标签来源执行全部产品检查，再构建文档、验证并发布同一个 tarball。 |
-| Recover documentation | 在已确认的稳定发布标签手动运行 | 从已确认发布的来源重新构建并恢复 Cloudflare 文档，不发布 npm。 |
+| CI（`ci.yml`） | 推送到 `main`、拉取请求或手动运行 | 共享 `ci.yml` 先检查源码，再检查、构建并上传文档站。改动仅涉及 `docs.paths` 时，源码检查精简为 doctor、lint 和工作流测试。CI 不发布、不部署。 |
+| Publish（`publish.yml`） | 推送 `v*` 标签 | 共享 `tag.yml` 先验证最终提交并构建文档站，再发布 npm、创建 GitHub Release，最后部署符合条件的稳定版文档。 |
 
 `release:check` 构建 CLI，检查类型和 lint，运行代码与安装包测试，校验原生任务 schema，扫描 Skill 安全并检查文档。Schema 校验离线执行，不启动容器、智能体或评判模型。CI 通过 `RSP_INSTALL_ALLOW_NETWORK=1` 明确允许临时 npm 消费项目联网安装；本地检查默认使用离线缓存。这个开关不授予模型执行或发布权限。
 
-setup.cache 选择以 pnpm-lock.yaml 区分的 pnpm/npm 下载缓存，以及以 tests/skills/uv.lock 区分的 uv 下载缓存；docs.cache 只选择 pnpm。命中与未命中均执行锁定安装及检查。安装包消费项目接受显式 npm_config_cache 或 NPM_CONFIG_CACHE，未指定时保留 .cache/rsp-package-install。指定 tarball 与缓存回归复用一份归档，通过一次成功验证预热默认缓存，再离线拒绝由两种变量分别选择的空缓存。每次安装尝试都使用全新的消费项目，成功验证和冷缓存反例结束后均核对归档字节不变。缓存的安装目录、虚拟环境和历史发布回执不能代替精确候选 SHA 的完整检查，也不能代替实际发布 tarball 的验证。
+`setup.cache` 用 `pnpm-lock.yaml` 区分 pnpm 和 npm 的下载缓存，用 `tests/skills/uv.lock` 区分 uv 缓存。`artifact.cache` 只缓存 pnpm。即使命中缓存，也要按锁文件安装依赖并执行检查。
 
 安装锁定依赖后，可运行以下本地检查：
 
@@ -37,8 +36,8 @@ Conventional Changelog 插件的版本，两者负责更新选定版本和 `CHAN
 维护工具需要 Node ^22.22.2、^24.15.0 或 >=26；已发布 CLI 的 Node 要求不变。
 
 `CHANGELOG.md` 是唯一的版本记录来源，文档站的[变更日志页](./changelog.md)
-直接引用这份文件。GitHub Release 使用插件生成的当前版本 changelog，
-标题为与标签一致的 `v<version>`。升级步骤、兼容性和验证限制由迁移指南承载；
+直接引用这份文件。标签工作流要求目标版本有且仅有一个非空章节，并用它生成
+GitHub Release。升级步骤、兼容性和验证限制由迁移指南承载；
 审阅自动生成的破坏性变更说明时，核对它们与迁移指南一致。
 
 先提交已审阅的源码、发布工具和迁移指南，包版本与下一个 CHANGELOG 条目
@@ -48,15 +47,13 @@ Conventional Changelog 插件的版本，两者负责更新选定版本和 `CHAN
 
 ```sh
 RSP_RELEASE_VERSION='<version>'
-mise exec -- pnpm release "$RSP_RELEASE_VERSION" --dry-run
+mise exec -- pnpm release "$RSP_RELEASE_VERSION" --ci --dry-run
 ```
 
 仅在明确获得提交、标签、推送和发布授权后，才去掉 `--dry-run`。
-显式版本参数选择发布目标。原生 release-it 更新包版本与 CHANGELOG，
-提交这些改动后，再创建标签、推送及 GitHub Release。
-本地关闭 npm 发布，继续由现有 Publish 工作流发布 npm 并部署稳定版文档。
-自动创建 GitHub Release 需要具有适当仓库权限的 `GITHUB_TOKEN`；未提供时，
-原生 release-it 会提供浏览器流程。
+本地 release-it 更新包版本与 CHANGELOG，提交改动、创建标签并推送。
+**推送标签即触发 Publish**，不要在本地创建 GitHub Release。
+共享预设需要 Git 推送权限，不需要本地 GitHub API 令牌。
 
 生成新条目时保留已有历史记录。dry-run 跳过写操作及普通 hooks，
 只是预览，不是测试证据。
@@ -68,18 +65,23 @@ mise exec -- pnpm release "$RSP_RELEASE_VERSION" --dry-run
 复用下载缓存，不将 `node_modules` 软链接到其他 checkout。若 store 不完整，
 报告缺失缓存，仅在获得网络安装授权后补齐。
 
-Publish 先通过固定修订的 `checked-ci` action 查询精确原生 SHA 的完整成功 CI。没有合格 CI、纯文档精简 CI、查询失败或超时均执行原有完整源码检查；致命查询输入错误阻断发布。只有查询任务授予 actions:read 并容忍可恢复故障，完整回退和发布不容错，回退必须返回精确原生 SHA。共享工作流和 action 引用统一使用同一个工具库完整修订；CI 也须使用该修订，才能生成完整检查标记。
+### 标签工作流
 
-Publish 将已检查的来源 SHA 交给共享发布工作流。来源门禁绑定原生事件、标签、包版本、仓库和已检查提交。同一 SHA 的合格 CI 或完整回退通过后，发布器运行 `pnpm build`，关闭 npm 生命周期脚本后打包，将绝对归档路径交给 `test:pack`，再核对来源和 tarball 字节，最终通过锁定的 release-it 21.1.1 npm 发布器发布这些相同字节。共享发布配置关闭项目 hooks 和 Git/GitHub/GitLab 交付；`prepublishOnly` 继续为普通手动 npm 发布提供独立门禁。共享流程不会通过包生命周期脚本重复运行产品检查。
+Publish 只复用标签 SHA 和项目配置都匹配的完整成功 CI。缺少证据、只有纯文档精简结果或查询遇到可恢复故障时，重新执行完整检查。查询输入无效则阻止发布。验证通过后，工作流从同一提交构建并上传静态文档站。
+
+发布器核对标签、仓库、包版本和变更日志，运行 `pnpm build`，关闭 npm 生命周期脚本后打包，通过 `TARBALL` 将归档绝对路径交给 `pnpm test:pack`。再次核对源码和摘要后，发布同一份归档。npm 成功后才创建 GitHub Release。
 
 npm Trusted Publishing 需要配置仓库 `oevery/rsp`、工作流 `publish.yml` 和环境 `npm-publish`；`package.json.repository` 必须与该身份一致。为 `npm-publish` 和 `docs-production` 环境配置适当的审批及 `v*` 标签限制。Cloudflare 部署需要 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，可由文档环境提供，或由薄入口转发仓库 Secrets。代码和文档检查均不接收部署凭据或写权限。
 
-只有稳定 GitHub Release 事件会在 npm 成功后请求部署文档；手动发布不部署。发布与恢复共享 `docs-production` 环境、并发组和 `latest-stable` 策略，策略在部署门禁内判断。现有 `wrangler.jsonc` 决定 Worker 和资源目录。本地 `docs:deploy` 仍是维护者直接部署入口，需要单独授权。
+`docs-production` 部署任务先判断 `latest-stable`，再部署本次运行已验证的文档产物。预发布版和已被取代的旧版本不会覆盖线上文档。`wrangler.jsonc` 指定 Worker 和资源目录。本地 `docs:deploy` 需要单独授权。
 
 ## npm 成功后的恢复
 
-共享发布器仅在 npm 确认成功后生成摘要和 `publication-result.json` 产物，记录来源 SHA、发布标签、版本和 tarball SHA-256。如果 npm 成功后产物记录失败，应先核对 npm job、注册表与 provenance；缺少产物不是重新发布的理由。
+从 npm 任务摘要和 `publication-result.json` 核对版本、标签、来源 SHA 和 tarball SHA-256。若缺少回执或发布结果不确定，先查 npm 日志、注册表和 provenance。**不要为了修复后续步骤而重跑 npm 或整个工作流。**
 
-若仅文档失败，先确认 npm 版本与来源，再在同一个稳定发布标签手动运行 `docs-recover.yml`，填写 `release-tag` 和准确的 `published-sha`。该来源必须包含这些工作流和 `.github/xova.json`。恢复复用同一文档检查与构建路径，恢复已验证的产物，并执行相同的最新稳定版本部署策略；没有 npm 发布路径或 npm OIDC 权限。保留成功发布的证据和失败部署记录。
+- **npm 已发布，但回执上传失败**：此时 npm 任务可能标记为失败，后续 Release 和部署任务会被跳过。不要选择 **Re-run failed jobs**，否则会重跑 npm。核实已发布的包名、版本和标签指向的 SHA 后，经发布授权，只为已有标签手动补建缺失的 GitHub Release。正文取自该标签下 `CHANGELOG.md` 的对应版本章节，按版本设置预发布标记。已有 Release 与目标冲突时停下核实。若最新稳定版文档仍需部署，另行授权后从同一 SHA 单独部署文档。
+- **GitHub Release 失败**：若 npm 任务已成功，在原标签运行中只重跑失败的 Release 任务。可以继续发布匹配的草稿；已有 Release 与目标冲突时停下核实。
+- **仅部署失败**：已验证的文档产物仍可用时，在原标签运行中选择 **Re-run failed jobs**。重试仍受最新稳定版策略约束。
+- **文档产物已过期**：核实稳定版标签和准确的 SHA。另行授权后，从该 SHA 在同一次运行中单独重建并部署文档，不触发 Publish。
 
 本地检查与工具库 CI 只证明各自实际覆盖的边界。消费者仓库的托管 CI、npm OIDC、发布以及 Cloudflare 恢复部署，都需要各自的证据和授权。
