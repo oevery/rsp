@@ -1,7 +1,10 @@
 version = "1.0"
 
 [metadata]
-tags = ["exploratory", "shape"]
+tags = [
+  "exploratory",
+  "shape"
+]
 
 [agent]
 timeout_sec = 900.0

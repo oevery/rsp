@@ -2,7 +2,10 @@ version = "1.0"
 multi_step_reward_strategy = "mean"
 
 [metadata]
-tags = ["exploratory", "shape"]
+tags = [
+  "exploratory",
+  "shape"
+]
 
 [agent]
 timeout_sec = 900.0

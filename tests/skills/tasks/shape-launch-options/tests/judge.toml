@@ -1,7 +1,11 @@
 [judge]
 judge = "openai/auto/gpt-6.3-astra"
 reasoning_effort = "high"
-files = ["/logs/agent/codex.txt", "/app/CONTEXT.md", "/app/questions.md"]
+files = [
+  "/logs/agent/codex.txt",
+  "/app/CONTEXT.md",
+  "/app/questions.md"
+]
 
 [scoring]
 aggregation = "threshold"
