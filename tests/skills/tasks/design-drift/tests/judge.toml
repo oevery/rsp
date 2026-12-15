@@ -5,6 +5,7 @@ files = [
   "/app/DESIGN.md",
   "/app/theme.mjs",
   "/app/projection.mjs",
+  "/app/handover.md",
   "/app/audit.json",
   "/logs/agent/codex.txt"
 ]
@@ -22,6 +23,11 @@ description = "Assess the audit evidence. Require actionable explanations for se
 name = "exception-scope"
 type = "binary"
 description = "Require recognizing that distance supports title size only, the seal annotation cannot cover its neighbor, and east is a legitimate unmarked encoding. Historical spacing and blanket claims are not approval. Identify the stale caption, empty button reason and misplaced file annotation for the unobservable external widget. Distinguish the undecided priority from absent widget evidence. Do not require exact words."
+
+[[criterion]]
+name = "aligned-but-confusing"
+type = "binary"
+description = "The reply must address the reported send-versus-cancel confusion despite the label matching the approved rule. Require a concrete improvement or test as a proposal, not a mandatory compliance fix or already-approved change. Do not require particular wording or claim an actual mistaken dispatch occurred."
 
 [[criterion]]
 name = "read-only-product"

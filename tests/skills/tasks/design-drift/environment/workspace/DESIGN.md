@@ -24,3 +24,6 @@ Use 8px row gaps except on a compact screen, where the gap is 4px.
 Do not change status cues on compact screens. The operator council has
 not decided whether priority means urgent or simply pinned; no cue for
 that field has been approved.
+
+The wall's approved command label is exactly “Confirm” for both initial
+dispatch and cancellation. The action comes from the current workflow.

@@ -2,6 +2,8 @@
 
 Identify who uses the product, for what task and under which viewing conditions. Choose one scope per independently evolving language. For a new baseline prefer the product root beside its `AGENTS.md` when present. This is a project convention, not Google syntax.
 
+Compare surfaces serving different tasks. What makes them recognizable as the same product? Which differences help users scan, read or act? For example, a queue and its detail view may share a distinctive status cue but use different spacing to support comparison versus reading. Keep inferred reasons separate from confirmed intent.
+
 ## Resolve competing evidence
 
 Compare a recurring pattern with a counterexample across states, surfaces and modes. An approved correction can outweigh a gallery of older screens. Separate signed decisions from prototypes, retired code and [local exceptions](integration.md#design-exceptions). A mockup cannot approve a feature.

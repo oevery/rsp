@@ -10,8 +10,11 @@ ink through selection and keyboard navigation. All three cues must coexist.
 Batch and inspection views share this contract. Negative space separates
 groups, not a different background for every object.
 
-R18: a batch picker's density is compact only in a constrained pane, not
-because of the route or display theme. Detail views keep regular rhythm.
+R18, signed: conservators compare many candidates side by side but read
+one specimen's history line by line. A batch picker's density is compact
+only in a constrained pane, not because of the route or display theme.
+Detail views keep regular rhythm. The paired mark in E and F identifies
+our lab across tools; preserve that relationship, not the prototype sizes.
 Proofs and optical calibration use the supplier reference in materials.md.
 
 The new rounded-card treatments in studies C and D are both awaiting a

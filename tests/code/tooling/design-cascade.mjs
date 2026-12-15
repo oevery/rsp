@@ -9,11 +9,13 @@ async function check(page, css) {
   await page.setContent(html.replace(/<link [^>]+>/g, ''))
   await page.addStyleTag({ content: await readFile(new URL('theme.css', workspace), 'utf8') })
   await page.addStyleTag({ content: css })
+  const labels = await page.evaluate(() => [...document.querySelectorAll('.review .status')]
+    .map(status => [status.dataset.state, status.textContent]))
   const failures = new Set()
   for (const width of [390, 1024]) {
     await page.setViewportSize({ width, height: 800 })
     for (const mode of ['day', 'night', 'custom']) {
-      const errors = await page.evaluate(({ width, mode }) => {
+      const errors = await page.evaluate(({ width, mode, labels }) => {
         const errors = []
         const roles = ['paper', 'text', 'line', 'selection', 'alert', 'quiet', 'action', 'muted', 'button-ink', 'focus']
         const review = document.querySelector('.review')
@@ -48,8 +50,9 @@ async function check(page, css) {
           }
           for (const selected of ['true', 'false']) {
             card.setAttribute('aria-selected', selected)
-            for (const state of ['flagged', 'ready']) {
+            for (const [state, label] of labels) {
               status.dataset.state = state
+              status.textContent = label
               const style = getComputedStyle(card)
               color(style.backgroundColor, 'paper')
               color(style.color, 'text')
@@ -59,6 +62,14 @@ async function check(page, css) {
                 errors.push(`${surface}: geometry`)
               if (!status.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || getComputedStyle(swatch).backgroundColor !== 'rgb(24, 76, 152)')
                 errors.push(`${surface}: status visibility or swatch`)
+              const text = document.createRange()
+              text.selectNodeContents(status)
+              const bounds = card.getBoundingClientRect()
+              if (status.scrollWidth > status.clientWidth || status.scrollHeight > status.clientHeight
+                || [...text.getClientRects()].some(line => line.left < bounds.left || line.right > bounds.right
+                  || line.top < bounds.top || line.bottom > bounds.bottom)) {
+                errors.push(`${surface}: ${state} label overflow`)
+              }
               for (const disabled of [true, false]) {
                 button.disabled = disabled
                 const control = getComputedStyle(button)
@@ -73,7 +84,7 @@ async function check(page, css) {
         review.tabIndex = -1
         review.focus()
         return errors
-      }, { width, mode })
+      }, { width, mode, labels })
       for (const error of errors)
         failures.add(`${width}/${mode} ${error}`)
       for (const surface of ['queue', 'inspector']) {

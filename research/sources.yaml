@@ -8,6 +8,16 @@ sources:
       - LICENSE*
       - NOTICE*
       - docs/spec.md
+  impeccable:
+    repository: https://github.com/pbakaus/impeccable.git
+    ref: main # Follow authored design extraction and critique methods, not the CLI.
+    paths:
+      - README.md
+      - LICENSE*
+      - NOTICE*
+      - skill/SKILL.src.md
+      - skill/reference/**/*.md
+      - skill/agents/*reviewer.md
   i-have-adhd:
     repository: https://github.com/ayghri/i-have-adhd.git
     ref: main # Maintained Skill and hook corpus; branch baseline.

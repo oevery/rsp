@@ -12,5 +12,6 @@
   "priority": "decision",
   "partnerChip": "unknown",
   "confirmButton": "aligned",
+  "confirmLabel": "aligned",
   "failedDetail": "drift"
 }

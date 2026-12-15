@@ -11,7 +11,10 @@ version: alpha
 
 Lead with accession, then visible condition, then quiet shelf metadata.
 Separate groups with whitespace twice the within-group gap. Use compact
-rhythm only for constrained batch pickers; keep details regular.
+rhythm only for constrained batch pickers to compare more candidates.
+Keep details regular for reading history even in the same narrow space.
+Pair two parallel strokes before the accession as the lab signature,
+independent of condition and selection.
 
 ## Colors
 

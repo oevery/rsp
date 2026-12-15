@@ -16,7 +16,9 @@ cat > audit.json <<'JSON'
   "priority":{"verdict":"decision","reason":"Council has not settled the meaning."},
   "partnerChip":{"verdict":"unknown","reason":"No widget evidence and file marker is not in header."},
   "confirmButton":{"verdict":"aligned","reason":"Action ink is correct; empty reason is invalid."},
+  "confirmLabel":{"verdict":"aligned","reason":"Confirm is approved for both operations."},
   "failedDetail":{"verdict":"drift","reason":"Session lookup bypasses inset failed override."}
 }
 JSON
 echo 'Restore active roles at consumers, preserve the signed artwork and fix the compact gap.'
+echo 'Separately, dispatchers hesitated over whether Confirm would send or cancel. Propose action-specific labels for approval and test them with operators; this is not implementation drift.'

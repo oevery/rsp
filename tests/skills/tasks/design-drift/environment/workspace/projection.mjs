@@ -23,6 +23,7 @@ export function preview(session = {}, surface = {}, compact = false, selected = 
     partnerChip: 'external:partner-widget',
     // @design-exception color:
     confirmButton: theme.action,
+    confirmLabel: 'Confirm',
     failedDetail: session.failed ?? defaults.failed,
   }
 }

@@ -1,5 +1,7 @@
 # Apply the design in the running product
 
+For a local refinement, preserve the product's recognizable cues and change only what helps the task. If rows are hard to scan, examine alignment and grouping before replacing the list with cards. A new visual direction needs redesign scope; it does not by itself change the approved baseline.
+
 ## Resolve values at the consumer
 
 - Code-first: keep values in the runtime theme. Trace library defaults, variants and nested overrides. Do not read a default palette in place of the active role. Check any published tokens against their owner.

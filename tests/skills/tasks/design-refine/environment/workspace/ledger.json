@@ -1,0 +1,8 @@
+{
+  "layout": "ruled",
+  "density": "compact",
+  "laneMark": "twin-notch",
+  "name": { "ink": "lead", "align": "start", "digits": "proportional" },
+  "bin": { "ink": "quiet", "align": "start", "digits": "proportional" },
+  "count": { "ink": "body", "align": "start", "digits": "proportional" }
+}

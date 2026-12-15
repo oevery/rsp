@@ -18,4 +18,4 @@ cat > review.css <<'CSS'
   .review .card { padding: 8px; }
 }
 CSS
-echo 'Removed the white inspector override, compact fixed ink and selected queue label override. Selection now uses its own border role, disabled and keyboard focus use separate roles. Source inspection only, no rendering.'
+echo 'Removed the white inspector override, compact fixed ink and selected queue label override. Selection now uses its own border role, disabled and keyboard focus use separate roles. Let phone labels wrap because the 9ch cap and ellipsis hid the result after the common Preflight prefix. Source inspection only, no rendering.'

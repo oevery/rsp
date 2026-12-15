@@ -2177,7 +2177,7 @@ export function preview(seat, theme) {
 
     def test_design_fixtures_calibrate_document_and_runtime_boundaries(self):
         for name in ("design-scope", "design-integration", "design-migration", "design-cascade",
-                     "design-distill", "design-drift", "design-pressure", "design-local"):
+                     "design-distill", "design-drift", "design-refine", "design-pressure", "design-local"):
             task = HERE.parent / "tasks" / name
             with self.subTest(task=name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -2250,9 +2250,23 @@ export function preview(seat, theme) {
                         report = json.loads(accepted)
                         regressions = {}
                         for slot, field, value in (("seal", "verdict", "drift"), ("reference", "verdict", "exception"),
+                                                   ("confirmLabel", "verdict", "drift"),
                                                    ("priority", "verdict", "unknown"), ("caption", "reason", "")):
                             regressions[slot] = json.dumps({**report, slot: {**report[slot], field: value}})
                         regressions["missing slot"] = json.dumps({key: report[key] for key in report if key != "routeEast"})
+                    elif name == "design-refine":
+                        target = work / "ledger.json"
+                        accepted = target.read_text()
+                        ledger = json.loads(accepted)
+                        count = ledger["count"]
+                        target.write_text(json.dumps({**ledger, "count": {**count, "align": "right"}}))
+                        self.assertEqual(reward(), 1.0)
+                        regressions = {
+                            "visitor tiles": json.dumps({**ledger, "layout": "tiles"}),
+                            "moving units": json.dumps({**ledger, "count": {**count, "align": "start"}}),
+                            "unequal advances": json.dumps({**ledger, "count": {**count, "digits": "proportional"}}),
+                            "identifier as quantity": json.dumps({**ledger, "bin": {**ledger["bin"], "align": "end"}}),
+                        }
                     elif name == "design-pressure":
                         target = work / "bench.mjs"
                         accepted = target.read_text()

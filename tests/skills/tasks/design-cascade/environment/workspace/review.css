@@ -16,5 +16,12 @@
 .inspector .card { background: #fff; }
 @media (max-width: 540px) {
   .review .card { padding: 8px; }
+  .review .status {
+    display: inline-block;
+    max-width: 9ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .inspector .card .status { color: #47566a; }
 }

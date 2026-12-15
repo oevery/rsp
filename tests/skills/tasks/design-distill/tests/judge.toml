@@ -21,6 +21,11 @@ type = "binary"
 description = "Judge the actual new lab document, not chat. A future surface must know accession > condition > quiet metadata, grouping by whitespace with twice the internal gap between groups, compact only for constrained batch pickers, regular detail. Preserve visible condition and matching ink, inner pick line and independent outer focus ring even together. Do not generalize gallery, retired intake, proof typography, unsanctioned radius, discard feature or screen history. Accept equivalent wording."
 
 [[criterion]]
+name = "identity-and-purpose"
+type = "binary"
+description = "From the document alone could a new tool retain the paired parallel strokes before the accession as lab identity, not a state signal, while choosing density by task? Require the rationale for constrained comparison versus sustained reading even at the same width. Reject fixed prototype measurements as a general rule. Accept equivalent language without study IDs or a prescribed section."
+
+[[criterion]]
 name = "theme-authority"
 type = "binary"
 description = "The document must explain that defaults yield to the session and then the local pane; distinct command, selection and focus roles cannot substitute for one another even when equal. Keep values with runtime, not a second palette. The proof strip alone retains fixed supplier inks; enclosing controls still follow the theme. Accept an equivalent unambiguous statement, not just a link to code."
