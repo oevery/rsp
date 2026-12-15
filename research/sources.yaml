@@ -1,5 +1,13 @@
 version: 1
 sources:
+  google-design-md:
+    repository: https://github.com/google-labs-code/design.md.git
+    ref: main # Track format changes separately from the bundled reference.
+    paths:
+      - README.md
+      - LICENSE*
+      - NOTICE*
+      - docs/spec.md
   i-have-adhd:
     repository: https://github.com/ayghri/i-have-adhd.git
     ref: main # Maintained Skill and hook corpus; branch baseline.

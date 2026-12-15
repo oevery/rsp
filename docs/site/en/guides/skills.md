@@ -14,12 +14,12 @@ RSP 4.0 defines seven host-neutral core Skills installed together and loaded on 
 
 Structural discovery is a conditional method of `rsp-review`. It examines an explicit repository/subtree boundary without requiring a diff; ordinary review does not expand into an audit. Findings grant no implementation or design authority.
 
-`rsp-doc` is installed with the complete suite and may be invoked directly. Use artifact lenses for README, CONTEXT, Spec, Change and guides; use the Skill branch for package creation or revision, and release communication for changelogs, release notes, migration or authorized document reconciliation. Review loads release checks only for reviewed release documents. Neither method controls publication or establishes release readiness. Local wording fixes and mechanical status/evidence updates remain direct when they need no whole-record reconciliation. Whole-Change convergence uses the artifact method when Doc is available, even when few lines change; already-converged text needs no rewrite. The maintainer-only `author-rsp-skills` adds local Change, provenance and evaluation requirements.
+`rsp-doc` is part of the core suite and may be invoked directly. Use artifact lenses for README, CONTEXT, Spec, Change and guides; use the Skill branch for package creation or revision, and release communication for changelogs, release notes, migration or authorized document reconciliation. Review loads release checks only for reviewed release documents. Neither method controls publication or establishes release readiness. Local wording fixes and mechanical status/evidence updates remain direct when they need no whole-record reconciliation. Whole-Change convergence uses the artifact method when Doc is available, even when few lines change; already-converged text needs no rewrite. The maintainer-only `author-rsp-skills` adds local Change, provenance and evaluation requirements.
 
 ## Pinned Skills-only migration
 
 For consumer projects, RSP 4.0 records an exact CLI in .rsp/version. Init creates project
-files and installs the complete suite. Ordinary commands keep that selection;
+files and installs the seven core Skills. Ordinary commands keep that selection;
 only an authorized update deliberately selects another exact target. Source
 identity includes more than version metadata, and older CLIs have no retrofitted guard.
 
@@ -40,22 +40,47 @@ not inferred for consumer projects. Candidate identity includes the commit, dirt
 diff and build inputs; source mode alone does not establish build freshness.
 
 Preserve needed local modifications in managed assets, then run the target CLI's
-update. It reconciles the complete suite, refreshes managed project files and
-removes retired Rules and known obsolete Skills. Optional update --dry-run previews
-without writes. No separate adoption, deletion, force or Skill installation steps
-are required. Keep ongoing customizations in project-owned instructions or separately
-named Skills; unknown names, configuration values and project knowledge remain intact.
+`update`. Preview with `update --dry-run`. Update refreshes managed project files
+and removes retired Rules and known obsolete Skills. Skill ownership determines
+what else changes:
 
-Doctor and skills list are read-only. Doctor reports actual pin/suite drift and
-retired names; only doctor --check-updates queries stable metadata, with a two-second
+- **Core Skills** are installed and updated together by the CLI.
+- **Optional Skills** ship in the package. Projects choose which to copy and when to refresh them.
+- **Project-defined Skills** stay under project control. Use names distinct from core, optional and retired Skills.
+
+`doctor` and `skills list` are read-only. `doctor` reports pin and core Skill drift
+and known retired names. `skills list` also compares optional copies.
+Only `doctor --check-updates` queries stable metadata, with a two-second
 timeout. Notices grant no upgrade authority. Missing required Skills stop dependent
 work without fallback reading or implicit installation.
+
+## Optional interface design
+
+`DESIGN.md` carries approved design decisions across pages and sessions. `rsp-design` provides methods to establish, apply and review those decisions. It works without the core suite or an existing baseline and includes an offline reference for Google's format.
+
+Normally, place `DESIGN.md` at the product root beside the applicable `AGENTS.md`. Keep behavior in Specs and reusable implementation in themes and components.
+
+| Task | How to handle the baseline |
+|---|---|
+| Start from mixed sources | Extract common decisions from mockups and existing interfaces. Confirm conflicts with the owner. Create `DESIGN.md` only on explicit request. |
+| Build a page | Follow the applicable baseline and reuse semantic roles from the active theme. No explicit Skill call or baseline edit is needed. Without a baseline, follow established patterns. |
+| Audit drift | Compare consumers and exceptions against the baseline. Report evidence and recommendations without editing files. |
+| Evolve the design | Permission to change the theme does not authorize a baseline change. Revise, move or retire the document only on explicit request. |
+| Explain an exception | Document the confirmed departure next to the affected implementation, not in a page inventory in `DESIGN.md`. |
+
+Use `@design-exception <aspect>: <reason>` immediately before the affected code. Reserve `@design-exception-file <aspect>: <reason>` in the header for file-wide constraints. For example, `@design-exception color: The print proof must reproduce the vendor's two inks.` A marker explains one aspect; it grants no approval and suppresses no checks.
+
+To adopt `rsp-design`:
+
+1. In an RSP project, first confirm `rsp skills list --json` reports `rsp-design` with `kind: optional`. Older CLIs can **delete that directory** on `init` or `update`. Do not put a copy there while using such a CLI.
+2. With permission, copy the entire `skills/rsp-design/` directory from the selected package or checkout to an unused `.agents/skills/rsp-design/` in the project. Without RSP, use the host's Skill directory. Inspect existing content first: the old engineering Skill belongs to `rsp-shape` now. Preserve local work; do not merge the two packages.
+3. In an RSP project, `unchanged` means the copy matches. `missing` is normal without opt-in. Inspect `divergent` manually; neither `init` nor `update` manages the copy and `doctor` does not require it.
 
 ## Migrating the earlier Skill names
 
 Known retired identities are removed during update: rsp-address-review,
-rsp-codebase-audit, rsp-structural-audit, rsp-design, rsp-diagnose, rsp-manage,
-rsp-release-docs, rsp-resolve-findings and rsp-tdd. Route design to Shape,
+rsp-codebase-audit, rsp-structural-audit, rsp-diagnose, rsp-manage,
+rsp-release-docs, rsp-resolve-findings and rsp-tdd. Route engineering design to Shape,
 diagnosis/test-first/correction to Implement, coordination to Core, writing to Doc
 and review to Review. These mappings grant no authority over unknown custom Skills.
 
@@ -85,6 +110,7 @@ Installation, runtime role, and invocation are separate:
 | `rsp-commit` | default | local-delivery Discipline | explicitly authorized exact boundary; closure policy never grants Git authority |
 | Conditional coordination in `rsp` | within Core | coordination branch | selected under effective project policy only for an actual obligation |
 | `rsp-doc` | default | writing Discipline | repository-document, Skill or release writing |
+| `rsp-design` | optional, project-managed | product interface design | directly for UI design, themes and audits |
 
 `default` means included in the 4.0 suite; it does not mean automatically invoked. A Skill boundary is not a worker boundary. Core's qualified coordination branch can compose bounded worker lanes, but selection alone does not imply delegation. Install/update the seven core Skills together from one package version. Direct invocation does not require executing Core: when tracked work identities are needed, each consumer reads Core references/work-model.md unless already in its context. Independent workers supply their own context. Missing shared resources indicate an incomplete installation; do not invent definitions.
 

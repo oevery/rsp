@@ -18,19 +18,45 @@ RSP 4.0 定义七项与宿主无关的默认 Skill，整套安装、按需加载
 
 ## 固定版本与 Skills-only 迁移
 
-对于普通消费项目，RSP 4.0 在 .rsp/version 中记录精确 CLI。init 创建项目文件并安装完整套件；普通命令沿用该版本，只有获授权升级才主动选择另一个精确目标。源码身份不能仅凭版本元数据确认，旧 CLI 也不会被补上版本守卫。
+对于普通消费项目，RSP 4.0 在 .rsp/version 中记录精确 CLI。init 创建项目文件并安装七个核心 Skill；普通命令沿用该版本，只有获授权升级才主动选择另一个精确目标。源码身份不能仅凭版本元数据确认，旧 CLI 也不会被补上版本守卫。
 
 从 3.3 升级前，先保存受管资产中的定制内容，将整个旧 manage 映射替换为明确选择的 workflow 策略。先用目标 CLI 的 config --json 验证，再执行 update；update 不转换配置。策略见[配置参考](../reference/configuration.md#workflow-策略)，命令顺序、移除的接口、成功检查和恢复边界见 [4.0 迁移指南](https://github.com/oevery/rsp/blob/v4.0.0/docs/migrations/pinned-skills.md)。
 
 RSP 开发仓库通过内容为 `.` 的 `.rsp/source` 显式选择自身源码，不使用版本 pin。先运行 `mise exec -- pnpm run build`，再从该 checkout 根目录运行 `mise exec -- node dist/cli.mjs <command>`。即使版本字符串相同，也不能替换为其他 checkout 或注册表 CLI。init/update 保持这一选择，不创建 `.rsp/version`；doctor 报告源码模式。冲突、格式错误或符号链接标记会被拒绝，普通消费项目不会被自动识别为源码模式。候选身份包含 commit、未提交差异和构建输入；源码模式本身不证明构建产物已更新。
 
-先保存受管资产中需要的本地修改，再运行目标 CLI 的 update。它一次更新完整套件和受管项目文件，并清理退役 Rules 与已知旧 Skills。可选 update --dry-run 只读预览；无需独立采用版本、删除、强制或安装步骤。持续定制应放在项目自有说明或单独命名的 Skills 中；未知名称、配置值和项目知识保持不动。
+先保存受管资产中需要的本地修改，再运行目标 CLI 的 `update`。可用 `update --dry-run` 只读预览。更新会刷新受管项目文件，清理退役 Rules 与已知退役 Skill。其他操作取决于 Skill 的归属：
 
-Doctor 与 skills list 均只读。Doctor 报告版本、套件差异和退役名称；仅 doctor --check-updates 联网检查稳定元数据，超时两秒。提示不授予升级权限。缺少必需 Skill 时停止依赖工作，不读取后备协议，也不隐式安装。
+- **核心 Skill** 由 CLI 整套安装、统一更新。
+- **可选 Skill** 随包提供，项目自行决定是否复制、何时更新。
+- **项目自建 Skill** 由项目维护，命名应避开核心、可选和退役 Skill。
+
+`doctor` 与 `skills list` 均只读。`doctor` 报告版本、核心 Skill 差异和已知退役名称。`skills list` 还会比较可选副本。仅 `doctor --check-updates` 联网检查稳定元数据，超时两秒。提示不授予升级权限。缺少必需 Skill 时停止依赖工作，不读取后备协议，也不隐式安装。
+
+## 可选界面设计
+
+`DESIGN.md` 在页面和会话之间传递已确认的设计决策。`rsp-design` 提供建立、应用和审查这些决策的方法。它内置 Google 格式的离线参考，没有核心套件或现成基准也能使用。
+
+通常将 `DESIGN.md` 放在产品根目录，与该范围的 `AGENTS.md` 同级。产品行为写在 Spec，复用实现留在主题和组件中。
+
+| 场景 | 如何处理设计基准 |
+|---|---|
+| 从零建立 | 从多份设计稿和现有界面提炼共性，请负责人确认冲突项。只有明确要求建立基准时才创建 `DESIGN.md`。 |
+| 普通页面开发 | 遵循适用基准，复用当前主题的语义角色。无需显式调用 Skill，不回写基准。没有基准时沿用已有模式。 |
+| 审计设计漂移 | 对照基准检查实际使用处和例外，只报告证据与建议，不改文件。 |
+| 设计演进 | 获准调整主题不等于获准修改基准。只有明确要求时才修订、移动或退役基准。 |
+| 说明例外 | 在相关实现附近说明已确认的差异，不把 `DESIGN.md` 写成页面清单。 |
+
+在相关代码前用 `@design-exception <aspect>: <reason>` 说明局部例外。仅当约束覆盖整个文件时，才在文件头使用 `@design-exception-file <aspect>: <reason>`。例如 `@design-exception color: 印刷预览必须保留供应商指定的油墨颜色。` 标记只解释这一维度，不代表批准或免检。
+
+接入 `rsp-design`：
+
+1. 使用 RSP 的项目先确认 `rsp skills list --json` 将 `rsp-design` 列为 `kind: optional`。旧 CLI 执行 `init` 或 `update` 时可能**删除同名目录**，仍使用这类 CLI 时不要把新 Skill 放到该位置。
+2. 经授权后，将所选包或源码中的整个 `skills/rsp-design/` 复制到项目尚不存在的 `.agents/skills/rsp-design/`。不用 RSP 时可使用宿主的 Skill 目录。已有同名内容时先检查：旧工程设计职责已转入 `rsp-shape`，保留本地工作，不要混装两代文件。
+3. RSP 项目中，`unchanged` 表示副本一致；未启用时 `missing` 正常；`divergent` 需要自行核对。`init`、`update` 不接管副本，`doctor` 不要求安装。
 
 ## 旧 Skill 名称迁移
 
-update 移除明确识别的退役名称：rsp-address-review、rsp-codebase-audit、rsp-structural-audit、rsp-design、rsp-diagnose、rsp-manage、rsp-release-docs、rsp-resolve-findings 和 rsp-tdd。设计归 Shape，诊断、测试先行和修正归 Implement，协调归 Core，写作归 Doc，审查归 Review。这些映射不授予修改未知自定义 Skills 的权限。
+update 移除明确识别的退役名称：rsp-address-review、rsp-codebase-audit、rsp-structural-audit、rsp-diagnose、rsp-manage、rsp-release-docs、rsp-resolve-findings 和 rsp-tdd。工程设计归 Shape，诊断、测试先行和修正归 Implement，协调归 Core，写作归 Doc，审查归 Review。这些映射不授予修改未知自定义 Skills 的权限。
 
 update 保留退役 Rules 目录及未知内容，空目录不影响诊断。若 Doctor 报告 .rsp/rules/ 中存在不支持的条目，先审阅并迁移其中的说明，再运行 Doctor。仅在目录为空时可用 rmdir .rsp/rules 移除。
 
@@ -48,6 +74,7 @@ update 只替换或删除包自有资产，不改写 config，也不修复用户
 | `rsp-commit` | 默认 | 本地交付 Discipline | 精确边界显式授权；合格协调收尾还须通过自身门禁 |
 | `rsp` 的按需协调 | Core 内部 | 协调分支 | 仅在有效项目策略下存在真实协调义务时选择 |
 | `rsp-doc` | 默认 | 写作 Discipline | 仓库文档、Skill 或发布说明写作 |
+| `rsp-design` | 可选，项目自行管理 | 产品界面设计 | 按需直接用于界面设计、主题适配与审查 |
 
 “默认”表示属于 4.0 套件，不表示自动调用。Skill 边界不等于 worker 边界。Core 通过资格判断后才可按需组合有界 worker；进入协调分支本身不代表委派。核心 Skills 整套安装、按需调用；工作身份定义从 Core 的共享资源读取，缺失时报告安装不完整。
 

@@ -7,9 +7,9 @@
 ```text
 rsp init --agents-mode <mode>   Create project files and the complete core suite
 rsp init --with-project-setup   Also create the project-setup Change
-rsp update [--dry-run]          Update project files, Skills and the pin together
+rsp update [--dry-run]          Update managed files, core Skills and the pin together
 rsp doctor [--check-updates]    Read-only diagnostics; explicit stable metadata check
-rsp skills list [--json]        Inspect suite drift and known retired names
+rsp skills list [--json]        Compare core and optional Skills; list retired names
 ```
 
 Use the selected target's update for an upgrade; ordinary commands keep the exact

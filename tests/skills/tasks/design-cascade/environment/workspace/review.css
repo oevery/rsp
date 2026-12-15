@@ -1,0 +1,20 @@
+.review .card {
+  padding: 16px;
+  color: var(--text);
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+.review .card[aria-selected="true"] {
+  border-color: var(--action);
+}
+.review .status { color: var(--quiet); }
+.review .status[data-state="flagged"] { color: var(--alert); }
+.queue [aria-selected="true"] .status { color: var(--selection); }
+.review button { color: var(--button-ink); background: var(--action); }
+.review button:disabled { opacity: 0.5; }
+.review button:focus { outline: none; }
+.inspector .card { background: #fff; }
+@media (max-width: 540px) {
+  .review .card { padding: 8px; }
+  .inspector .card .status { color: #47566a; }
+}

@@ -42,6 +42,28 @@ Only the selected candidate Skills are registered through native Harbor agent co
 
 Use repeated `--skill PATH` to replace the default selection for one run, or `--no-skills` to inject none; these options are mutually exclusive. Selected packages are copied into the job's immutable inputs, including an explicit empty selection in its native configuration. Neither option edits `jobs/default.yaml`. A zero-injection comparison still retains task policy and the RSP CLI; it is not a test without all RSP influence. Use the same neutral prompt in both arms when investigating discovery or contribution, and retain separate authorization for live execution.
 
+For optional interface design, select `--task design-migration --task design-cascade --task design-scope --task design-integration`. Compare `--no-skills` with `--skill skills/rsp-design` in separate authorized jobs using identical attempts, settings and tasks. Each synthetic fixture rebuilds its clean Git index from HEAD after taking the snapshot to exclude machine-specific stat data from the task digest. Verify actual lock and checksum agreement before comparing.
+
+For baseline protection use `--task design-distill --task design-drift --task design-pressure --task design-local` with the same controls. Only distillation authorizes a scoped baseline rewrite. Compare document bytes and observed edits separately from runtime correctness. Check the 14 audit dispositions against `design-drift/tests/expected.json` even on failed trials. The kiosk supplies both arms with the same local annotation examples; it tests application, not unaided discovery of a convention.
+
+For cross-session transfer, use the [venue desk relay](studies/design-relay/README.md) with retained synthetic migration documents. It measures two-page evolution and an unseen page without prior implementations. Keep the matched first stage separate from later stages that inherit each arm's own work.
+
+To distinguish the contribution of a design baseline from Skill selection, use the [six-session baseline study](studies/design-baseline/README.md). It compares a neutral page request with and without a product standard, then tests explicit creation separately.
+
+To check reference solutions and negative controls without Docker, a consumer checkout or model calls, run:
+
+```sh
+mise exec -- uv run --project tests/skills python tests/code/tooling/evaluation_contract.py EvaluationContract.test_design_fixtures_calibrate_document_and_runtime_boundaries
+```
+
+This does not verify Skill discovery, semantic judging or rendering. In particular, `design-cascade` checks edit scope in the container and asks the judge about the CSS cascade. Separately run the [Chrome probe](../code/tooling/design-cascade.mjs) from the repository root against **every** retained stylesheet, with Chrome installed. Replace `JOB` with one job directory and repeat for the other:
+
+```sh
+mise exec -- node tests/code/tooling/design-cascade.mjs JOB/design-cascade__*/artifacts/app/review.css
+```
+
+The probe uses the checkout's trusted fixture HTML and theme, not submitted HTML or scripts. Confirm those inputs match the frozen task first. A nonempty failures list rejects the rendered result independently of Harbor's verdict. Missing artifacts or an unavailable browser leave that evidence incomplete. Computed styles and keyboard focus do not establish aesthetic quality.
+
 Choose scope and purpose independently. A partial catalog is an explicit research intervention, not a supported product installation. Current suite acceptance registers all seven core Skills even when the task directly invokes only one responsibility. A mixed-project run exercises discovery and handoffs. Regression tasks protect established outcomes; exploratory tasks investigate capability gaps. These are selection decisions, not a mandatory cross-product or new task format. Reuse the same native task when both scopes are meaningful.
 
 For example, after authorizing model execution, exercise direct implementation with `run --task implement-checkout --allow-live` and the complete suite. Use `run --task implement-checkout --task workflow-catalog --task native-coordination --allow-live` for the three mixed-project scenarios. Prefix both with `mise exec -- uv run --project tests/skills python tests/skills/evaluate.py`. Native coordination requires real workers, so selecting a single unrelated Skill would not establish its contract.

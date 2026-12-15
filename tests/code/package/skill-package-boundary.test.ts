@@ -15,14 +15,15 @@ afterEach(() => {
 })
 
 describe('published Skill package boundary', () => {
-  it('discovers the default suite from the production inventory', () => {
+  it('ships interface design separately from the default suite', () => {
     const discovered = readdirSync(join(root, 'skills'), { withFileTypes: true })
       .filter(entry => entry.isDirectory())
       .map(entry => entry.name)
       .sort()
     const expected = ['rsp', 'rsp-shape', 'rsp-implement', 'rsp-verify', 'rsp-review', 'rsp-commit', 'rsp-doc'].sort()
 
-    expect(discovered).toEqual(expected)
+    expect(discovered).toEqual([...expected, 'rsp-design'].sort())
+    expect(checkSkillPackage(join(root, 'skills', 'rsp-design'))).toEqual({ status: 'passed', errors: [] })
     expect([...DEFAULT_PACKAGED_SKILL_NAMES].sort()).toEqual(expected)
   })
 

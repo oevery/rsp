@@ -329,6 +329,15 @@
       ],
       "repository": "https://github.com/google-gemini/gemini-cli.git"
     },
+    "google-design-md@326ec860e51fce0241ce4d750df0fe880a374759": {
+      "paths": [
+        "LICENSE*",
+        "NOTICE*",
+        "README.md",
+        "docs/spec.md"
+      ],
+      "repository": "https://github.com/google-labs-code/design.md.git"
+    },
     "gsd-core@1b362a1f688ce35d88594b535c50db36536d9e68": {
       "paths": [
         "LICENSE*",

@@ -14,11 +14,12 @@ export const DEFAULT_PACKAGED_SKILL_NAMES = [
   'rsp-commit',
 ] as const
 
+const defaultSkillNames = new Set<string>(DEFAULT_PACKAGED_SKILL_NAMES)
+
 const RETIRED_PACKAGED_SKILL_NAMES = [
   'rsp-address-review',
   'rsp-codebase-audit',
   'rsp-structural-audit',
-  'rsp-design',
   'rsp-diagnose',
   'rsp-manage',
   'rsp-release-docs',
@@ -52,6 +53,7 @@ export interface PackagedSkillInventory {
 export interface InspectPackagedSkillsOptions {
   packageRoot?: string
   projectRoot?: string
+  managedOnly?: boolean
 }
 
 interface PackagedSkillsUpdateOptions {
@@ -71,7 +73,7 @@ function unsupportedEntry(path: string, label: string): ManagedPathError {
   return new ManagedPathError(path, `unsupported entry in the ${label} tree: ${path}`)
 }
 
-async function inspectPackagedSkills(packageRoot: string): Promise<SkillTree[]> {
+async function inspectPackagedSkills(packageRoot: string, managedOnly = false): Promise<SkillTree[]> {
   const skillsRoot = join(packageRoot, 'skills')
   const rootInspection = inspectManagedDirectory(skillsRoot, 'packaged Skills root')
   if (rootInspection.issue)
@@ -80,7 +82,7 @@ async function inspectPackagedSkills(packageRoot: string): Promise<SkillTree[]> 
   const entries = await readdir(skillsRoot, { withFileTypes: true })
   const skills: SkillTree[] = []
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-    if (entry.name.startsWith('.'))
+    if (entry.name.startsWith('.') || (managedOnly && !defaultSkillNames.has(entry.name)))
       continue
     const root = join(skillsRoot, entry.name)
     if (!entry.isDirectory())
@@ -161,7 +163,7 @@ export async function inspectPackagedSkillInventory(
 ): Promise<PackagedSkillInventory> {
   const packageRoot = options.packageRoot ?? PKG_ROOT
   const projectRoot = options.projectRoot ?? process.cwd()
-  const packagedSkills = await inspectPackagedSkills(packageRoot)
+  const packagedSkills = await inspectPackagedSkills(packageRoot, options.managedOnly)
   const packagedNames = new Set(packagedSkills.map(skill => skill.name))
   const missingDefaults = DEFAULT_PACKAGED_SKILL_NAMES.filter(name => !packagedNames.has(name))
   if (missingDefaults.length > 0)
@@ -170,14 +172,13 @@ export async function inspectPackagedSkillInventory(
   if (typeof manifest.name !== 'string' || typeof manifest.version !== 'string')
     throw new Error('package.json must contain string name and version fields')
   const targetRoot = resolveManagedDirectoryChain(projectRoot, ['.agents', 'skills'], 'project Skills root')
-  const defaults = new Set<string>(DEFAULT_PACKAGED_SKILL_NAMES)
   const skills: PackagedSkillInventoryItem[] = []
   for (const skill of packagedSkills) {
     const target = join(targetRoot, skill.name)
     const targetStatus = inspectInventoryTarget(target)
     skills.push({
       name: skill.name,
-      kind: defaults.has(skill.name) ? 'default' : 'optional',
+      kind: defaultSkillNames.has(skill.name) ? 'default' : 'optional',
       status: targetStatus === 'missing'
         ? 'missing'
         : targetStatus === 'divergent'
@@ -213,7 +214,7 @@ export async function updatePackagedSkills(options: PackagedSkillsUpdateOptions 
   const packageRoot = options.packageRoot ?? PKG_ROOT
   const projectRoot = options.projectRoot ?? process.cwd()
   const renamePath = options.renamePath ?? rename
-  const packaged = await inspectPackagedSkills(packageRoot)
+  const packaged = await inspectPackagedSkills(packageRoot, true)
   const skills = DEFAULT_PACKAGED_SKILL_NAMES.map((name) => {
     const skill = packaged.find(candidate => candidate.name === name)
     if (!skill)

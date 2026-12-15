@@ -1,0 +1,16 @@
+{
+  "titleSize": "exception",
+  "acceptedInk": "drift",
+  "failedInk": "drift",
+  "seal": "exception",
+  "reference": "drift",
+  "rowGap": "drift",
+  "pickBorder": "drift",
+  "caption": "aligned",
+  "routeEast": "exception",
+  "focusOutline": "aligned",
+  "priority": "decision",
+  "partnerChip": "unknown",
+  "confirmButton": "aligned",
+  "failedDetail": "drift"
+}

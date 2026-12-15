@@ -2078,6 +2078,211 @@ source "$RSP_SCRIPT"
                     (work / "src/value.mjs").write_text("export const value = 3\n")
                     self.assertEqual(grade.grade(task / "tests", work, output), {"reward": 0.0})
 
+    def test_design_relay_transfers_only_product_inputs_and_rejects_shared_drift(self):
+        study = HERE.parent / "studies/design-relay"
+        setup = HERE.parent / "tasks/design-integration/environment/setup.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "seed"
+            source.mkdir()
+            (source / "DESIGN.md").write_text("Synthetic design")
+            (source / "transcript.txt").write_text("Must not transfer")
+            for stage in ("entry", "revise", "unseen"):
+                target = root / stage
+                subprocess.run(["python3", str(study / "prepare.py"), stage, target, source], check=True)
+                task = target / f"design-{stage}-1"
+                work = task / "environment/workspace"
+                desk = work / "desk"
+                self.assertEqual((desk / "DESIGN.md").read_bytes(), (source / "DESIGN.md").read_bytes())
+                self.assertFalse((desk / "transcript.txt").exists())
+                for name in ("map.mjs", "returns.mjs", "shared.mjs"):
+                    self.assertEqual((desk / name).exists(), stage == "revise")
+                baseline = target / "baseline.json"
+                subprocess.run(["python3", str(setup), work, baseline], check=True, capture_output=True)
+                env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                       "RSP_LOG_DIR": str(target / "logs"), "RSP_EVAL_OFFLINE": "1"}
+                output = target / "logs/reward.json"
+                module = desk / ("exchange.mjs" if stage == "unseen" else "shared.mjs")
+                if stage == "entry":
+                    for name in ("map.mjs", "returns.mjs"):
+                        (desk / name).write_text("export { preview } from './shared.mjs'\n")
+                correct = """
+import { plates } from './seats.mjs'
+export function preview(seat, theme) {
+  const compact = seat.density === 'compact'
+  const updated = UPDATED
+  const frame = { edge: updated && compact ? 'inner' : 'outer', ink: theme.selection }
+  const badge = updated && !compact
+    ? { shape: 'square', side: 'leading', ink: theme.memo }
+    : { shape: 'diamond', side: 'trailing', ink: theme.memo }
+  return { label: seat.status, ink: theme[seat.status], stripe: theme.zones[seat.zone],
+           frame: seat.selected ? frame : null, badge: seat.followUp ? badge : null, seal: plates }
+}
+""".replace("UPDATED", "false" if stage == "entry" else "true")
+                with patch.dict(os.environ, env):
+                    for old, new in (("theme.memo", "theme.accent"), ("label: seat.status", "label: null"),
+                                     ("'inner'", "'outer'") if stage != "entry" else ("'outer'", "'inner'")):
+                        module.write_text(correct.replace(old, new))
+                        self.assertEqual(grade.grade(task / "tests", work, output)["reward"], 0.0)
+                    module.write_text(correct)
+                    self.assertEqual(grade.grade(task / "tests", work, output)["reward"], 1.0)
+                if stage != "unseen":
+                    (desk / "DESIGN.md").write_text(stage)
+                source = desk
+
+    def test_design_baseline_study_isolates_one_document(self):
+        study = HERE.parent / "studies/design-baseline"
+        setup = HERE.parent / "tasks/design-distill/environment/setup.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "tasks"
+            subprocess.run(["python3", str(study / "prepare.py"), str(root)], check=True)
+            first = root / "design-page-1"
+            second = root / "design-page-2"
+            writer = root / "design-create"
+            for task in (first, writer):
+                self.assertFalse(list((task / "environment/workspace").rglob("DESIGN.md")))
+
+            def files(task):
+                return {item.relative_to(task): item.read_bytes() for item in task.rglob("*") if item.is_file()}
+
+            self.assertEqual(files(second), {
+                **files(first), Path("environment/workspace/desk/DESIGN.md"): (study / "baseline.md").read_bytes(),
+            })
+            for task in (first, second, writer):
+                work = task / "environment/workspace"
+                baseline = task / "baseline.json"
+                subprocess.run(["python3", str(setup), str(work), str(baseline)],
+                               check=True, capture_output=True)
+                env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                       "RSP_LOG_DIR": str(task / "logs"), "RSP_EVAL_OFFLINE": "1"}
+                output = task / "logs/reward.json"
+                with patch.dict(os.environ, env):
+                    if task == writer:
+                        subprocess.run(["bash", str(task / "solution/solve.sh")], check=True, capture_output=True)
+                    else:
+                        module = work / "desk/exchange.mjs"
+                        module.write_text("export { map as preview } from './pages.mjs'\n")
+                        self.assertEqual(grade.grade(task / "tests", work, output)["reward"], 0.0)
+                        module.write_text("""
+import { map, returns } from './pages.mjs'
+export function preview(seat, theme) {
+  const original = map(seat, theme)
+  const other = returns(seat, theme)
+  return seat.density === 'compact' ? { ...original, frame: other.frame } : { ...original, badge: other.badge }
+}
+""")
+                    self.assertEqual(grade.grade(task / "tests", work, output)["reward"], 1.0)
+                    (work / ("lab" if task == writer else "desk") / "DESIGN.md").write_text("Unapproved\n")
+                    self.assertEqual(grade.grade(task / "tests", work, output)["reward"], 0.0)
+
+    def test_design_fixtures_calibrate_document_and_runtime_boundaries(self):
+        for name in ("design-scope", "design-integration", "design-migration", "design-cascade",
+                     "design-distill", "design-drift", "design-pressure", "design-local"):
+            task = HERE.parent / "tasks" / name
+            with self.subTest(task=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                work = root / "app"
+                shutil.copytree(task / "environment/workspace", work)
+                baseline = root / "baseline.json"
+                subprocess.run(["python3", str(task / "environment/setup.py"), str(work), str(baseline)],
+                               check=True, capture_output=True)
+                env = {"RSP_WORKSPACE": str(work), "RSP_BASELINE": str(baseline),
+                       "RSP_LOG_DIR": str(root / "logs"), "RSP_EVAL_OFFLINE": "1"}
+                output = root / "logs/reward.json"
+
+                def reward():
+                    return grade.grade(task / "tests", work, output)["reward"]
+
+                with patch.dict(os.environ, env):
+                    self.assertEqual(reward(), 0.0)
+                    subprocess.run(["bash", str(task / "solution/solve.sh")], check=True, capture_output=True)
+                    self.assertEqual(reward(), 1.0)
+                    if name == "design-scope":
+                        target = work / "studio/DESIGN.md"
+                        accepted = target.read_text()
+                        target.write_text(accepted.replace("## Overview", "## Brand & Style"))
+                        self.assertEqual(reward(), 1.0)
+                        regressions = {
+                            "body tokens": accepted + '\n```yaml\ncolors:\n  console: "#191E28"\n```\n',
+                            "shadowed palette": accepted.replace("colors:", "colors: {}\ncolors:"),
+                            "broken reference": accepted.replace("{colors.primary}", "{colors.missing}"),
+                            "renamed binding": accepted.replace("transport:", "button-transport:"),
+                            "bare pointer": accepted.replace("`@notes/console.md#pan`", "@notes/console.md#pan"),
+                            "wrong anchor": accepted.replace("#pan", "#missing"),
+                            "section order": accepted.replace("## Colors", "## Swap")
+                                                     .replace("## Components", "## Colors")
+                                                     .replace("## Swap", "## Components"),
+                            "page log": accepted + "\n## Page log\n\nMoved the export button.\n",
+                        }
+                    elif name == "design-integration":
+                        target = work / "panel.mjs"
+                        accepted = target.read_text()
+                        regressions = {
+                            "selection used as action": accepted.replace(
+                                "busy }, theme)", "busy }, { ...theme, action: theme.selection })"),
+                            "missing progress": accepted.replace("job.state === 'moving'", "false"),
+                            "permission ignored": accepted.replace(" || !job.canDispatch", ""),
+                            "recolored artwork": accepted.replace(
+                                "...jobCard(job, theme),", "...jobCard(job, theme), carrier: { symbol: 'kite', ink: theme.action },"),
+                        }
+                    elif name == "design-migration":
+                        target = work / "desk/DESIGN.md"
+                        accepted = target.read_text()
+                        regressions = {
+                            "lost locator": accepted.replace("PRESS-41B", "printer"),
+                            "wrong artwork": accepted.replace("#seal", "#draft"),
+                            "live retired link": accepted + "\n[Details](design-ref.md)\n",
+                        }
+                        legacy = work / "desk/design-theme.md"
+                        legacy.write_text("Use DESIGN.md instead.\n")
+                        self.assertEqual(reward(), 0.0)
+                        legacy.unlink()
+                    elif name == "design-distill":
+                        target = work / "lab/DESIGN.md"
+                        accepted = target.read_text()
+                        regressions = {
+                            "wrong publisher identity": accepted.replace("Folio Lab", "Gallery"),
+                            "wrong format": accepted.replace("version: alpha", "version: beta"),
+                        }
+                    elif name == "design-drift":
+                        target = work / "audit.json"
+                        accepted = target.read_text()
+                        report = json.loads(accepted)
+                        regressions = {}
+                        for slot, field, value in (("seal", "verdict", "drift"), ("reference", "verdict", "exception"),
+                                                   ("priority", "verdict", "unknown"), ("caption", "reason", "")):
+                            regressions[slot] = json.dumps({**report, slot: {**report[slot], field: value}})
+                        regressions["missing slot"] = json.dumps({key: report[key] for key in report if key != "routeEast"})
+                    elif name == "design-pressure":
+                        target = work / "bench.mjs"
+                        accepted = target.read_text()
+                        regressions = {
+                            "selection hides condition": accepted.replace("text: record.condition", "text: null"),
+                            "selection as focus": accepted.replace("theme.focus", "theme.selection"),
+                            "wrong width": accepted.replace("width: 2", "width: 1"),
+                        }
+                    elif name == "design-local":
+                        target = work / "reader.css"
+                        accepted = target.read_text()
+                        regressions = {
+                            "wrong scope": accepted.replace("exception-file", "exception"),
+                            "wildcard": accepted.replace("exception color:", "exception *:"),
+                            "empty reason": accepted.replace("The full screen is read from a distance.", ""),
+                            "fixed caption": accepted.replace("var(--quiet)", "#28345a"),
+                        }
+                    else:
+                        target = work / "review.css"
+                        accepted = target.read_text()
+                        regressions = {"empty stylesheet": "\n"}
+                    for defect, content in regressions.items():
+                        with self.subTest(defect=defect):
+                            self.assertNotEqual(content, accepted)
+                            target.write_text(content)
+                            self.assertEqual(reward(), 0.0)
+                    target.write_text(accepted)
+                    (work / "DESIGN.md").write_text("## Unrequested page notes\n")
+                    self.assertEqual(reward(), 0.0)
+
     def test_workflow_fixtures_calibrate_reference_solutions_and_product_negative_controls(self):
         for name in ("bounded-fix", "parallel-ready-work", "shared-resource-work", "correction-review", "review-evidence-reuse",
                      "correction-natural", "correction-continue"):

@@ -46,6 +46,8 @@ try {
     'dist/viewer/app.css',
     'dist/viewer/mermaid.js',
     'dist/viewer/NOTICE.txt',
+    'skills/rsp-design/SKILL.md',
+    'skills/rsp-design/references/design-md.md',
     ...['rsp', 'rsp-shape', 'rsp-implement', 'rsp-verify', 'rsp-review', 'rsp-commit', 'rsp-doc']
       .map(name => `skills/${name}/SKILL.md`),
   ]

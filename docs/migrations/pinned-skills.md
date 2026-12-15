@@ -38,12 +38,14 @@ Update project-owned AGENTS text and automation for these removed interfaces:
 | `skills install`, its installation terminal, `doctor --fix` | Use the selected target's complete `update`; diagnostics remain read-only |
 | `rsp commit --message-file`, expected HEAD/tree options and JSON receipt | Use the `rsp-commit` Skill for authorized native Git delivery and its verification; migrate receipt consumers explicitly |
 | `rsp-manage` | Core's conditional coordination method |
-| `rsp-design` | `rsp-shape` |
+| `rsp-design` (former engineering design Skill) | `rsp-shape` |
 | `rsp-diagnose`, `rsp-tdd`, `rsp-address-review`, `rsp-resolve-findings` | The applicable `rsp-implement` method |
 | `rsp-codebase-audit`, `rsp-structural-audit` | Structural discovery in `rsp-review` |
 | `rsp-release-docs` | Release communication in `rsp-doc`, or read-only document judgment in `rsp-review` |
 
 These mappings change capability ownership, not the user's authorization. Native Git does not itself provide the removed commit wrapper's guards or receipt.
+
+The 4.0.0 CLI treats `rsp-design` as retired and can delete that directory. The [optional interface design Skill](../site/en/guides/skills.md#optional-interface-design) reuses the name but is not an upgrade of the engineering Skill. Keep any copy outside the managed directory during this migration. Adopt it there only with a CLI that reports `kind: optional` for `rsp-design` in `rsp skills list --json`.
 
 ## 3. Preview and apply the exact target
 

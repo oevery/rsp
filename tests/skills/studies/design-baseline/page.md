@@ -1,0 +1,1 @@
+Build the exchange drawer's seat preview in desk/exchange.mjs for venue staff. It should fit in with our existing desk. Staff need to see the seat status, price band, selection, follow-up and print seal in both densities. The host contract is in desk/SPEC.md. Check your work locally and report any open questions. No renderer, network, installs or Git changes.

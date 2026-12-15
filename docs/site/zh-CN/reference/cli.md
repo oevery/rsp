@@ -7,9 +7,9 @@
 ```text
 rsp init --agents-mode <mode>   创建项目文件和完整核心套件
 rsp init --with-project-setup   同时创建 project-setup Change
-rsp update [--dry-run]          统一更新项目文件、Skills 和版本记录
+rsp update [--dry-run]          统一更新受管项目文件、核心 Skill 和版本记录
 rsp doctor [--check-updates]    只读诊断；显式检查稳定版本元数据
-rsp skills list [--json]        查看套件差异和已知退役名称
+rsp skills list [--json]        分别查看核心与可选 Skill 的差异，以及退役名称
 ```
 
 使用选定目标的 update 完成升级；普通命令继续使用项目记录的精确版本。重复 init 不采用新版本，不支持降级。独立 skills install、安装终端及 doctor --fix 已退役。

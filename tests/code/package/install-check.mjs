@@ -32,6 +32,8 @@ export function checkInstalledPackage(root, tarball, temporaryRoot) {
     return result.stdout
   }
   run(['init'])
+  if (existsSync(join(project, '.agents/skills/rsp-design')) || checkSkillPackage(join(packageRoot, 'skills/rsp-design')).status !== 'passed')
+    throw new Error('Design must ship with standalone resources outside the default installation')
   const status = JSON.parse(run(['status', '--json']))
   if (status.command !== 'status' || status.ok !== true)
     throw new Error('Installed package cannot report initialized project state')

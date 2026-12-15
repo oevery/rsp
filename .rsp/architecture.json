@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "nodes": [
     { "id": "rsp", "title": "RSP", "description": "Repository-native engineering practice. This curated navigation model follows the Architecture Spec; relations describe responsibilities and dependencies, not execution order." },
-    { "id": "skills", "parent": "rsp", "title": "Workflow Skills", "description": "Seven distributed capabilities in skills/. A clear bounded request can invoke a capability directly. Core coordinates only when needed; relations are conditional responsibilities, not a mandatory stage sequence or agent topology." },
+    { "id": "skills", "parent": "rsp", "title": "Workflow Skills", "description": "Seven managed capabilities in skills/. A clear bounded request can invoke a capability directly. Core coordinates only when needed; relations are conditional responsibilities, not a mandatory stage sequence or agent topology." },
+    { "id": "skill-design", "parent": "rsp", "title": "rsp-design · Product interfaces", "description": "Optional standalone design language, theme integration and audit methods. Project-managed, outside the workflow suite." },
     { "id": "skill-core", "parent": "skills", "title": "rsp · Coordinate", "description": "Owns goal, scope, WorkOwner, capability selection and result acceptance when coordination or lifecycle work is needed. Direct capability calls need no Core preflight." },
     { "id": "skill-shape", "parent": "skills", "title": "rsp-shape · Design", "description": "Provides read-only design advice or authorized executable Change/Group plans. Clarifies choices; the DecisionOwner retains approval." },
     { "id": "skill-implement", "parent": "skills", "title": "rsp-implement · Build", "description": "Diagnoses symptoms read-only or implements authorized work and fixed-finding corrections, with ordinary self-checks. Those checks do not establish independent review." },
@@ -52,7 +53,7 @@
     { "id": "web-service", "source": "viewer-web", "target": "viewer-service", "type": "reads", "description": "The browser reads authorized workspace models and full documents from the local service." }
   ],
   "views": [
-    { "id": "practice", "title": "Workflow and authority", "node": "rsp", "include": ["skills", "artifacts", "host", "git"] },
+    { "id": "practice", "title": "Workflow and authority", "node": "rsp", "include": ["skills", "skill-design", "artifacts", "host", "git"] },
     { "id": "skill-collaboration", "title": "Core Skill responsibilities", "node": "skills", "include": ["skill-core", "skill-shape", "skill-implement", "skill-doc", "skill-verify", "skill-review", "skill-commit"] },
     { "id": "skill-quality", "title": "Implementation, evidence and judgment", "node": "skills", "include": ["skill-implement", "skill-doc", "skill-verify", "skill-review"] },
     { "id": "maintainer-work", "title": "Maintaining RSP itself", "node": "maintainer-skills", "include": ["skill-distill", "skill-author", "skill-release"] },
@@ -71,6 +72,8 @@
     { "node": "skill-verify", "file": "skills/rsp-verify/SKILL.md" },
     { "node": "skill-review", "file": "skills/rsp-review/SKILL.md" },
     { "node": "skill-commit", "file": "skills/rsp-commit/SKILL.md" },
+    { "node": "skill-design", "file": "skills/rsp-design/SKILL.md" },
+    { "node": "skill-design", "file": ".rsp/specs/distribution.md", "headings": ["Optional interface design"] },
     { "node": "maintainer-skills", "file": "CONTEXT.md" },
     { "node": "skill-author", "file": ".agents/skills/author-rsp-skills/SKILL.md" },
     { "node": "skill-distill", "file": ".agents/skills/distill-upstream/SKILL.md" },

@@ -36,7 +36,7 @@ describe('package-owned Skills', () => {
     context.installed('rsp')
     writeFileSync(join(context.targetRoot, 'rsp/.old'), 'obsolete')
     context.installed('custom', 'user content')
-    const retired = ['rsp-address-review', 'rsp-codebase-audit', 'rsp-structural-audit', 'rsp-design', 'rsp-diagnose', 'rsp-manage', 'rsp-release-docs', 'rsp-resolve-findings', 'rsp-tdd']
+    const retired = ['rsp-address-review', 'rsp-codebase-audit', 'rsp-structural-audit', 'rsp-diagnose', 'rsp-manage', 'rsp-release-docs', 'rsp-resolve-findings', 'rsp-tdd']
     for (const name of retired) context.installed(name)
     expect((await updatePackagedSkills({ ...context, dryRun: true })).removed.sort()).toEqual(retired.sort())
     expect(readFileSync(join(context.targetRoot, 'rsp/SKILL.md'), 'utf8')).toBe('old')

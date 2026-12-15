@@ -87,6 +87,8 @@ The site is only a presentation layer over the Markdown in this repository. It a
 
 RSP is a tool-agnostic file convention and works with any assistant or editor that can read project files. Humans start here; agents follow the nearest `AGENTS.md`, load the required project Core through host Skill discovery or `.agents/skills/rsp/SKILL.md`. Missing required Skills stop dependent work; there is no Rules fallback. Root `skills/` contains authored sources in the RSP repository, not the consumer installation entry.
 
-RSP 4.0 uses `init` for a complete setup and the selected target CLI's `update` for the complete environment. It pins exact versions and retires Rules and separate Skill installation; existing projects must follow the [4.0 migration guide](docs/migrations/pinned-skills.md). The seven core Skills remain independently invocable; see [Skill ownership](docs/site/en/guides/skills.md).
+RSP 4.0 pins the CLI version and retires Rules and the standalone Skill installer. `init` installs the seven core Skills together; the selected target CLI's `update` refreshes them and the managed project files. Each core Skill can be invoked independently. See [Skill ownership](docs/site/en/guides/skills.md) and follow the [4.0 migration guide](docs/migrations/pinned-skills.md) for existing projects.
+
+The package includes [optional interface design](docs/site/en/guides/skills.md#optional-interface-design). Projects manage optional copies and their own Skills. Check the selected CLI before copying `rsp-design`: older versions can remove that directory.
 
 RSP is licensed under the [MIT License](./LICENSE).

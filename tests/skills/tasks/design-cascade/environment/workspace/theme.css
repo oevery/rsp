@@ -1,0 +1,28 @@
+:root {
+  --paper: #fff;
+  --text: #1e2230;
+  --line: #bdc3cb;
+  --selection: #184c98;
+  --alert: #af203b;
+  --quiet: #47566a;
+  --action: #184c98;
+  --muted: #526376;
+  --button-ink: #fff;
+  --focus: #184c98;
+}
+[data-mode="night"] {
+  --paper: #141920;
+  --text: #f4f7fc;
+  --line: #737b87;
+  --selection: #a2beff;
+  --alert: #ff99ac;
+  --quiet: #c5d4ef;
+  --action: #a2beff;
+  --muted: #98a3b2;
+  --button-ink: #0e1320;
+  --focus: #ebc838;
+}
+body { font: 16px system-ui; }
+.card { color: #303030; background: #f2eadf; border: 1px solid #927b61; padding: 10px; }
+.swatch { display: inline-block; background: #184c98; width: 20px; height: 20px; }
+button { color: #333; background: #fafafa; border: none; padding: 6px; }

@@ -87,6 +87,8 @@ pnpm docs:build
 
 RSP 是与工具无关的文件约定，适用于任何能读取项目文件的助手或编辑器。人类从这里开始；AI 智能体遵循最近的 `AGENTS.md`，通过宿主 Skill discovery 或 `.agents/skills/rsp/SKILL.md` 加载必需的项目 Core。缺少必需 Skill 时停止依赖工作，不再使用 Rules 后备协议。根目录 `skills/` 是 RSP 仓库中的分发源码，不是消费者的安装入口。
 
-RSP 4.0 用 `init` 完成接入，用选定目标 CLI 的 `update` 一次更新完整环境；固定精确版本，退役 Rules 与独立 Skill 安装流程。已有项目须先阅读 [4.0 迁移指南](docs/migrations/pinned-skills.md)。七个核心 Skills 仍可独立调用，职责见 [Skills 指南](docs/site/zh-CN/guides/skills.md)。
+RSP 4.0 固定 CLI 的精确版本，退役 Rules 与独立 Skill 安装命令。`init` 一次安装七个核心 Skill，选定目标 CLI 的 `update` 统一更新它们和受管项目文件。各核心 Skill 可独立调用，职责见 [Skills 指南](docs/site/zh-CN/guides/skills.md)。已有项目须遵循 [4.0 迁移指南](docs/migrations/pinned-skills.md)。
+
+[可选界面设计](docs/site/zh-CN/guides/skills.md#可选界面设计)随包提供。可选副本和自建 Skill 均由项目自行维护。复制 `rsp-design` 前先核对所选 CLI，旧版本可能删除同名目录。
 
 RSP 使用 [MIT 许可证](./LICENSE)。

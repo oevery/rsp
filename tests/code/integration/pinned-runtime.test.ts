@@ -54,6 +54,29 @@ function sourceProject() {
   }
 }
 
+describe('optional product design', () => {
+  it('lists but never manages or requires the reused rsp-design name', () => {
+    const path = project()
+    const target = join(path, '.agents/skills/rsp-design')
+    const inventory = () => JSON.parse(run(path, 'skills', 'list', '--json').stdout)
+    expect(existsSync(target)).toBe(false)
+    expect(inventory().skills).toContainEqual({ name: 'rsp-design', kind: 'optional', status: 'missing' })
+    mkdirSync(target)
+    write(path, '.agents/skills/rsp-design/SKILL.md', 'Earlier domain-model Skill or local customization')
+    const preview = run(path, 'update', '--dry-run')
+    expect(preview.status).toBe(0)
+    expect(preview.stdout).not.toContain('rsp-design')
+    expect(run(path, 'update').status).toBe(0)
+    expect(read(path, '.agents/skills/rsp-design/SKILL.md')).toBe('Earlier domain-model Skill or local customization')
+    expect(inventory().skills).toContainEqual({ name: 'rsp-design', kind: 'optional', status: 'divergent' })
+    expect(inventory().retired).not.toContain('rsp-design')
+    expect(JSON.parse(run(path, 'doctor', '--json').stdout).ok).toBe(true)
+    cpSync(join(root, 'skills/rsp-design'), target, { recursive: true })
+    expect(run(path, 'init').status).toBe(0)
+    expect(inventory().skills).toContainEqual({ name: 'rsp-design', kind: 'optional', status: 'unchanged' })
+  })
+})
+
 describe('explicit source runtime', () => {
   it('keeps source selection and canonical Skills across init, update and version changes', () => {
     const source = sourceProject()

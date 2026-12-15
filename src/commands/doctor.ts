@@ -161,7 +161,7 @@ async function reportProjectRuntime(checks: DoctorCheck[]): Promise<boolean> {
     checks.push({ status: 'issue', code: 'project_cli_version', label: 'project CLI runtime', message: toErrorMessage(error) })
   }
   try {
-    const inventory = await inspectPackagedSkillInventory()
+    const inventory = await inspectPackagedSkillInventory({ managedOnly: true })
     const drift = [
       ...inventory.skills.filter(skill => skill.status !== 'unchanged').map(skill => `${skill.name}: ${skill.status}`),
       ...inventory.retired.map(name => `${name}: retired`),

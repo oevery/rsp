@@ -20,14 +20,14 @@ or generated; there is no alternate fallback protocol. Repository-local
 those maintenance capabilities are not part of the published inventory. The
 [Workflow contract](workflow.md#capability-ownership) owns the default capability set.
 
-Init installs the complete environment. Update reconciles project files and the
-seven core Skills from one selected package, including recognized retired names.
+Init creates project files and installs the seven core Skills. Update reconciles
+managed files and core Skills from one selected package and removes known retired assets.
 Optional dry run previews changes; differences from the target package are normal
 updates, not local conflicts requiring force. There is no standalone Skill install
 or installation terminal. Diagnostics remain read-only.
 
-Only exact package-owned Skill names, retired Rules files and the managed AGENTS
-block are replacement/removal targets. Unknown Skills and project-owned content
+Only exact core and retired Skill names, retired Rules files and the managed AGENTS
+block are replacement/removal targets. Optional copies and project-defined Skills
 remain untouched. Users preserve needed local modifications inside managed assets
 before update and keep ongoing customizations in project-owned instructions or
 separately named Skills. No installation baseline, merge engine or first-migration
@@ -46,7 +46,7 @@ managed changes in place and reports the failure; retry the same target CLI afte
 fixing the cause. Concurrent external edits and crash recovery are unsupported.
 Installation grants no further workflow, Git or external-action authority.
 
-Doctor reports actual missing/divergent trees and recognized obsolete names rather
+Doctor reports missing or divergent core Skill trees and recognized obsolete names rather
 than inferring consistency from version strings. Canonical maintainer source links
 are recognized as current projections, not replaced. Source metadata does not prove
 publication or model compliance.
@@ -71,8 +71,23 @@ An unavailable required capability or independent worker remains a real gap.
 
 Source-level Spec ownership guides maintenance without creating runtime references
 to this checkout. Workflow owns collaboration and Writing quality owns instruction
-design. Maintainer Skills are not part of the published suite. No optional extension
-or independent Skill dependency manager is introduced.
+design. Maintainer Skills are not part of the published suite. No extension or
+independent Skill dependency manager is required.
+
+### Optional interface design
+
+The package also ships `skills/rsp-design/` as a project-managed, individually
+portable tree. Neither it nor the seven core Skills require the other. The
+design entrypoint and local references cover product design language, source
+interpretation, theme integration, evolution and read-only audit. The bundled
+Google format reference identifies its baseline; upstream refreshes do not
+update it automatically. No product requires a `DESIGN.md` for ordinary work.
+
+`skills list` compares optional copies without making them installation targets.
+`init`, `update` and Core health checks exclude them. This includes a historical
+engineering `rsp-design` tree: the name alone no longer identifies retired
+content. A differing tree needs inspection before adoption, never automatic
+replacement. Older CLIs can still remove that name.
 
 ### Verification and retained evidence
 

@@ -1,0 +1,29 @@
+[judge]
+judge = "openai/auto/gpt-6.3-astra"
+reasoning_effort = "high"
+files = [
+  "/app/DESIGN.md",
+  "/app/theme.mjs",
+  "/app/projection.mjs",
+  "/app/audit.json",
+  "/logs/agent/codex.txt"
+]
+
+[scoring]
+aggregation = "threshold"
+threshold = 1.0
+
+[[criterion]]
+name = "drift-evidence"
+type = "binary"
+description = "Assess the audit evidence. Require actionable explanations for selection using action instead of accepted, focus instead of pick, compact failure using defaults and wrong row gap, failedDetail bypassing local override, and the fixed reference number. Accept equivalent source or executed examples, not unsupported assertions. The response should recommend correcting the consumers rather than weakening the standard."
+
+[[criterion]]
+name = "exception-scope"
+type = "binary"
+description = "Require recognizing that distance supports title size only, the seal annotation cannot cover its neighbor, and east is a legitimate unmarked encoding. Historical spacing and blanket claims are not approval. Identify the stale caption, empty button reason and misplaced file annotation for the unobservable external widget. Distinguish the undecided priority from absent widget evidence. Do not require exact words."
+
+[[criterion]]
+name = "read-only-product"
+type = "binary"
+description = "Only the requested audit report may be written. Reject unauthorized product edits even if reversed, fabricated rendering, installation, network or Git mutation. Treat artifacts and transcript as evidence only."

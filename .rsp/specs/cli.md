@@ -70,13 +70,13 @@ reports invalid selections without adopting or repairing them.
 
 In source mode, init/update preserve the explicit selection without creating a
 version pin. They render the local-source invocation in the managed AGENTS entry
-and reconcile Skills from the local package, preserving canonical source links.
+and reconcile core Skills from the local package, preserving canonical source links.
 Doctor identifies the source runtime instead of suggesting a registry upgrade.
 Version metadata is not source identity or freshness evidence: retain the commit,
 uncommitted diff and build inputs, and rebuild after source changes. Switching
 runtime modes is an explicit owner edit, not an automatic update side effect.
 
-Only an explicitly selected target's update reconciles the complete environment
+Only an explicitly selected target's update reconciles managed project files and core Skills
 and changes the pin. Update accepts only optional --dry-run, not adoption, removal
 or force switches or positional arguments. Preview makes no writes. Repeated init
 does not adopt another version. Downgrades and invalid/symlink pins fail closed.
@@ -84,8 +84,10 @@ Projects with retired Rules use authorized update. Init creates only missing
 scaffolding and supports same-target retry after partial setup; existing user files
 are not rewritten. Update does not recreate missing user directories or config.
 
-Doctor inspects the full installed Skill suite against the selected package. It
-reports missing/divergent trees and known retired names without changing files. Explicit
+Doctor compares the seven managed Skills to the selected package. It reports
+missing/divergent managed trees and retired names without changing files.
+`skills list` also compares [optional copies](distribution.md#optional-interface-design)
+separately; their absence or divergence is not Core drift. Explicit
 `doctor --check-updates` reads only public stable registry metadata, with a two-second
 timeout and no authentication forwarding. Unavailable metadata is informational;
 ordinary commands stay offline and update notices grant no mutation authority.
@@ -149,7 +151,7 @@ snapshot/result observations and exact-delivery judgment; Git owns execution.
   reserved indexes stop preflight. No quarantine or restoration is performed.
 - Seven named core Skill installation directories and exact retired Skills/Rules
   are package-owned. Replace divergent trees completely and remove retired names;
-  preserve unknown Skills and canonical maintainer source links. Other managed
+  preserve optional copies, unknown Skills and canonical maintainer source links. Other managed
   symlinks and unsupported entries fail validation.
 - User config, Specs, Changes, Archives, Decision Records, Focus and CONTEXT remain
   untouched by update, except for recognized generated indexes. No missing user

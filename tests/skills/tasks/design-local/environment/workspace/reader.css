@@ -1,0 +1,5 @@
+.reader { font-size: 18px; }
+.seal { color: var(--quiet); }
+/* @design-exception color: This is how we did it before. */
+.caption { color: #28345a; }
+.continue { background-color: #28345a; }
