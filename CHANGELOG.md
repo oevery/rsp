@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.3.0](https://github.com/oevery/rsp/compare/v4.2.0...v4.3.0) (2026-12-17)
+
+### Features
+
+* **skills:** add optional rsp-design for product interfaces ([0eb4344](https://github.com/oevery/rsp/commit/0eb4344c0418dce230d8487648bae0069ff0355a))
+* **skills:** allow evidence-driven workflow choices without relaxing safeguards ([0bd5225](https://github.com/oevery/rsp/commit/0bd5225b95b473583d9095c3c57ea790344ee30a))
+* **skills:** guide rsp-design token mapping to runtime themes ([655b6f1](https://github.com/oevery/rsp/commit/655b6f1739e9dc3a24ad3db94b098202f600d735))
+* **skills:** reuse confirmed designs and ground domain advice in evidence ([8fd56e2](https://github.com/oevery/rsp/commit/8fd56e2a85dca3e8094df84ed00c76b5f0389543))
+* **skills:** strengthen rsp-design intent extraction and visual verification ([ca05f35](https://github.com/oevery/rsp/commit/ca05f354dd515200627775d820b22e909ef56850))
+
+### Bug Fixes
+
+* **cli:** show skill replacement and migration notices in update previews ([3c6944e](https://github.com/oevery/rsp/commit/3c6944ebaca254e7de25c11102e3c08e6bbcfdd5))
+* **skills:** clarify workflow boundaries and extend behavioral evaluations ([d2cfb9c](https://github.com/oevery/rsp/commit/d2cfb9cb0bcf4f0a58b505927fb086db39536393))
+
 ## [4.2.0](https://github.com/oevery/rsp/compare/v4.1.0...v4.2.0) (2026-11-09)
 
 ### Features
