@@ -47,7 +47,7 @@ Git delivery, publication, deployment, approval and out-of-scope deletion requir
 
 Inspect existing owners and callers. Prefer, in order, no addition when the outcome is already met, repository reuse, platform or standard-library facilities, existing dependencies, then the smallest complete implementation. Keep rules with their invariants; do not force unrelated responsibilities through flags or speculative interfaces.
 
-Hide internal representation and coordination behind the necessary caller contract, including ordering and failures. Judge decomposition by what callers and maintainers must understand, not file size or layer count.
+Hide internal state, ordering and failure coordination behind the caller contract. When related fixes accumulate, trace the main flow and retries before adding another flag. Prefer one correction where the shared rule belongs if it covers all affected paths within scope. Judge the split by what callers and maintainers must understand.
 
 Add defensive logic or a new boundary only for an explicit requirement or an evidenced producer, production consumer, trust/lifecycle transition and material consequence. Typed same-process values and imagined or test-only consumers do not establish that need. Backups, snapshots and digests likewise need a real recovery or independent identity/integrity consumer; do not create them as routine preflight. Preserve required recovery safeguards and independently trusted integrity checks.
 

@@ -112,8 +112,9 @@ Then check the final document and knowledge owners, complete any required Review
 and obtain current readiness before authorized archive. These are dependency
 constraints, not persisted stages or mandatory separate tool calls.
 
-No useful knowledge delta requires no writeback; a stale authoritative contract
-still requires correction. Whole-Change convergence retains the delivered delta,
+Apply the [knowledge boundaries](#boundaries) before writeback. Correct stale
+authoritative contracts even when the implementation change is small.
+Whole-Change convergence retains the delivered delta,
 useful outcome comparisons and actual knowledge-update references, with Verify
 subject to its admission rule above. It removes superseded plans, duplicate current
 Specs, operation permissions, session chronology and response-only handoff blocks.
@@ -134,6 +135,12 @@ Any separately authorized Git delivery retains its own boundary.
 
 ## Boundaries
 
+Before choosing a home for new project knowledge, ask what a future reader
+would lose without it. Retain what guides a decision or action, protects a
+guarantee or avoids costly rediscovery. A change confined to replaceable
+internals can finish with no knowledge update. Required work records and
+evidence follow their own retention rules.
+
 | Artifact | Owner of information |
 | --- | --- |
 | Specs | Current capabilities, collaboration contracts and necessary constraints |
@@ -144,9 +151,11 @@ Any separately authorized Git delivery retains its own boundary.
 | Focus Capsule | Replaceable ongoing-work and recovery snapshot |
 | Archives and reports | Historical outcome snapshots and detailed evidence |
 
-README supplies introduction and usage. Placement follows meaning, not file shape;
-short summaries and normative design references may link owners without duplicating
-full definitions. The [Decision Record ownership decision](decisions/decision-record-ownership.md)
+README supplies introduction and usage. Placement follows meaning. Keep exact
+details consumers depend on, such as a public default or an approved design
+token. Use short summaries or links for navigation, including normative design
+references. Leave incidental detail with its source.
+The [Decision Record ownership decision](decisions/decision-record-ownership.md)
 explains the separate rationale path.
 
 Relevant legacy context remains usable until an authorized migration preserves

@@ -60,7 +60,9 @@ Preserve the information below without mandatory headings or one line per field.
 - Coverage: each perspective's checked content, material omissions and unverified scope, including non-actionable gaps; distinguish reused evidence from new observations.
 - Verdict: `blocked | findings | clean`; give the next action only when an issue, blocker or requested follow-up remains. Do not repeat the findings or evidence.
 
-Use `clean` only for established applicable judgments without actionable issues. Use `skipped` for inapplicable perspectives when required. Missing evidence alone limits coverage; missing required scope, authority or decisive evidence makes the affected judgment `blocked`, not clean. Preserve supported findings elsewhere. Report defects, explicit-requirement violations or evidenced simplifications, never mere taste, speculation or line counts. A simplification need not be a wrong-result bug.
+Use `clean` only for established applicable judgments without actionable issues. Use `skipped` for inapplicable perspectives when required. Missing evidence limits coverage. Missing required scope, authority or decisive evidence makes the affected judgment `blocked`. Preserve supported findings elsewhere.
+
+Report defects, explicit violations or evidenced simplifications. Check product intent before calling a restriction a defect. Separate optional improvements from findings. Judge edge cases by reachability and impact, not frequency alone.
 
 Order findings by severity and path: P0 critical security/data/breakage risk; P1 normal-path contract failure; P2 meaningful edge/maintenance risk; P3 narrow actionable improvement. Assess findings by consequence and confidence, not lines removed or ease of correction.
 

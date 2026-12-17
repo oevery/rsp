@@ -14,7 +14,8 @@ Trace live imports, tokens, component defaults and overrides. For rendered evide
 
 - Describe what to recognize first, how spacing groups content, which conditions select variants and which cues must coexist. Name conditions, not pages: a constrained picker can be compact while its detail pane stays regular.
 - Map meaning before values. A calendar's identity and a confirmed appointment may share green without sharing a role. State who supplies defaults, which overrides win and what stays fixed across themes.
-- Keep domain rules in the product spec and incidental geometry, classes and component wiring in code. Leave page history, verification records and unconfirmed choices out of the baseline.
+- Preserve approved measurements and exceptions. For example, if a single line of validation feedback must leave controls in place, record that constraint. Leave the validator, component wiring and incidental geometry in code.
+- Revise the applicable rule in place. Link to the product spec for domain rules when needed. Keep page history, verification records and unconfirmed choices out of the baseline.
 
 Test the result on an unfamiliar surface. Could a reader choose the right hierarchy and states without copying a screen? Identify partial coverage. Return unresolved choices and implementation gaps separately; do not promote frequent overrides into rules.
 

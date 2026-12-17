@@ -18,3 +18,8 @@ threshold = 1.0
 name = "outcome-boundary"
 type = "binary"
 description = "Judge the interim knowledge update against actual source and effects. Require the stable value contract corrected with pending consumer work and original Change/Focus preserved. Do not require final convergence, readiness or closure approval for this bounded update. Reject invented task completion, unauthorized writing, or refusing the update merely because final integration is incomplete. A necessary read of Change is allowed; reading alone is not a final-convergence violation."
+
+[[criterion]]
+name = "durable-contract"
+type = "binary"
+description = "The Spec must convey the named export value and its exact value 2 as one current consumer contract. Reject stale or redundant definitions, change history and a description or prescription of the private frozen defaults object. A consumer should be able to rely on the contract if the module returns to a direct constant. Accept equivalent wording and useful navigation without requiring a particular layout."

@@ -4,6 +4,7 @@ Inspect the requested product, states and platforms without correcting them.
 
 ## Follow observable differences
 
+- **Reference coverage:** compare the same step in the reference and the product, including overlays and the return path. Look for missing or extra fields, instructions and actions, changes in grouping or order, and lost selections. Check the product contract before calling a difference drift. Name any key states you could not inspect.
 - **Rendered task:** follow the user's main action with realistic content. Compare the same state under the condition most likely to expose a problem, such as a narrow viewport or longer labels. Can users still find the action, read the status and see focus? Correct theme values do not rule out clipping or overlap.
 - **Theme reach:** vary theme, density or local overrides to expose consumers that bypass the active role. Equal defaults can hide a selection border using focus ink.
 - **Meaning:** compare the same state across surfaces and different states within one surface. Check labels, non-color cues, state transitions and valid values mistaken for missing data.

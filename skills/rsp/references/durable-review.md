@@ -16,11 +16,13 @@ Observe acceptance-critical commands separately by default. A batch must stop on
 
 ## Decide current facts and lasting rationale
 
-Decide current facts and lasting rationale independently before archive. No stable delta means no edit. Report actual updates, unresolved decisions and requested readiness (`yes | no`, evidence and blockers), including exact targets and reasons where needed. Omit routine no-op fields. Load the [full decision format](durable-decision.md) only on explicit request or for a technical consumer.
+Correct stale contracts. Before adding a fact, ask what a future reader would decide differently, risk breaking or have to rediscover at significant cost. Omit replaceable details already clear from code or configuration. Assess lasting rationale separately. If neither facts nor rationale need an update, skip writeback.
+
+Report actual updates, unresolved decisions and requested readiness (`yes | no`, evidence and blockers), including exact targets and reasons where needed. Omit routine no-op fields. Load the [full decision format](durable-decision.md) only on explicit request or for a technical consumer.
 
 ## Write current facts to their owner
 
-Write only a changed stable fact that future maintainers need. Select the smallest existing owner; summarize and link rather than maintain the same rule twice:
+For a changed stable fact, revise the affected rule in the smallest existing owner. Merge overlapping cases, preserve distinct outcomes and link other readers to that rule:
 
 - `README` owns introduction, usage and starting points, not duplicate specifications.
 - `AGENTS.md` owns scoped operating rules, authority and checks, not product behavior.
@@ -32,7 +34,7 @@ Create a Spec only for reusable truth with no suitable existing owner.
 
 For substantial authorized writeback, use `rsp-doc` when available. A partial or older installation may instead apply these local checks; neither method replaces required Review:
 
-- State consumers/value, handoffs, observable behavior, invariants and limits that survive replaceable internals.
+- State what consumers can rely on across implementations. Keep exact values or mechanisms when the contract depends on them.
 - New domain Specs may use Purpose, Boundaries, Contracts, Scenarios and Constraints as a scaffold. Domain headings and normative design references remain valid; neither table shape nor template conformity selects ownership.
 - Include only useful discriminating scenarios; Given/When/Then is optional. Plain-prose hints may stay, but requirements and limits remain visible.
 - Link rationale to its Decision Record and verification to the Change. Resolve Spec/code discrepancies before choosing the correction owner; code alone supplies no new promise.

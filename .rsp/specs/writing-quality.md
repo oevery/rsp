@@ -91,9 +91,11 @@ not redefine the workflow.
   action checklist, terse fragments or a closing next-step prompt.
 - Skills provide discriminating descriptions, authorized actions, real stops and
   conditional resources. Keep enough local context for independent use.
-- CONTEXT supplies vocabulary and navigation, Specs current contracts, and work
-  records only their selected delta and evidence summary. A true but misplaced
-  statement still needs the correct owner; copying it into several files is not writeback.
+- For authorized knowledge updates, merge overlapping statements into the
+  affected rule. Keep conditions that change the outcome. For example, if a
+  save succeeds and the list fails to refresh, the user should retry only the
+  refresh. A generic retry instruction loses that distinction. Move a fact to
+  another guide only if its readers need it and the edit is in scope.
 - Work records show current intent and actual progress during work, then delivered
   outcomes at closeout. Readers must not reconstruct attempt history to find the
   result. Apply the work-model contract's Verify admission and record ownership

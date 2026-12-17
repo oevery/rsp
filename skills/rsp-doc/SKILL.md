@@ -22,6 +22,8 @@ Write for readers without the author conversation. Local wording fixes and mecha
 
 ## Match the artifact to the reader
 
+For knowledge updates, keep what guides future decisions, protects a guarantee or saves costly investigation. Leave replaceable details in code or configuration. If the guidance already suffices, skip the update. Otherwise revise the affected rule in place, merging overlapping cases and preserving distinct conditions, exceptions and consequences.
+
 - README and procedures supply the starting point, prerequisites, actions and recognizable success. Concepts and decisions explain meanings, reasons, alternatives and consequences; references supply exact, navigable contracts.
 - CONTEXT defines vocabulary and relationships and directs readers to authoritative owners. Specs state what consumers may rely on, including conditions, failures and exceptions; add scenarios only to resolve ambiguity. Scoped operating instructions own commands, authority and required checks.
 - For architecture models or changes to their bound documents, use [architecture knowledge](../rsp/references/architecture.md) for synchronization and reference checks.
