@@ -1,10 +1,15 @@
 # Apply the design in the running product
 
-For a local refinement, preserve the product's recognizable cues and change only what helps the task. If rows are hard to scan, examine alignment and grouping before replacing the list with cards. A new visual direction needs redesign scope; it does not by itself change the approved baseline.
+For a local refinement, preserve the product's recognizable cues and change only what helps the task. A new visual direction needs redesign scope; it does not by itself change the approved baseline.
+
+## Choose controls and layout
+
+- Choose controls by behavior. Check existing components and variants against the intended interaction, states and visual hierarchy. Customize only for a concrete gap.
+- Group content by what users need to read or compare. For hard-to-scan rows, try aligning values before replacing the list with cards. Keep primary actions reachable as content grows.
 
 ## Match a reference
 
-Before choosing components, inspect the reference layout and trace what opens, what users can select and what survives cancellation or return. Preserve grouping, reading order, action placement and status hierarchy. Prefer existing variants that fit both semantics and appearance. Check replacements in context before claiming equivalence.
+Before choosing components, inspect the reference layout and trace what opens, what users can select and what survives cancellation or return. Preserve grouping, reading order, action placement and status hierarchy. Check replacements in context before claiming equivalence.
 
 Compare fields and actions in each key state before and after the change. Confirmed product decisions take precedence. A mockup alone authorizes no feature. Omit sample data or suggestions without a product source and report missing capabilities or unavailable states.
 
